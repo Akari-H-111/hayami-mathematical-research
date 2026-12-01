@@ -1,0 +1,45 @@
+% Paper II, Figure: how rank-drop loci, ray exponents, chain-homotopy invariance and the
+% Aomoto obstruction fit together. Bare tikzpicture; wrap it in a figure environment.
+% Uses only the TikZ libraries loaded in renewal_preamble.tex (arrows.meta, positioning, calc).
+\begin{tikzpicture}[
+  font=\footnotesize, >=Latex,
+  box/.style={draw=#1, line width=0.8pt, rounded corners=3pt, fill=#1!7, align=flush center,
+              inner sep=4pt, text width=4.6cm, minimum height=1.3cm},
+  arr/.style={->, line width=0.8pt, draw=itSlate},
+  lab/.style={font=\scriptsize, text=itSlate, align=center},
+]
+  % row 1: the object
+  \node[box=itNavy, text width=8.2cm, minimum height=0.95cm] (cx) at (0,0)
+    {\textbf{Specialized cellular complex} at $y\in\T^d$\\
+     $C_{k+1}\xrightarrow{\,D_{k+1}(y)\,}C_k\xrightarrow{\,D_k(y)\,}C_{k-1}$};
+  % row 2: loci and filling constant
+  \node[box=itTeal] (loci) at (-5.15,-2.05)
+    {\textbf{Rank-drop loci}\\ $\mathcal D_{k-1}$ from $D_k$\\ $\mathcal D_k$ from $D_{k+1}$};
+  \node[box=itTeal] (jump) at (0,-2.05)
+    {\textbf{Jump locus}\\ $\Sigma_k=\mathcal D_{k-1}\cup\mathcal D_k$\\ (rank--nullity)};
+  \node[box=itTeal] (fill) at (5.15,-2.05)
+    {\textbf{Filling constant}\\ $F_k=1/\sigma_{\rho_{k+1}}(D_{k+1})$\\ infinite only on $\mathcal D_k$};
+  % row 3: ray exponent and invariance
+  \node[box=itAmber, text width=5.4cm] (ray) at (-2.95,-4.15)
+    {\textbf{Ray theorem}: Smith form over $\C\{t\}$\\ $F_k(y_0+t\xi)\asymp\abs t^{-r_k(\xi)}$, \ $r_k\in\Z_{\ge0}$};
+  \node[box=itAmber, text width=5.4cm] (inv) at (2.95,-4.15)
+    {\textbf{Chain homotopy invariance}\\ $1+M_{X,k}\asymp1+M_{X',k}$\\ $\Rightarrow$ same exponent $r_k(\xi)$};
+  % row 4: Aomoto obstruction
+  \node[box=itCrimson] (cap) at (-5.15,-6.35)
+    {\textbf{First order at $y_0=0$}\\ $c_\xi=\pm2\pi i(\,\cdot\frown\vartheta^*\xi)$\\ $Q_\xi=c_\xi^*c_\xi+c_\xi c_\xi^*$};
+  \node[box=itCrimson] (depth) at (0,-6.35)
+    {\textbf{Aomoto depth}\\ $r_1(\xi)\ge2$, $\beta_1=b$ on the ray\\ $\Rightarrow\vartheta^*\xi\in\mathcal R_{b+1}(\pi_1X)$};
+  \node[box=itCrimson] (dps) at (5.15,-6.35)
+    {\textbf{Germ theorem} (DPS, Thm.~A)\\ $1$-formal would give $\beta_1\ge b+1$\\ $\Rightarrow\pi_1X$ is not $1$-formal};
+  % arrows
+  \draw[arr] (cx.south) -- ++(0,-0.35) -| (loci.north);
+  \draw[arr] (cx.south) -- (jump.north);
+  \draw[arr] (cx.south) -- ++(0,-0.35) -| (fill.north);
+  \draw[arr] (loci) -- (jump);
+  \draw[arr] (fill.south) -- ++(0,-0.3) -| (inv.north);
+  \draw[arr] (fill.south) -- ++(0,-0.3) -| (ray.north);
+  \draw[arr] (ray) -- (inv);
+  \draw[arr] (ray.south) -- ++(0,-0.4) -| (depth.north);
+  \draw[arr] (cap) -- (depth);
+  \draw[arr] (depth) -- (dps);
+\end{tikzpicture}

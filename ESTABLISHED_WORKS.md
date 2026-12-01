@@ -1,6 +1,6 @@
 # Established works and citation boundaries
 
-Reader navigation updated: 2026-10-22. See the [ten-paper catalogue](README.md)
+Reader navigation updated: 2026-12-01. See the [nine-paper catalogue](README.md)
 for titles and direct reading links, and the [research board](RESEARCH_BOARD.md)
 for current work. These inventories record evidence scopes; they are not a new
 whole-paper mathematical or live-platform audit.
@@ -10,7 +10,7 @@ whole-paper mathematical or live-platform audit.
 | Family | Current editions | Citation and evidence boundary |
 | --- | --- | --- |
 | [Inverse-Leibniz](papers/inverse-leibniz/README.md) | Papers I-III, illustrated v0.09, sealed published preprints | Individual paper DOIs: `10.5281/zenodo.22668484`, `10.5281/zenodo.22668533`, `10.5281/zenodo.22668633`. Shared-material collection DOI: `10.5281/zenodo.22663942`. Fixed contractions, marking and finite-order hypotheses remain essential. |
-| [Information Topology](papers/information-topology/README.md) | Foundations, Arithmetic, Minimal Response; current repository research sources | No registered series DOI, sealed release or Lean formalization asserted. The source import and finite replay do not certify limsup, Hausdorff-dimension or universal claims. Marks are supplied data; the general source bridge remains conditional. |
+| [Information Topology](papers/information-topology/README.md) | Renewal v1 Papers I-II (28 pp. each), published Zenodo preprints (2026-12-01); three September 2026 legacy drafts archived byte-identical | Zenodo preprints `10.5281/zenodo.24719014` (Paper I, RG `418624550`) and `10.5281/zenodo.24719021` (Paper II, RG `418623747`), with shared source archive and 89-theorem partial Lean 4.34.0 companion (70 Paper I, 19 Paper II; neither paper is wholly Lean-formalized). External human review of Paper II remains open. The three archived legacy drafts have no DOI, and finite checks do not certify limsup, Hausdorff-dimension or asymptotic claims. |
 | [Ruled surface](papers/legacy-geometry/orthogonal-circle-ruled-surface/README.md) | Published v5 paper and companion 0.03 | Paper DOI `10.5281/zenodo.23073642`; software version `10.5281/zenodo.23073654`; software concept `10.5281/zenodo.23073653`. 224 own named Lean theorems, 258 separately audited dependencies; see the coverage map. |
 | [Stokes caustic](papers/legacy-geometry/stokes-caustic/README.md) | Published v5 paper and companion v0.04 | Paper DOI `10.5281/zenodo.22728902`; v0.04 software `10.5281/zenodo.23057630`; software concept `10.5281/zenodo.22726976`. 258 mapped public Lean theorems; germ classification/unfolding remain open. Earlier v0.03 remains criterion-level. |
 | [Bicomplex successors](papers/legacy-geometry/bicomplex-signal-manifolds/README.md) | Two published successor preprints and software 1.0 | Paper DOIs `10.5281/zenodo.23103026` and `10.5281/zenodo.23103056`; software DOI `10.5281/zenodo.23103299`. 33 selected Lean theorems: neither paper is wholly Lean-formalized. Written and external operator/PDE arguments remain distinct. |
@@ -24,7 +24,7 @@ collection DOIs are not interchangeable with paper DOIs. See
 
 The [research index](research/README.md) lists the independent studies and
 constructions under `research/`. The first four entries below are independent of
-the ten-paper catalogue; the last two document legacy reconstruction and version
+the nine-paper catalogue; the last two document legacy reconstruction and version
 history for papers that are in it.
 
 - [Independent transfer v0.05](research/independent_transfer_v0_05/RESEARCH_LOG.md):

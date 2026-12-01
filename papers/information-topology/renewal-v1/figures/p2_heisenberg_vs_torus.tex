@@ -1,0 +1,84 @@
+% Paper II, Figure: Heisenberg 2-complex versus 2-torus.
+% Bare tikzpicture; wrap it in a figure environment. Needs pgfplots and the itX colours of renewal_preamble.tex.
+% Closed forms (degrees in pgfmath trigonometry):
+%   s(t) = 2 sin(180 t) on the ray y = (t, 0);  torus F_1 = 1/s;
+%   Heisenberg F_1 = sqrt(lambda_+(s^2)) / s^2, lambda_+(S) = ((1+2S) + sqrt(1+4S))/2;
+%   covers: Fill_1(T_N) = 1/(2 sin(180/N)), Fill_1(X_N) = max(1, sqrt(lambda_+(s_N^2))/s_N^2).
+\begin{tikzpicture}[font=\footnotesize, >=Latex]
+  \pgfmathdeclarefunction{lamP}{1}{\pgfmathparse{((1+2*#1)+sqrt(1+4*#1))/2}}
+  \pgfmathdeclarefunction{sTwo}{1}{\pgfmathparse{(2*sin(180*#1))^2}}
+  % ---------------------------------------------------------------- (a) ray y = (t, 0)
+  \begin{axis}[
+    name=ray,
+    width=5.5cm, height=5.6cm,
+    xmode=log, ymode=log,
+    xmin=1e-3, xmax=0.5, ymin=0.2, ymax=2e5,
+    xlabel={$t$}, ylabel={$F_1(t,0)$},
+    tick label style={font=\scriptsize},
+    axis line style={itSlate},
+    title={(a) ray $y=(t,0)$}, title style={font=\footnotesize},
+    legend style={font=\scriptsize, draw=itSlate!50, fill=white, at={(0.97,0.97)}, anchor=north east},
+    legend cell align=left,
+  ]
+    \addplot[itSlate, dashed, line width=0.6pt, samples=60, domain=-3:-0.30103]
+      ({10^x}, {sqrt(17)/sTwo(10^x)});
+    \addlegendentry{$\sqrt{17}\,b_1^{-2}$}
+    \addplot[itCrimson, line width=1.2pt, samples=60, domain=-3:-0.30103]
+      ({10^x}, {sqrt(lamP(sTwo(10^x)))/sTwo(10^x)});
+    \addlegendentry{Heisenberg}
+    \addplot[itSlate, dotted, line width=0.8pt, samples=60, domain=-3:-0.30103]
+      ({10^x}, {1/sTwo(10^x)});
+    \addlegendentry{$b_1^{-2}$}
+    \addplot[itNavy, line width=1.2pt, samples=60, domain=-3:-0.30103]
+      ({10^x}, {1/sqrt(sTwo(10^x))});
+    \addlegendentry{torus}
+    \node[font=\scriptsize, text=itCrimson, rotate=-41, anchor=north] at (axis cs:4e-3,9e2) {slope $-2$};
+    \node[font=\scriptsize, text=itNavy, rotate=-24, anchor=north] at (axis cs:3e-3,3.2e1) {slope $-1$};
+  \end{axis}
+  % ---------------------------------------------------------------- (b) normalised constant
+  \begin{axis}[
+    name=norm,
+    at={($(ray.east)+(1.25cm,0)$)}, anchor=west,
+    width=5.0cm, height=5.6cm,
+    xmin=0, xmax=8, ymin=0.8, ymax=4.4,
+    xlabel={$s^2=b_1(y)^2$}, ylabel={$F_1\,b_1^2$},
+    xtick={0,2,4,6,8},
+    ytick={1,2,3,4},
+    tick label style={font=\scriptsize},
+    axis line style={itSlate},
+    title={(b) $F_1b_1^2=\sqrt{\lambda_+}$}, title style={font=\footnotesize},
+  ]
+    \addplot[itSlate, dashed, line width=0.6pt, domain=0:8] {sqrt(17)};
+    \addplot[itSlate, dotted, line width=0.8pt, domain=0:8] {1};
+    \addplot[itCrimson, line width=1.2pt, samples=81, domain=0:8] {sqrt(lamP(x))};
+    \fill[itCrimson] (axis cs:8,{sqrt(lamP(8))}) circle[radius=1.6pt];
+    \node[font=\scriptsize, text=itSlate, anchor=north] at (axis cs:2,{sqrt(17)}) {$\sqrt{17}$};
+    \node[font=\scriptsize, text=itCrimson, anchor=north east, align=right]
+      at (axis cs:7.9,2.75) {$3.372$ at\\$y=(\frac12,\frac12)$};
+  \end{axis}
+  % ---------------------------------------------------------------- (c) finite covers
+  \begin{axis}[
+    at={($(norm.east)+(1.45cm,0)$)}, anchor=west,
+    width=5.0cm, height=5.6cm,
+    xmode=log, ymode=log,
+    xmin=1.8, xmax=22, ymin=0.25, ymax=20,
+    xtick={2,5,10,20}, xticklabels={$2$,$5$,$10$,$20$},
+    xlabel={$N$}, ylabel={$\operatorname{Fill}_1$},
+    tick label style={font=\scriptsize},
+    axis line style={itSlate},
+    title={(c) covers $X_N$, $T_N$}, title style={font=\footnotesize},
+    legend style={font=\scriptsize, draw=itSlate!50, fill=white, at={(0.03,0.97)}, anchor=north west},
+    legend cell align=left,
+  ]
+    \addplot[itCrimson, only marks, mark=*, mark size=1.5pt, samples at={2,3,...,20}]
+      {max(1, sqrt(lamP(sTwo(1/x)))/sTwo(1/x))};
+    \addlegendentry{$X_N$ (Heisenberg)}
+    \addplot[itNavy, only marks, mark=square*, mark size=1.4pt, samples at={2,3,...,20}]
+      {1/sqrt(sTwo(1/x))};
+    \addlegendentry{$T_N$ (torus)}
+    \addplot[itCrimson, dashed, line width=0.6pt, domain=1.8:22, samples=2] {x^2/(4*pi^2)};
+    \addplot[itNavy, dashed, line width=0.6pt, domain=1.8:22, samples=2] {x/(2*pi)};
+    \node[font=\scriptsize, text=itCrimson, anchor=west] at (axis cs:9,1.25) {$N^2/4\pi^2$};
+    \node[font=\scriptsize, text=itNavy, anchor=west] at (axis cs:7,0.6) {$N/2\pi$};
+  \end{axis}
+\end{tikzpicture}

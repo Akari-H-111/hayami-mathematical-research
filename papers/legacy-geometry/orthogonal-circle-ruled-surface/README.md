@@ -9,8 +9,9 @@
 reconstructs the golden constant c₀ = (3−√5)/2 = φ⁻², the root of c² − 3c + 1
 that the ruled-surface sources use in the rank-singularity classification, from
 a level-five CM value, conditional on classical CM inputs. It is a separate
-research archive with no DOI and no external reading recorded, and it is not
-part of this paper or its Lean coverage.
+independent study (Zenodo preprint [10.5281/zenodo.23555522](https://doi.org/10.5281/zenodo.23555522),
+outside the nine-paper catalogue, with no external human reading recorded), and
+it is not part of this paper or its Lean coverage.
 
 ## Current paper: v5
 

@@ -16,11 +16,14 @@ GUIDES = (
     'research/zero-strip-height-quotients/README.md',
     'research/zero-strip-height-quotients/FORMALIZATION.md',
     'papers/inverse-leibniz/README.md', 'papers/information-topology/README.md',
+    'papers/information-topology/renewal-v1/README.md',
+    'companions/lean/information-topology/LEAN_COVERAGE.md',
     'papers/information-topology/figures/README.md', 'papers/legacy-geometry/README.md',
     'papers/legacy-geometry/orthogonal-circle-ruled-surface/README.md',
     'papers/legacy-geometry/stokes-caustic/README.md',
 )
 SERIES = ROOT / 'papers/information-topology'
+RENEWAL = SERIES / 'renewal-v1'
 MANUSCRIPTS = (
     'Foundations_of_Information_Exclusion.tex',
     'Arithmetic_Local_System_Filling_Spectra.tex',
@@ -58,7 +61,7 @@ def main():
                 assert unquote(url.fragment) in heading_ids(target.read_text()), f'{relative}: missing heading: {href}'
             links += 1
     catalogue = (ROOT / 'README.md').read_text()
-    assert len(re.findall(r'^\| (?:Inverse-Leibniz|Information Topology|Geometry:)', catalogue, re.M)) == 10
+    assert len(re.findall(r'^\| (?:Inverse-Leibniz|Information Topology|Geometry:)', catalogue, re.M)) == 9
     manifest = (SERIES / 'SOURCE_SHA256SUMS.txt').read_text().splitlines()
     assert len(manifest) == 35, 'Unexpected source-import inventory'
     paths = set()
@@ -75,7 +78,20 @@ def main():
                 dependency = name if Path(name).suffix else name + suffix
                 assert dependency in paths or (SERIES / dependency).is_file(), f'{relative}: missing input: {dependency}'
     assert all(name in paths for name in MANUSCRIPTS)
-    print(f'PASS: {len(GUIDES)} reading guides, {links} local links, ten current papers, 35 source hashes and TeX inputs.')
+    renewal_manifest = (RENEWAL / 'SHA256SUMS.txt').read_text().splitlines()
+    assert len(renewal_manifest) == 31, 'Unexpected renewal-v1 inventory'
+    renewal_paths = set()
+    for line in renewal_manifest:
+        digest, relative = line.split('  ', 1)
+        path = RENEWAL / relative
+        assert path.resolve().is_relative_to(RENEWAL), relative
+        assert relative not in renewal_paths, f'Duplicate renewal file: {relative}'
+        renewal_paths.add(relative)
+        assert sha256(path.read_bytes()).hexdigest() == digest, f'Renewal hash mismatch: {relative}'
+    print(
+        f'PASS: {len(GUIDES)} reading guides, {links} local links, nine current papers, '
+        f'35 legacy source hashes, 31 renewal-v1 hashes and TeX inputs.'
+    )
     print('Scope: local navigation and source integrity; no live DOI or mathematical certification.')
 
 

@@ -16,10 +16,29 @@ python3 -B verification/verify_navigation.py
 
 Checks local Markdown destinations and fragments in the reader-facing guides
 (including the research index and the two independent-study guides), the
-ten-paper catalogue, imported source hashes and required TeX inputs. It does
-not test live DOI endpoints or certify mathematics.
+nine-paper catalogue, legacy imported source hashes, renewal v1 hashes and
+required TeX inputs. It does not test live DOI endpoints or certify mathematics.
 
-## Information Topology (NumPy and SymPy)
+## Information Topology renewal v1 (current flagship papers)
+
+```sh
+python3 -B papers/information-topology/renewal-v1/scripts/verify_paper1.py
+python3 -B papers/information-topology/renewal-v1/scripts/verify_paper2_sol.py
+python3 -B papers/information-topology/renewal-v1/scripts/verify_paper2_opus.py
+python3 -B companions/lean/information-topology/verify_lean.py
+(cd papers/information-topology/renewal-v1 && shasum -a 256 -c SHA256SUMS.txt)
+```
+
+The [renewal v1 guide](../papers/information-topology/renewal-v1/README.md)
+lists the exact scope of each check. The Python scripts verify finite algebraic
+identities, counterexamples and sampled diagnostics (24 checks for Paper I;
+65 checks plus symbolic/numerical diagnostics for Paper II); they do not prove
+infinitely-often membership, Hausdorff dimension or asymptotic limits. The Lean
+4.34.0 companion compiles 89 named theorems across 9 modules (70 for Paper I,
+19 for Paper II; zero `sorry`, standard axioms only) as mapped in
+[LEAN_COVERAGE.md](../companions/lean/information-topology/LEAN_COVERAGE.md).
+
+## Information Topology (archived legacy drafts, NumPy and SymPy)
 
 ```sh
 cd papers/information-topology
