@@ -6,7 +6,7 @@
 
 \title{\textbf{Twisted Filling on Graphs}\\
 \large Intrinsic Gauge Metrics, Rigidity, Deck Responses, and Mahler Averages}
-\author{Akari Hayami}
+\author{Akari Hayami (Jian-Yu Huang)\\\small\texttt{akari.h.1.9984@gmail.com}}
 \date{Renewal Series, Paper I --- 1 December 2026}
 
 \begin{document}
@@ -271,6 +271,17 @@ Z_a(y) := D_{G,a}(e^{2\pi i y}) &= \sum_{F \in \mathrm{CRSF}_a(G)} \prod_{\gamma
 where $\mathrm{CRSF}_a(G)$ consists of spanning forests in which the component containing $a$ is a tree (carrying factor $1$) and every other component is unicyclic, and $\operatorname{hol}_y(\gamma) = e^{2\pi i \inner{\vartheta(\gamma)}{y}}$ is the cycle holonomy.
 Thus $\Fill_y^G(e_a)^2 = Z_a(y)/Z(y)$.
 For the bouquet $R_d$, $Z(y) = b_1(y)^2$ and $Z_a(y) = 1$.
+\Cref{fig:p1-3d-theta-multiview} displays the resulting three-dimensional relief of $\log(1 + \Fill_y^\Theta(e_a))$ across the full character torus $\T^2$ for the theta graph $\Theta$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/engine3d/p1_3d_theta_multiview.png}
+\caption{Three views of the twisted filling landscape $\log(1 + \Fill_y^\Theta(e_a))$ on $\T^2 = [-\tfrac{1}{2}, \tfrac{1}{2})^2$ for the theta graph $\Theta$, capped at height $1.8$ near the trivial pole.
+Left: an oblique relief that shows the central pole and the periodic valleys around the torus boundary.
+Center: an orthographic unlit top-down map with iso-contours that highlights the hexagonal $D_6$ symmetry of $P_\Theta$.
+Right: a low-angle profile that shows the rapid decay from the pole at $y = 0$ down to the flat floor away from the origin.}
+\label{fig:p1-3d-theta-multiview}
+\end{figure}
 
 %=============================================================================
 \section{Global Bounds, Intrinsic Gauge Metrics, and Asymptotics}
@@ -571,6 +582,7 @@ Adding the two orthogonal parts proves the limit.
 On the two-vertex, two-edge graph $a \to b$ with voltages $0, 1$ ($d = 1$), $\Reff(e_a - e_b) = 1/2$, yet $\Fill_y(e_a - e_b)^2 = 1$ for every $y \neq 0$.
 Shifting the gauge by $\phi(a) = 0$, $\phi(b) = -1$ changes the voltages to $(1, 2)$ and shifts the limit from $1$ to $5$, while $\Fill_y(e_a)$ stays invariant.
 For $d = 2$, on the wedge $C_3 \vee C_4$ at vertex $0$ with dipole $z = e_1 - e_4$, $\Reff(z) = 5/3 \approx 1.6667$, whereas along rays $\xi = (\cos\theta, \sin\theta)$ with $\theta \in \{0, 0.7, 1.3\}$ the limits are $2.0000$, $1.6818$, and $2.2689$ (\Cref{fig:dipole-symmetry}).
+\Cref{fig:p1-3d-dipole} contrasts two finite-limit dipole surfaces over $\T^2$ on the barbell and theta graphs, where the value at $y \to 0$ depends on the approach direction rather than blowing up.
 \end{example}
 
 \begin{figure}[htbp]
@@ -578,6 +590,15 @@ For $d = 2$, on the wedge $C_3 \vee C_4$ at vertex $0$ with dipole $z = e_1 - e_
 \input{figures/p1_dipole_symmetry.tex}
 \caption{Left: Raywise dipole limits of $\Fill_{t\xi}^G(e_1 - e_4)^2$ on $C_3 \vee C_4$ along three directions $\theta \in \{0, 0.7, 1.3\}$, each strictly exceeding $\Reff = 5/3$. Right: Separation $\Aut_{\mathrm{Fill}} \subsetneq W_{G,\vartheta}$ on the $7$-edge bouquet, where $Q$ is $B_2$-symmetric yet $(1/2, 0)$ and $(0, 1/2)$ have distinct exact filling costs.}
 \label{fig:dipole-symmetry}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/engine3d/p1_3d_dipole_comparison.png}
+\caption{Three-dimensional reliefs of $\log(1 + \Fill_y^G(e_0 - e_1))$ on $\T^2$ for the vertex dipole $z = e_0 - e_1$, sampled on an odd $81 \times 81$ grid that avoids the single puncture at $y = 0$.
+Left: the barbell graph produces a smooth bounded saddle around the origin because the dipole cancels the divergent mode.
+Right: the theta graph produces a finite directional pinch ridge whose limiting height at $y = 0$ varies continuously with the ray angle $\theta$.}
+\label{fig:p1-3d-dipole}
 \end{figure}
 
 %=============================================================================
@@ -658,8 +679,19 @@ However, at $y = (1/2, 0)$ and $y' = (0, 1/2)$,
 so the swap does not lie in $\Aut_{\mathrm{Fill}}(G, a, \vartheta)$ (\Cref{fig:dipole-symmetry}).
 The same separation holds for loopless graphs: attach two $3$-cycles to $a$ with voltages $(1,0)$ and $(0,1)$, inserting a voltage-$0$ bridge between $a$ and the second triangle.
 Here $Q(\xi) = (\xi_1^2 + \xi_2^2)/3$ is swap-symmetric, yet $\Fill_{(0.21, 0.05)}^G(e_a)^2 \approx 1.8780$ while $\Fill_{(0.05, 0.21)}^G(e_a)^2 \approx 2.7296$.
-Thus $W_{G,\vartheta}$ preserves the leading Albanese form and the asymptotic recurrence locus $\bigcup_{C>0} \mathcal{R}_{\alpha,C}^G$, whereas exact finite-scale values are invariant only under $\Aut_{\mathrm{Fill}}(G, a, \vartheta)$.
+Thus $W_{G,\vartheta}$ preserves the leading Albanese form and the asymptotic recurrence locus $\bigcup_{C>0} \mathcal{R}_{\alpha,C}^G$, whereas exact finite-scale values are invariant only under $\Aut_{\mathrm{Fill}}(G, a, \vartheta)$ (\Cref{fig:p1-3d-wsym-nonsurj}).
 \end{example}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/engine3d/p1_3d_wsym_and_nonsurj.png}
+\caption{Two global obstructions visualized on $\T^2$.
+Left: an orthographic unlit contour map of $\log(1 + \Fill_y^G(e_a))$ for the $7$-edge $(1,2)$-bouquet of \Cref{ex:w-separation}.
+Near $y = 0$ the contours are circular because $Q_{G,\vartheta}$ is $B_2$-symmetric, but away from the origin they stretch horizontally and break the swap $y_1 \leftrightarrow y_2$.
+Right: an oblique relief for a non-surjective graph whose marking image has index $2$ in $\Z^2$ (voltages $(2,0)$ and $(0,1)$).
+In agreement with \Cref{prop:invertibility-locus}, the singular locus $\Lambda_\vartheta^\# / \Z^2$ creates extra poles at $(\pm \tfrac{1}{2}, 0)$ in addition to the central pole at $(0,0)$.}
+\label{fig:p1-3d-wsym-nonsurj}
+\end{figure}
 
 \subsection{Scalar-profile rigidity and torsion isospectrality}
 
@@ -1024,6 +1056,8 @@ Letting $L \to \infty$ and then $\varepsilon \downarrow 0$ yields $h_{\mathrm{tr
   Thus $m(P_\Theta) - m(D_{\Theta,a}) = m(P_\Theta) - \log 3 \approx 0.51672$.
 \end{enumerate}
 Notice that both $R_2$ and $\Theta$ have $d = 2$ and identical degree-zero Hausdorff dimension $3/(1+\alpha)$, yet \Cref{thm:mahler-law} cleanly separates $1.16624$ from $0.51672$ (\Cref{fig:mahler-conv}).
+\Cref{fig:p1-3d-gallery} compares four $d = 2$ graphs on a locked vertical and color scale, showing how their non-pole floors differ even though every one of them shares the same leading singularity at $y = 0$.
+\Cref{fig:p1-3d-cutaway-curv} adds diagonal cutaway views of the pole throat and its negative Gaussian curvature.
 \end{example}
 
 \begin{figure}[htbp]
@@ -1031,6 +1065,26 @@ Notice that both $R_2$ and $\Theta$ have $d = 2$ and identical degree-zero Hausd
 \input{figures/p1_mahler_convergence.tex}
 \caption{Convergence of the Ces\`aro average $N^{-1} \sum_{q=1}^N \log \Fill_{q,x}^G(e_a)^{-2}$ to $m(P_G) - m(D_{G,a})$ for $R_2$ ($4\mathbf{G}/\pi \approx 1.16624$, $x = (\sqrt{2}-1, \frac{\sqrt{5}-1}{2})$), the theta graph $\Theta$ ($m(P_\Theta) - \log 3 \approx 0.51672$, same $x$), and $R_1$ ($0$, $x_1 = \frac{\sqrt{5}-1}{2}$). Both $R_2$ and $\Theta$ share degree-zero Hausdorff dimension $3/(1+\alpha)$.}
 \label{fig:mahler-conv}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.94\linewidth]{figures/engine3d/p1_3d_twisted_gallery.png}
+\caption{Locked-scale comparison of $\log(1 + \Fill_y^G(e_a))$ across four marked graphs with $d = 2$, capped at $1.8$ with matching camera angle and colorbar.
+Top left: the two-petal bouquet $R_2$ has square $B_2$ symmetry and a deep basin that reflects its larger Mahler measure $4\mathbf{G}/\pi \approx 1.16624$.
+Top right: the theta graph $\Theta$ has hexagonal $D_6$ contours and a shallower floor consistent with $m(P_\Theta) - \log 3 \approx 0.51672$.
+Bottom left: the barbell graph elevates the outer floor through its voltage-$0$ bridge.
+Bottom right: the $(1,2)$-bouquet lowers the global floor with seven loops while distorting the outer basin along $y_1$.}
+\label{fig:p1-3d-gallery}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/engine3d/p1_3d_cutaway_and_curvature.png}
+\caption{Diagonal cross-sections ($y_1 + y_2 \ge 0$) of the filling surface near the trivial character.
+Left: a cutaway through the $R_2$ pole reveals the sharp logarithmic funnel and its periodic outer rim.
+Right: the same diagonal cutaway for the theta graph $\Theta$, colored by discrete Gaussian curvature $K$, highlights the saddle-like negative curvature along the throat of the pole.}
+\label{fig:p1-3d-cutaway-curv}
 \end{figure}
 
 \begin{remark}[Bridge to Paper~II: Reidemeister torsion and Alexander Mahler measures]
@@ -1075,6 +1129,10 @@ To maintain strict separation between proved results, external theorems, numeric
   The ninth module (\texttt{HigherDegreeCore}, 19 theorems) supports Paper~II.
   \emph{Negative scope:} Lean does not formalize twisted graph complexes (so \texttt{GreenFilling} has no graph instance, and the substitution $A = \partial_1^y$ stays on paper), nor the final passage from $\{\cos(2\pi x_j)\}$ to $B_d$-orbits on $\T^d$, nor $d_{\mathrm{op}}$, spanning-tree bounds, $\GL_d(\Z)$ no-go, Kirchhoff termination, deck-response Fourier transforms, Hausdorff dimension transfers, or the Mahler-measure Ces\`aro law.
   The full declaration-by-declaration map is recorded in \nolinkurl{companions/lean/information-topology/LEAN_COVERAGE.md}.\end{sloppypar}
+
+\item \begin{sloppypar}\textbf{Three-dimensional visualizations and independent numerical certificates.}
+  All three-dimensional surface figures in Papers~I and~II are generated deterministically by \nolinkurl{papers/information-topology/renewal-v1/scripts/build_3d_figures.py} using \texttt{sscyv-rust-engine} v0.2.0 (2$\times$ supersampled software rendering with exact order-independent transparency, clipping, and locked colormaps).
+  The provenance receipt \nolinkurl{papers/information-topology/renewal-v1/figures/engine3d/ENGINE3D_RECEIPT.json} records the SHA-256 hash and rendering telemetry of every image, together with five independently verified graph-filling certificates (combining exact Smith normal form lattice index checks, spanning-tree chord gaps, and variational two-sided bounds on $\Fill_y^G(e_a)$).\end{sloppypar}
 \end{enumerate}
 
 \bibliographystyle{plain}

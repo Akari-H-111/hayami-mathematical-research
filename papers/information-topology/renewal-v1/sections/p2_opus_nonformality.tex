@@ -588,6 +588,7 @@ The face \(f_1\) spans \(\im D_2(0)^*\), so \(I-\Pi\) removes the second compone
 What remains is \(Q_\xi=(2\pi)^2\xi\xi^{\mathsf T}\), which has the kernel spanned by \(\xi_2a-\xi_1b\).
 The raw form is \((2\pi)^2\abs\xi^2\mathrm{Id}\), which would wrongly predict two eigenvalues of order \(t^2\).
 This is \cref{thm:p2-schur}(3).
+\Cref{fig:p2-3d-heisenberg-dual} displays the full two-dimensional surfaces over $\T^2$, contrasting the quadratic pole $F_1(y) \asymp b_1(y)^{-2}$ of $X_{\rm Heis}$ directly above the linear pole $b_1(y)^{-1}$ of the $2$-torus.
 
 \begin{figure}[htbp]
 \centering
@@ -601,6 +602,16 @@ Its square \(\lambda_+\) stays between \(1\) and \((17+\sqrt{33})/2\), so \(F_1b
 (c)~The filling constants of the finite covers from \cref{thm:p2-covers}, for \(N=2,\ldots,20\).
 They grow like \(N^2\) for the Heisenberg complex and like \(N\) for the torus.}
 \label{fig:p2-heisenberg}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/engine3d/p2_3d_heisenberg_vs_torus.png}
+\caption{Three views of the degree-$1$ filling surface $\log(1 + F_1(y))$ on $\T^2$ for the non-formal Heisenberg $2$-complex $X_{\rm Heis}$ versus the formal $2$-torus $\T^2$ ($96 \times 96$ grid, capped at $2.2$).
+Left: the dual-sheet oblique view places the Heisenberg surface ($s^{-2}$ pole) directly over the translucent $2$-torus sheet ($s^{-1}$ pole).
+Center: an orthographic unlit top-down map of $X_{\rm Heis}$ with iso-contours confirms the single isolated pole at $y = 0$.
+Right: a low-angle profile emphasizes the broader quadratic shoulder that lifts the Heisenberg recurrence dimension to $3/(1 + \alpha/2)$.}
+\label{fig:p2-3d-heisenberg-dual}
 \end{figure}
 
 \subsection{Finite congruence covers}
@@ -693,6 +704,8 @@ The Lean~4.34.0 companion in \nolinkurl{companions/lean/information-topology/} p
 Of these, 19 theorems in \nolinkurl{InfoTop/HigherDegreeCore.lean} machine-check finite-dimensional algebraic cores of Paper~II, including \leanid{InfoTop.fillsWith_of_homotopy}, \leanid{InfoTop.koszul_torus}, \leanid{InfoTop.heisGram_trace}, \leanid{InfoTop.heisGram_minor_sum}, \leanid{InfoTop.heisGram_det}, \leanid{InfoTop.heisGram_charDet_eq_zero_iff}, and \leanid{InfoTop.lamMinus_bounds}.
 \emph{Negative scope:} the homotopy inequality is proved at one character in one direction (uniformity over $\T^d$ stays on paper); the Koszul theorem is the algebraic anticommutator without the Hermitian adjointness step or the identification of the cellular complex of $\T^d$ with the Koszul complex; and the Heisenberg module defines $\partial_2$ directly and proves the polynomial Gram identities and $\lambda_-$ bounds without Fox calculus or $\sigma_{\min}^+(\partial_2)^2 = \lambda_-$.
 No Hausdorff dimension, Smith normal form, ray exponent, perturbation, Aomoto, knot, or Mahler statement is claimed in Lean; see \nolinkurl{companions/lean/information-topology/LEAN_COVERAGE.md} for the exact declaration map.\end{sloppypar}
+\item \begin{sloppypar}\emph{Three-dimensional visual diagnostics.}
+All three-dimensional figures in this paper (\cref{fig:p2-3d-curved-multiview,fig:p2-3d-xm-progression,fig:p2-3d-torus-embed,fig:p2-3d-heisenberg-dual,fig:p2-3d-cutaway-poles}) are produced deterministically by \nolinkurl{papers/information-topology/renewal-v1/scripts/build_3d_figures.py} using \texttt{sscyv-rust-engine} v0.2.0, with SHA-256 hashes and render telemetry logged in \nolinkurl{papers/information-topology/renewal-v1/figures/engine3d/ENGINE3D_RECEIPT.json}.\end{sloppypar}
 \end{enumerate}
 
 \begin{figure}[htbp]
@@ -705,4 +718,13 @@ Rays from \((1/3,0)\) have exponent \(m\) transversally and \(2m\) along the tan
 (b)~The exact dimensions \(\min\{2,\,1+2m/(m+\alpha)\}\) of the large-filling sets of \(X_m\) for \(m=1,2,3\).
 All three complexes have the same twisted Betti numbers at every character, yet the curves separate for \(\alpha>1\).}
 \label{fig:p2-curved}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/engine3d/p2_3d_cutaway_poles.png}
+\caption{Half-space cutaway cross-sections ($y_2 \ge 0$) comparing the two higher-degree divergence mechanisms.
+Left: slicing through the nested Heisenberg and $2$-torus surfaces exposes the strict separation between the outer $s^{-2}$ funnel and the inner $s^{-1}$ funnel.
+Right: slicing through the curved wall of $X_2$ exposes its twin steep ridges where the closed oval crosses the plane $y_2 = 0$ at $y_1 = \pm \tfrac{1}{3}$.}
+\label{fig:p2-3d-cutaway-poles}
 \end{figure}
