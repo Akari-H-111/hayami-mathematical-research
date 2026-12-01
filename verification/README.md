@@ -14,8 +14,9 @@ listed by the linked workstream guides.
 python3 -B verification/verify_navigation.py
 ```
 
-Checks local Markdown destinations and fragments in the reader-facing guides,
-the nine-paper catalogue, legacy imported source hashes, renewal v1 hashes and
+Checks local Markdown destinations and fragments in the reader-facing guides
+(including the research index and the two independent-study guides), the
+nine-paper catalogue, legacy imported source hashes, renewal v1 hashes and
 required TeX inputs. It does not test live DOI endpoints or certify mathematics.
 
 ## Information Topology renewal v1 (current flagship papers)
