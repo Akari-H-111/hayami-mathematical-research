@@ -1,0 +1,723 @@
+% Paper III, Section 3: congruence-tower filling growth and curved-locus arithmetic.
+% Verifier: scripts/verify_p3_congruence.py (26 checks).
+\section{Congruence-tower filling growth and curved-locus arithmetic}
+\label{sec:p3-congruence}
+
+This section studies how the worst filling cost grows along the tower of finite congruence covers.
+Paper~II computed this growth exactly for the torus and the Heisenberg complex, where it is \(N\) and \(N^2\)
+\cite[Theorem~8.3]{hayami-paper2-2026}.
+Here we treat a general marked complex and then look closely at one curved example.
+
+The results fall into three groups.
+First, every torsion point of the rank-drop locus gives a polynomial lower bound, and Galois theory gives an exponential upper bound
+(\cref{thm:p3-torsion-ray}).
+Second, in one variable the growth is known up to constants for every large level, and it oscillates whenever the locus has a root that is not a root of unity
+(\cref{thm:p3-d1}).
+Third, for the curve \(G=0\) of \cite[Example~3.2]{hayami-paper2-2026}, the curvature produces growth that no flat locus can produce
+(\cref{thm:p3-mann,thm:p3-convex,thm:p3-chord}).
+\Cref{fig:p3-congruence-growth} shows the measured growth, and \cref{fig:p3-chord-geometry} shows the chord construction behind \cref{thm:p3-chord}.
+
+\subsection{Setting and notation}
+\label{ssec:p3-cong-setting}
+
+We use the setting of Paper~II.
+So \(X\) is a connected finite CW complex with a surjective marking \(\vartheta\colon\pi_1(X)\to\Z^d\).
+At a character \(y\in\T^d\), the specialized cellular differentials are \(D_j(y)\), and the cell bases are orthonormal.
+The worst filling cost in degree \(k\) is \(M_{X,k}(y)=\norm{D_{k+1}(y)^\dagger}\).
+It is finite everywhere, and it is \(0\) when \(D_{k+1}(y)=0\).
+We write \(\rho_{k+1}\) for the generic rank of \(D_{k+1}\) and \(\mathcal D_k\) for the rank-drop locus \cite[Definition~6.1]{hayami-paper2-2026}.
+
+For a base point \(y_0\) and a direction \(\xi\in\Z^d\setminus\{0\}\), let \(\rho_\xi\) be the generic rank of \(A(t)=D_{k+1}(y_0+t\xi)\).
+The Ray theorem \cite[Theorem~7.1]{hayami-paper2-2026} gives exponents \(0\le e_1\le\dots\le e_{\rho_\xi}\).
+We call \(r_k(\xi;y_0)=e_{\rho_\xi}\) the \emph{ray exponent}, and we set \(r_k(\xi;y_0)=0\) when \(\rho_\xi=0\).
+
+For \(N\ge2\), let \(Y_N\) be the cover of \(X\) that belongs to the composite \(\pi_1(X)\to\Z^d\to(\Z/N)^d\).
+Put \(\T^d[N]=(N^{-1}\Z/\Z)^d\).
+By \cite[Lemma~8.2]{hayami-paper2-2026},
+\begin{equation}\label{eq:p3-fourier}
+  \Fill_k(Y_N)=\max_{y\in\T^d[N]}M_{X,k}(y).
+\end{equation}
+We write \(\varphi(N)\) for Euler's totient function and \(\dist(x,\Z)\) for the distance from a real number \(x\) to the nearest integer.
+
+\paragraph{The curved example.}
+Let
+\[
+  G(y)=2\cos(2\pi y_1)+2\cos(2\pi y_2)-1,\qquad S=\{y\in\T^2:G(y)=0\}.
+\]
+This is the curve of \cite[Example~3.2]{hayami-paper2-2026}, and \(G(y)=F(t(y))\) with \(F=t_1+t_1^{-1}+t_2+t_2^{-1}-1\).
+For each \(m\ge1\), let \(X_m\) be the complex of \cite[Theorem~3.1]{hayami-paper2-2026} with the single cell attached along \(F^m\) in degree \(k=3\).
+We write \(X_{m,N}\) for its cover \(Y_N\).
+The proof of that theorem shows that \(M_{X_m,3}(y)=\abs{G(y)}^{-m}\) off \(S\), and \(M_{X_m,3}=0\) on \(S\).
+Put
+\[
+  g(N)=\min\{\abs{G(y)}:y\in\T^2[N],\ G(y)\ne0\}.
+\]
+Then \eqref{eq:p3-fourier} gives the exact formula
+\begin{equation}\label{eq:p3-fill-g}
+  \Fill_3(X_{m,N})=g(N)^{-m}\qquad(N\ge2).
+\end{equation}
+So every upper bound on \(g(N)\) is a lower bound on the filling cost, and the other way around.
+
+\subsection{Torsion rays and a Galois upper bound}
+\label{ssec:p3-torsion-ray}
+
+\begin{lemma}\label{lem:p3-vandermonde}
+Let \(f(t)=\sum_{i=1}^s a_ie^{2\pi i\lambda_it}\) with distinct real \(\lambda_i\) and complex \(a_i\).
+If \(f\) is not identically zero, then \(f\) vanishes at \(t=0\) to order at most \(s-1\).
+\end{lemma}
+
+\begin{proof}
+Suppose that \(f^{(\ell)}(0)=0\) for \(0\le\ell\le s-1\).
+These equations read \(\sum_ia_i(2\pi i\lambda_i)^\ell=0\).
+Their matrix is a Vandermonde matrix in the distinct numbers \(2\pi i\lambda_i\), so it is invertible.
+Hence every \(a_i\) is zero, and \(f\equiv0\).
+\end{proof}
+
+\begin{theorem}[Torsion rays and Galois bound]\label{thm:p3-torsion-ray}
+Let \(X\) be a marked finite complex and \(k\) a degree with \(\rho_{k+1}>0\).
+\begin{enumerate}
+\item \emph{Lower bound.}
+Let \(y_0\in\T^d\) be a torsion point of order \(n_0\), and let \(\xi\in\Z^d\setminus\{0\}\) with \(\rho_\xi>0\).
+Put \(r=r_k(\xi;y_0)\).
+There are \(a>0\) and \(N_0\), which depend on \(X,k,y_0\) and \(\xi\), such that
+\[
+  \Fill_k(Y_N)\ge a\,N^{r}\qquad\text{for every }N\ge N_0\text{ with }n_0\mid N.
+\]
+This holds whether or not the ray \(y_0+t\xi\) lies inside \(\mathcal D_k\).
+\item \emph{Uniform cap.}
+Let \(S_k\) be the largest number of monomials of any minor of \(D_{k+1}\), viewed as a Laurent polynomial.
+Then \(r_k(\xi;y_0)\le S_k-1\) for every \(y_0\in\T^d\) and every \(\xi\in\Z^d\).
+In particular, the maximum \(R_k^{\rm tors}\) of \(r_k(\xi;y_0)\) over torsion points \(y_0\) and integer directions \(\xi\) exists.
+It is attained by one pair, which gives \(\Fill_k(Y_N)\ge aN^{R_k^{\rm tors}}\) along the multiples of one integer.
+\item \emph{Torsion cosets.}
+Let \(V_k\subset(\C^*)^d\) be the common zero set of the \(\rho_{k+1}\times\rho_{k+1}\) minors of \(D_{k+1}\).
+Then \(\mathcal D_k=V_k\cap\T^d\), and the torsion points of \(\mathcal D_k\) lie in finitely many torsion cosets contained in \(V_k\).
+If all these cosets are points, then the torsion points of \(\mathcal D_k\) and their orders form a finite list.
+\item \emph{Galois upper bound.}
+There are constants \(C\) and \(K\ge1\) such that \(\Fill_k(Y_N)\le C\,K^{\varphi(N)/2}\) for every \(N\ge3\).
+For the curve, \(g(N)\ge5^{1-\varphi(N)/2}\) for every \(N\ge3\).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Since \(n_0\mid N\), the point \(y_0\) lies in \(\T^d[N]\).
+Since \(\xi\) is an integer vector, the point \(y_N=y_0+\xi/N\) also lies in \(\T^d[N]\).
+So \eqref{eq:p3-fourier} gives \(\Fill_k(Y_N)\ge M_{X,k}(y_N)\).
+The Ray theorem gives \(t_0>0\) and \(a>0\) with \(M_{X,k}(y_0+t\xi)\ge a\abs t^{-r}\) for \(0<\abs t<t_0\).
+Take \(t=1/N\) and \(N_0>1/t_0\).
+
+The proof never needs \(y_N\notin\mathcal D_k\), because \(M_{X,k}\) is finite on \(\mathcal D_k\).
+Two cases can occur.
+If the ray is not contained in \(\mathcal D_k\), then \(\rho_\xi=\rho_{k+1}\).
+The sum of the squared \(\rho_{k+1}\)-minors along the ray is then a nonzero real-analytic function of \(t\), so its zeros near \(t=0\) are isolated.
+After we shrink \(t_0\), the points \(y_N\) lie off \(\mathcal D_k\), and the bound also holds for the filling constant \(F_k\).
+If the ray lies inside \(\mathcal D_k\), then \(\rho_\xi<\rho_{k+1}\) and every \(y_N\) is an exact hit.
+The Ray theorem still controls \(\sigma_{\rho_\xi}(A(t))\), which is the smallest positive singular value for small \(t\ne0\).
+So the bound holds for \(M_{X,k}\), while \(F_k=+\infty\) at these points.
+
+(2) Fix \(y_0\) and \(\xi\) with \(\rho_\xi>0\); otherwise \(r_k=0\).
+Some \(\rho_\xi\times\rho_\xi\) minor of \(A(t)\) is not identically zero.
+It has the form \(\mathcal M(y_0+t\xi)\), where \(\mathcal M=\sum_gb_gt^g\) is a minor of \(D_{k+1}\) with at most \(S_k\) monomials.
+As a function of \(t\), it equals \(\sum_gb_ge^{2\pi i\inner g{y_0}}e^{2\pi it\inner g\xi}\).
+After we collect equal frequencies \(\inner g\xi\), it has at most \(S_k\) distinct frequencies.
+By \cref{lem:p3-vandermonde}, it vanishes at \(t=0\) to order at most \(S_k-1\).
+The gcd \(\delta_{\rho_\xi}\) of the \(\rho_\xi\)-minors divides this minor in \(\C\{t\}\).
+By the Ray theorem, \(r_k=\ord\delta_{\rho_\xi}-\ord\delta_{\rho_\xi-1}\le\ord\delta_{\rho_\xi}\le S_k-1\).
+So the ray exponents form a bounded set of nonnegative integers, and their maximum is attained.
+
+(3) A point of \(\T^d\) lies in \(\mathcal D_k\) exactly when all \(\rho_{k+1}\)-minors vanish there, so \(\mathcal D_k=V_k\cap\T^d\).
+Torsion points are unimodular, so the torsion points of \(\mathcal D_k\) are the torsion points of \(V_k\).
+Laurent's theorem \cite{laurent-1984} says that the torsion points of a subvariety of \((\C^*)^d\) lie in finitely many torsion cosets contained in it.
+The last sentence of (3) follows.
+We do not claim a bound that is uniform along a positive-dimensional coset.
+Part (2) bounds the exponents there, but the constants \(a\) and \(N_0\) of part (1) may degenerate along the coset.
+
+(4) Let \(y\in\T^d[N]\) with \(\rho=\rank D_{k+1}(y)>0\); points with \(\rho=0\) contribute \(M_{X,k}(y)=0\).
+Let \(P_\rho(y)\) be the sum of the squared moduli of the \(\rho\times\rho\) minors of \(D_{k+1}(y)\).
+By the Cauchy--Binet formula, \(P_\rho(y)=\sigma_1^2\cdots\sigma_\rho^2\).
+With \(B=\max_{y\in\T^d}\norm{D_{k+1}(y)}\), this gives
+\begin{equation}\label{eq:p3-cauchy-binet}
+  M_{X,k}(y)^2=\sigma_\rho^{-2}\le\frac{B^{2(\rho-1)}}{P_\rho(y)} .
+\end{equation}
+Each minor is a Laurent polynomial \(\mathcal M\) with integer coefficients.
+On the torus, \(\overline{\mathcal M(y)}=\mathcal M(-y)\), so \(P_\rho(y)=\sum\mathcal M(y)\mathcal M(-y)\).
+At \(y\in\T^d[N]\), this is an algebraic integer in the cyclotomic field \(\Q(\zeta_N)\).
+The automorphism \(\zeta_N\mapsto\zeta_N^{c}\), for \(c\in(\Z/N)^*\), sends \(P_\rho(y)\) to \(P_\rho(cy)\).
+In particular, \(c=-1\) fixes it, so \(P_\rho(y)\) lies in the real subfield, whose degree is \(\varphi(N)/2\) for \(N\ge3\).
+The number \(P_\rho(y)\) is nonzero, and so are its conjugates.
+Its norm to \(\Q\) is therefore a nonzero integer.
+Put \(K_0=\max\{1,\max_\rho\max_y P_\rho(y)\}\).
+Every conjugate other than \(P_\rho(y)\) itself is at most \(K_0\), so \(P_\rho(y)\ge K_0^{1-\varphi(N)/2}\).
+With \eqref{eq:p3-cauchy-binet}, this gives \(M_{X,k}(y)\le\max\{1,B\}^{\rho_{k+1}}K_0^{\varphi(N)/4}\).
+Take \(K=K_0^{1/2}\) and \(C=\max\{1,B\}^{\rho_{k+1}}\).
+
+For the curve, \(G(y)\) is itself a real algebraic integer in \(\Q(\zeta_N)\) when \(y\in\T^2[N]\).
+Its conjugates are the numbers \(G(cy)\), and each has modulus at most \(5\).
+The same norm argument gives \(\abs{G(y)}\ge5^{1-\varphi(N)/2}\) whenever \(G(y)\ne0\).
+\end{proof}
+
+The Galois bound is the only general lower bound on \(g(N)\) that we can prove.
+Everything below about \(g(N)\) is an upper bound on \(g(N)\), that is, a lower bound on the filling cost.
+
+\subsection{One variable: two-sided growth and Diophantine oscillation}
+\label{ssec:p3-d1}
+
+Let \(d=1\) and \(\rho_{k+1}>0\).
+Then \(\mathcal D_k\subset\T\) is finite.
+Indeed, it is the zero set of the sum of the squared \(\rho_{k+1}\)-minors, which is a trigonometric polynomial in one variable and is not identically zero \cite[Lemma~6.2]{hayami-paper2-2026}.
+For \(\theta\in\mathcal D_k\), put \(r_\theta=r_k(1;\theta)\).
+This is the top elementary-divisor exponent of \(D_{k+1}(\theta+t)\) over \(\C\{t\}\).
+It is at least \(1\), because the gcd of the \(\rho_{k+1}\)-minors vanishes at \(\theta\).
+In general it is not the multiplicity of a root of one minor.
+
+We call \(\theta\) a \emph{cyclotomic root} if \(\theta\in\Q/\Z\), and a \emph{non-torsion root} otherwise.
+Put \(h_c=\max r_\theta\) over the cyclotomic roots and \(h_0=\max r_\theta\) over the non-torsion roots, with \(\max\emptyset=0\).
+For irrational \(\theta\), the irrationality exponent is
+\[
+  \mu(\theta)=1+\limsup_{N\to\infty}\frac{-\log\dist(N\theta,\Z)}{\log N}.
+\]
+Dirichlet's theorem gives \(\mu(\theta)\ge2\).
+
+\begin{theorem}[One variable]\label{thm:p3-d1}
+Let \(d=1\) and \(\rho_{k+1}>0\).
+Put
+\[
+  \Phi(N)=\max\Bigl\{1,\ N^{h_c},\ \max_{\theta\text{ non-torsion}}\Bigl(\frac{N}{\dist(N\theta,\Z)}\Bigr)^{r_\theta}\Bigr\}.
+\]
+\begin{enumerate}
+\item There are \(0<a\le C\) and \(N_*\) such that \(a\,\Phi(N)\le\Fill_k(Y_N)\le C\,\Phi(N)\) for every \(N\ge N_*\).
+No congruence condition on \(N\) is needed.
+\item The growth exponents are
+\begin{align*}
+  \liminf_{N\to\infty}\frac{\log\Fill_k(Y_N)}{\log N}&=\max\{h_c,h_0\},\\
+  \limsup_{N\to\infty}\frac{\log\Fill_k(Y_N)}{\log N}&=\max\Bigl\{h_c,\ \max_{\theta\text{ non-torsion}}r_\theta\,\mu(\theta)\Bigr\}.
+\end{align*}
+So the limit exists if and only if \(h_c\ge r_\theta\mu(\theta)\) for every non-torsion root \(\theta\).
+If some non-torsion root has \(2r_\theta>h_c\), then the growth oscillates.
+\end{enumerate}
+\end{theorem}
+
+The threshold \(N_*\) cannot be removed in general.
+For \(D_{k+1}=(t^2-1)\) and \(N=2\), every point of \(\T[2]\) kills the differential, so \(\Fill_k(Y_2)=0\) while \(\Phi(2)=2\).
+
+\begin{proof}
+(1) Choose \(t_0>0\) so small that the windows \((\theta-t_0,\theta+t_0)\), for \(\theta\in\mathcal D_k\), are disjoint and cover less than half of \(\T\).
+Shrink \(t_0\) so that the Ray theorem holds in each window with \(\xi=1\).
+Then \(M_{X,k}(\theta+t)\) is comparable to \(\abs t^{-r_\theta}\) for \(0<\abs t<t_0\).
+Outside the windows, the rank is \(\rho_{k+1}\), so \(\sigma_{\rho_{k+1}}\) is continuous and positive on a compact set.
+Hence \(M_{X,k}\) is bounded there, and also bounded below by \(1/B\).
+At \(\theta\) itself, \(M_{X,k}(\theta)\) is a finite number.
+
+Let \(\delta_N(\theta)\) be the distance from \(\theta\) to the nearest point of \(\T[N]\) other than \(\theta\).
+Take \(N_*\ge4\) with \(N_*>2/t_0\).
+Then every window contains a grid point other than its center, and some grid point lies outside all windows.
+By \eqref{eq:p3-fourier}, \(\Fill_k(Y_N)\) is therefore comparable to the largest of \(1\) and the numbers \(\delta_N(\theta)^{-r_\theta}\).
+It remains to compute \(\delta_N(\theta)\).
+
+Let \(\theta=b/n_0\) be a cyclotomic root in lowest terms.
+If \(n_0\mid N\), then \(\theta\in\T[N]\) and \(\delta_N(\theta)=1/N\).
+If \(n_0\nmid N\), then \(\delta_N(\theta)=\dist(N\theta,\Z)/N\), and \(\dist(N\theta,\Z)\in[1/n_0,1/2]\).
+In both cases \(\delta_N(\theta)^{-r_\theta}\) is comparable to \(N^{r_\theta}\), with constants that depend only on \(n_0\) and \(r_\theta\).
+If \(\theta\) is a non-torsion root, then \(\theta\notin\T[N]\) and \(\delta_N(\theta)=\dist(N\theta,\Z)/N\).
+
+(2) For the limsup, note that the limsup of the logarithm of a finite maximum is the maximum of the limsups.
+For a non-torsion root, \(\limsup r_\theta\log(N/\dist(N\theta,\Z))/\log N=r_\theta\mu(\theta)\) by the definition of \(\mu\).
+
+For the liminf, the lower bound \(\max\{h_c,h_0\}\) follows from part (1) and \(\dist(N\theta,\Z)\le1/2\).
+For the upper bound, let \(\theta_1,\dots,\theta_s\) be the non-torsion roots; if \(s=0\) there is nothing to prove.
+Let \(H\) be the closure of \(\{N(\theta_1,\dots,\theta_s):N\in\Z\}\) in \(\T^s\).
+It is a closed subgroup, and the sequence \(N(\theta_1,\dots,\theta_s)\), \(N\ge1\), is equidistributed for the Haar measure of \(H\).
+This is Weyl's criterion: a character of \(\T^s\) is either trivial on \(H\), or its values along the sequence average to zero.
+Each \(\theta_i\) is irrational, so the projection of \(H\) to the \(i\)-th coordinate is onto \(\T\).
+It therefore sends the Haar measure of \(H\) to the Haar measure of \(\T\).
+So the open set \(U=\{h\in H:\min_i\dist(h_i,\Z)>\epsilon\}\) has Haar measure at least \(1-2s\epsilon\).
+For \(\epsilon<1/(2s)\), equidistribution shows that the set of \(N\) with \(N(\theta_i)_i\in U\) has positive lower density.
+Along these \(N\), part (1) gives \(\Fill_k(Y_N)\le C\epsilon^{-h_0}N^{\max\{h_c,h_0\}}\).
+
+The remaining claims follow by comparing the two formulas.
+Since \(r_\theta\ge1\) and \(\mu(\theta)\ge2\), every non-torsion root has \(r_\theta\mu(\theta)>r_\theta\).
+\end{proof}
+
+\paragraph{A polynomial bound from linear forms in logarithms.}
+\Cref{thm:p3-d1} reduces the growth to the irrationality exponents \(\mu(\theta)\).
+These are finite, and an explicit bound comes from the theorem of Baker and W\"ustholz \cite{baker-wustholz-1993}.
+We use it in the form restated by Chim, Pink and Ziegler (arXiv:1604.04719, Theorem~2).
+We have checked this restatement, but not the original paper.
+
+Let \(\alpha_1,\dots,\alpha_n\ne0,1\) be algebraic numbers in a number field of degree \(D\).
+Let \(b_1,\dots,b_n\) be integers, not all zero, and put \(B=\max\{\abs{b_1},\dots,\abs{b_n},e\}\).
+Put \(\Lambda=\sum_ib_i\log\alpha_i\) for fixed choices of the logarithms.
+If \(\Lambda\ne0\), then
+\begin{equation}\label{eq:p3-bw}
+  \log\abs\Lambda\ge-C(n,D)\,h'(\alpha_1)\cdots h'(\alpha_n)\log B,\qquad
+  C(n,D)=18(n+1)!\,n^{n+1}(32D)^{n+2}\log(2nD).
+\end{equation}
+Here \(h'(\alpha)=\max\{h(\alpha),\abs{\log\alpha}/D,1/D\}\), and \(h\) is the absolute logarithmic Weil height.
+
+\begin{proposition}\label{prop:p3-baker}
+Let \(\theta\) be a non-torsion root, and put \(\alpha=e^{2\pi i\theta}\) and \(D=[\Q(\alpha):\Q]\).
+Then \(\dist(N\theta,\Z)\ge(2\pi)^{-1}(2N)^{-\kappa_\theta}\) for every \(N\ge2\), where \(\kappa_\theta=C(2,D)\,h'(\alpha)\,\pi/D\).
+Hence \(\mu(\theta)\le1+\kappa_\theta\), and
+\[
+  \Fill_k(Y_N)\le C\,N^{\max\{h_c,\ \max_\theta r_\theta(1+\kappa_\theta)\}}\qquad(N\ge N_*),
+\]
+where the inner maximum runs over the non-torsion roots.
+\end{proposition}
+
+\begin{proof}
+The number \(\alpha\) is algebraic and unimodular, and it is not a root of unity.
+Take \(n=2\), \(\alpha_1=\alpha\) and \(\alpha_2=-1\), with \(\log\alpha=2\pi i\theta\) for \(\theta\in(0,1)\) and \(\log(-1)=\pi i\).
+Let \(p\) be the integer nearest to \(N\theta\), and put \(b_1=N\) and \(b_2=-2p\).
+Then \(\Lambda=2\pi i(N\theta-p)\), so \(\abs\Lambda=2\pi\dist(N\theta,\Z)\).
+Since \(\theta\) is irrational, \(\Lambda\ne0\).
+Since \(0\le p\le N\), we have \(B\le2N\).
+Finally, \(h'(-1)=\pi/D\), because \(-1\) has height zero.
+Now \eqref{eq:p3-bw} gives the bound on \(\dist(N\theta,\Z)\), and \cref{thm:p3-d1} gives the rest.
+\end{proof}
+
+\begin{remark}\label{rem:p3-lmn}
+The bound \eqref{eq:p3-bw} is linear in \(\log B\), and this is what makes the growth polynomial.
+Laurent, Mignotte and Nesterenko proved two-logarithm bounds with far better constants \cite[Corollary~2]{laurent-mignotte-nesterenko-1995}.
+For multiplicatively independent \(\alpha_1,\alpha_2\), their bound has the shape
+\(\log\abs\Lambda\ge-C'D^4\bigl(\max\{\log b',21/D,1/2\}\bigr)^2\log A_1\log A_2\).
+Here \(b'\) is a weighted size of the coefficients, so \(\log b'\) is of order \(\log N\) in our application.
+The square of \(\log b'\) then yields only \(\dist(N\theta,\Z)\ge N^{-C''\log N}\), which is a quasi-polynomial bound.
+Also, \(-1\) is a root of unity, so the pair \((\alpha,-1)\) does not satisfy the independence hypothesis.
+For these reasons we use Baker--W\"ustholz, although its constant is huge.
+\end{remark}
+
+\begin{example}[The knot \(5_2\)]\label{ex:p3-knot52}
+Let \(X\) be the presentation complex of the Schubert presentation \(\langle a,b\mid aw=wb\rangle\) of the two-bridge knot \(b(7,3)\), which is \(5_2\).
+Its Alexander polynomial is \(\Delta(t)=2t^2-3t+2\).
+The Fox derivatives satisfy \(\partial r/\partial a=-\partial r/\partial b=\pm t^j\Delta(t)\) after abelianization, as the verifier checks.
+So \(D_2(y)\) is the column \(u(t)(\Delta(t),-\Delta(t))^{\top}\) with \(\abs{u}=1\) and \(t=e^{2\pi iy}\), and
+\[
+  M_{X,1}(y)=\frac1{\sqrt2\,\abs{\Delta(e^{2\pi iy})}}
+\]
+wherever \(\Delta(e^{2\pi iy})\ne0\).
+This is the cost \(\Fill^{(1)}\) of \cite[Theorem~5.1]{hayami-paper2-2026}.
+
+The roots of \(\Delta\) are \(\alpha^{\pm1}=(3\pm i\sqrt7)/4\).
+They lie on the unit circle, because the discriminant is \(-7\) and the product of the roots is \(1\).
+They are not algebraic integers, so they are not roots of unity.
+Hence \(\mathcal D_1=\{\pm\theta\}\) with \(\theta=\arccos(3/4)/(2\pi)=0.11502672808\ldots\), and \(r_\theta=1\).
+Since \(\Delta(1)=1\) and \(\Delta\) has no cyclotomic factor, \(h_c=0\).
+\Cref{thm:p3-d1} gives
+\[
+  \Fill_1(Y_N)\asymp\frac{N}{\dist(N\theta,\Z)}.
+\]
+The verifier finds \(\Fill_1(Y_N)\dist(N\theta,\Z)/N\in[0.0365,\,0.0813]\) for every \(2\le N\le5000\), so here \(N_*=2\) suffices in that range.
+
+The filling cost therefore oscillates.
+It is at least a constant times \(N\) for every \(N\).
+It is at most a constant times \(N\) on a set of \(N\) of positive lower density.
+It is at least a constant times \(N^2\) for infinitely many \(N\), namely the denominators of the continued-fraction convergents of \(\theta\).
+For the constants of \cref{prop:p3-baker}, the minimal polynomial \(2x^2-3x+2\) has Mahler measure \(2\), so \(h(\alpha)=(\log2)/2\approx0.347\).
+Also \(\abs{\log\alpha}/2=\pi\theta\approx0.361\) and \(1/D=1/2\), so \(h'(\alpha)=1/2\).
+With \(C(2,2)=864\cdot64^4\log8\approx3.01\times10^{10}\), we get \(\kappa_\theta\approx2.37\times10^{10}\).
+So the proved upper bound is \(\Fill_1(Y_N)\le C\,N^{1+\kappa_\theta}\).
+
+The true limsup exponent is \(\mu(\theta)\), and we cannot determine it.
+By the Gelfond--Schneider theorem, \(\theta\) is transcendental.
+Indeed, if \(\theta\) were algebraic and irrational, then \(\alpha=(-1)^{2\theta}\) would be transcendental.
+So Roth's theorem does not apply, and \(\mu(\theta)=2\) remains open (\cref{ssec:p3-open}).
+\end{example}
+
+\subsection{The torsion zeros of the curve}
+\label{ssec:p3-mann}
+
+We now return to the curve \(G=0\).
+Its torsion points decide where the torsion-ray bound applies, and the chord construction below starts from them.
+
+\begin{theorem}[Torsion zeros]\label{thm:p3-mann}
+The torsion points \(y\in(\Q/\Z)^2\) with \(G(y)=0\) are exactly the following \(20\) points.
+\begin{itemize}
+\item Order \(3\) (four points): \((\pm1/3,0)\) and \((0,\pm1/3)\).
+\item Order \(10\) (eight points): \((\pm1/10,\pm3/10)\) and \((\pm3/10,\pm1/10)\).
+\item Order \(12\) (eight points): \((\pm1/4,\pm1/6)\) and \((\pm1/6,\pm1/4)\).
+\end{itemize}
+\end{theorem}
+
+We use Mann's theorem \cite{mann-1965}.
+Let \(\sum_{i=1}^ka_i\zeta_i=0\), where the \(a_i\) are nonzero rationals and the \(\zeta_i\) are distinct roots of unity.
+Suppose that no nonempty proper subsum vanishes.
+Then \((\zeta_i/\zeta_j)^{M}=1\) for all \(i,j\), where \(M\) is the product of the primes \(p\le k\).
+
+\begin{proof}
+Put \(x=e^{2\pi iy_1}\) and \(z=e^{2\pi iy_2}\).
+Then \(G(y)=0\) says that the multiset \(\{x,x^{-1},z,z^{-1},-1\}\) of five roots of unity sums to zero.
+A vanishing multiset splits into minimal vanishing sub-multisets.
+Each part has at least two elements, so the sizes are \(5\) or \(2+3\).
+
+\emph{Case 5.}
+Suppose that the whole multiset is minimal.
+Group equal roots and add their coefficients.
+A vanishing subsum in Mann's sense would come from a proper vanishing sub-multiset, so there is none.
+There are at most five distinct roots, so \(M\) divides \(2\cdot3\cdot5=30\).
+Comparing each term with \(-1\) gives \(x^{30}=z^{30}=1\), so \(y\in(\tfrac1{30}\Z/\Z)^2\).
+We test all \(900\) such points exactly, in the ring \(\Z[x]/(\Phi_{30})\).
+The zeros are the four points of order \(3\) and the eight points of order \(10\).
+As a numerical cross-check, \(G\) takes values in the real subfield of \(\Q(\zeta_{30})\), which has degree \(4\).
+Its conjugates have modulus at most \(5\), so a nonzero value has modulus at least \(5^{-3}=0.008\).
+The smallest nonzero value on this grid is \(0.0437\).
+
+\emph{Case \(2+3\).}
+A two-element part \(\{s,s'\}\) vanishes exactly when \(s'=-s\).
+There are ten two-element subsets of \(\{x,x^{-1},z,z^{-1},-1\}\).
+\begin{enumerate}
+\item \(\{x,x^{-1}\}\): then \(x^2=-1\), so \(x=\pm i\). The rest gives \(z+z^{-1}=1\), so \(z=e^{\pm\pi i/3}\). This yields \((\pm1/4,\pm1/6)\).
+\item \(\{z,z^{-1}\}\): by symmetry, this yields \((\pm1/6,\pm1/4)\).
+\item \(\{x,-1\}\) or \(\{x^{-1},-1\}\): then \(x=1\), and the rest gives \(1+z+z^{-1}=0\), so \(z=e^{\pm2\pi i/3}\). This yields \((0,\pm1/3)\).
+\item \(\{z,-1\}\) or \(\{z^{-1},-1\}\): by symmetry, this yields \((\pm1/3,0)\).
+\item \(\{x,z\}\): then \(z=-x\), and the rest is \(x^{-1}+z^{-1}-1=-1\ne0\). This is impossible.
+\item \(\{x,z^{-1}\}\): then \(z=-x^{-1}\), and the rest is \(x^{-1}+z-1=-1\ne0\). This is impossible.
+\item \(\{x^{-1},z\}\) and \(\{x^{-1},z^{-1}\}\): these are the last two cases with \(x\) replaced by \(x^{-1}\). They are impossible.
+\end{enumerate}
+The argument works with multisets throughout, so it also covers coincident terms such as \(x=x^{-1}\) or \(x=z\).
+The union of the two cases is the list of \(20\) points.
+\end{proof}
+
+The verifier also tests every grid \((\Z/N)^2\) with \(N\le200\) exactly.
+It finds \(552\) grid zeros in total, and all of them are among the \(20\) points.
+
+\subsection{Strict convexity and a bound at every level}
+\label{ssec:p3-convex}
+
+For \(0<c<4\), put \(F_c(y)=2\cos(2\pi y_1)+2\cos(2\pi y_2)-c\) and \(S_c=\{F_c=0\}\).
+Put \(g_c(N)=\min\{\abs{F_c(y)}:y\in\T^2[N],\ F_c(y)\ne0\}\).
+So \(G\) is \(F_c\) at \(c=1\), and \(g=g_1\).
+We write \(F_i=\partial F_c/\partial y_i\) and \(F_{ij}\) for the second derivatives; note that \(F_{12}=0\).
+
+\begin{theorem}[Strict convexity and every-level growth]\label{thm:p3-convex}
+Let \(0<c<4\).
+\begin{enumerate}
+\item The curve \(S_c\) is regular, and on \(S_c\)
+\begin{equation}\label{eq:p3-curvature}
+  -\bigl(F_{11}F_2^2+F_{22}F_1^2\bigr)=64\pi^4c\bigl(1-\cos2\pi y_1\cos2\pi y_2\bigr)\ge64\pi^4c\Bigl(1-\frac{c^2}{16}\Bigr)>0 .
+\end{equation}
+So the curvature of \(S_c\) never vanishes, and \(S_c\) contains no segment of a straight line.
+\item There are \(A_c\) and \(N_c\) such that \(g_c(N)\le A_cN^{-4/3}\) for every \(N\ge N_c\).
+\item For \(c\in\{1,2,3\}\), let \(X^{(c)}_m\) be the complex of \cite[Theorem~3.1]{hayami-paper2-2026} for \(F_c\) in degree \(3\).
+Then \(\Fill_3(X^{(c)}_{m,N})\ge A_c^{-m}N^{4m/3}\) for every \(N\ge N_c\).
+In particular, \(c=1\) gives \(\Fill_3(X_{m,N})\ge A^{-m}N^{4m/3}\) for every large \(N\), with no congruence condition, where \(A\) is the constant \(A_c\) at \(c=1\).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Write \(u=\cos2\pi y_1\) and \(v=\cos2\pi y_2\).
+Then \(F_i=-4\pi\sin2\pi y_i\) and \(F_{ii}=-8\pi^2\cos2\pi y_i\), so
+\[
+  -\bigl(F_{11}F_2^2+F_{22}F_1^2\bigr)=128\pi^4\bigl(u(1-v^2)+v(1-u^2)\bigr)=128\pi^4(u+v)(1-uv).
+\]
+On \(S_c\) we have \(u+v=c/2\), which gives the identity.
+For the bound, \(uv\le((u+v)/2)^2=c^2/16<1\).
+The gradient vanishes only where \(u,v\in\{\pm1\}\), and then \(u+v\in\{-2,0,2\}\).
+So the gradient does not vanish on \(S_c\) when \(0<c<4\).
+The left side of \eqref{eq:p3-curvature} is \(\abs{\nabla F_c}^3\) times the curvature of the level curve, up to sign.
+
+(2) Pick a point \(y^\circ\in S_c\) with \(\sin2\pi y^\circ_1\ne0\).
+Near it, write \(S_c\) as a graph \(y_1=h(y_2)\) for \(\abs{y_2-y^\circ_2}\le\eta\).
+Implicit differentiation gives \(h''=-(F_{11}F_2^2+F_{22}F_1^2)/F_1^3\) on the graph, which is nonzero by part (1).
+After we shrink \(\eta\), there is \(\lambda>0\) with \(\lambda\le\abs{h''}\le2\lambda\) on the patch.
+
+Let \(\mathcal B_N\) be the set of integers \(b\) with \(\abs{b/N-y^\circ_2}\le\eta\).
+It has \(J_N\) elements, and \(J_N\) is comparable to \(N\).
+For \(b\in\mathcal B_N\), put \(f(b)=Nh(b/N)\).
+Then \(\abs{f''}\) lies between \(\lambda/N\) and \(2\lambda/N\).
+For each integer \(j\ge1\), van der Corput's second-derivative test \cite[Theorem~5.9]{titchmarsh-1986}, \cite[Theorem~2.2]{graham-kolesnik-1991} gives
+\[
+  \Bigl\lvert\sum_{b\in\mathcal B_N}e^{2\pi ijf(b)}\Bigr\rvert\le C_1\Bigl(J_N\Bigl(\frac jN\Bigr)^{1/2}+\Bigl(\frac Nj\Bigr)^{1/2}\Bigr).
+\]
+Let \(\mathcal E_N\) be the discrepancy of the fractional parts of \(f(b)\), \(b\in\mathcal B_N\).
+The Erd\H{o}s--Tur\'an inequality \cite[Chapter~2, Theorem~2.5]{kuipers-niederreiter-1974} gives, for every \(L\ge1\),
+\[
+  \mathcal E_N\le C_2\Bigl(\frac1L+\sum_{j\le L}\frac1j\Bigl(\Bigl(\frac jN\Bigr)^{1/2}+(jN)^{-1/2}\Bigr)\Bigr)
+  \le C_3\Bigl(\frac1L+\Bigl(\frac LN\Bigr)^{1/2}+N^{-1/2}\Bigr).
+\]
+With \(L=N^{1/3}\), this gives \(\mathcal E_N\le C_4N^{-1/3}\).
+
+Put \(\delta=AN^{-1/3}\) with \(A\ge2C_4\).
+The set \(\{x:\dist(x,\Z)<\delta\}\) is a union of two intervals of total length \(2\delta\).
+So the number of \(b\in\mathcal B_N\) with \(\dist(f(b),\Z)<\delta\) is at least \(2J_N(\delta-\mathcal E_N)\ge AJ_NN^{-1/3}\).
+This number tends to infinity like \(N^{2/3}\).
+
+For each such \(b\), let \(a_b\) be the integer nearest to \(f(b)\), and put \(y_b=(a_b/N,b/N)\in\T^2[N]\).
+Since \(F_c(h(b/N),b/N)=0\) and \(\abs{F_1}\le4\pi\), the mean value theorem gives
+\[
+  \abs{F_c(y_b)}\le4\pi\,\abs{a_b/N-h(b/N)}=\frac{4\pi\dist(f(b),\Z)}N<4\pi A\,N^{-4/3}.
+\]
+It remains to find one \(b\) with \(F_c(y_b)\ne0\).
+A zero \(y_b\) would be a torsion point of the curve \(\{t_1+t_1^{-1}+t_2+t_2^{-1}=c\}\subset(\C^*)^2\).
+By Laurent's theorem \cite{laurent-1984}, these torsion points lie in finitely many torsion cosets inside the curve.
+A torsion coset of positive dimension meets \(\T^2\) in a closed straight line, which part (1) excludes.
+So the curve has finitely many torsion points, and for large \(N\) some \(y_b\) has \(F_c(y_b)\ne0\).
+(For \(c=1\), \cref{thm:p3-mann} gives the finite list directly.)
+Take \(A_c=4\pi A\).
+
+(3) For \(c\in\{1,2,3\}\), \(F_c\) is an integral Laurent polynomial.
+The curve \(S_c\) is regular and nonempty, so the argument of \cite[Example~3.2]{hayami-paper2-2026} gives the distance condition \cite[Equation~(3.1)]{hayami-paper2-2026}.
+So \cite[Theorem~3.1]{hayami-paper2-2026} applies, and \eqref{eq:p3-fill-g} holds with \(g_c\) in place of \(g\).
+Part (2) gives the bound.
+\end{proof}
+
+For \(c=1\), the verifier computes \(g(N)\) for \(3\le N\le1500\).
+The largest value of \(N^{4/3}g(N)\) over \(7\le N\le1500\) is \(9.53\), at \(N=20\).
+The values at \(N=3\) and \(N=6\) are \(12.98\) and \(10.90\).
+
+\subsection{Chords: curvature cancels the tangent term}
+\label{ssec:p3-chord}
+
+The bound \(N^{-4/3}\) is attained near the points where the tangent slope is badly approximable.
+But it is not the end of the story.
+At the edge of a window of size \(N^{1/3}\), the linear term and the curvature term have the same size.
+A suitable choice of \(N\) makes them cancel, and this gives the exponent \(7/3\).
+
+All \(16\) torsion zeros of orders \(10\) and \(12\) have irrational tangent slopes.
+The maps \((y_1,y_2)\mapsto(\pm y_1,\pm y_2)\) and \((y_1,y_2)\mapsto(y_2,y_1)\) preserve \(G\) and every grid \(\T^2[N]\), and they act on \(\Z^2\).
+The eight points of order \(10\) form one orbit, and so do the eight points of order \(12\).
+So it suffices to treat \(P=(1/10,3/10)\) and \(P=(1/4,1/6)\).
+\begin{itemize}
+\item At \((1/10,3/10)\), \(\nabla G=-4\pi(\sin36^\circ,\sin72^\circ)\). The tangent slope \(dy_2/dy_1\) is \(-(\sqrt5-1)/2\), the negative reciprocal of the golden ratio.
+\item At \((1/4,1/6)\), \(\nabla G=(-4\pi,-2\sqrt3\pi)\). The tangent slope is \(-2/\sqrt3\).
+\item At \((1/3,0)\), \(\nabla G=(-2\sqrt3\pi,0)\). The tangent is vertical, so its slope is rational.
+\end{itemize}
+
+For a torsion zero \(P\) and \(w\in\Z^2\), write
+\[
+  L(w)=\nabla G(P)\cdot w,\qquad Q(w)=\tfrac12\,w^{\top}\operatorname{Hess}G(P)\,w,\qquad f_w(s)=G(P+sw).
+\]
+At the two base points, \(\nabla G(P)=\gamma(1,\beta)\) with \(\gamma\ne0\).
+Here \(\beta=2\cos36^\circ=(1+\sqrt5)/2\) or \(\beta=\sqrt3/2\), so \(L(w)=\gamma(u+\beta v)\) for \(w=(u,v)\).
+Both values of \(\beta\) are quadratic irrationals, so their continued fractions have bounded partial quotients.
+Hence there is \(b_\beta>0\) with \(\abs{u+\beta v}\ge b_\beta/\abs v\) for all integers \(u\) and \(v\ne0\).
+
+\begin{proposition}[Local windows]\label{prop:p3-window}
+\leavevmode
+\begin{enumerate}
+\item Let \(P\) be one of the \(16\) torsion zeros of order \(n_0\in\{10,12\}\).
+There are \(\epsilon,A_1,A_2>0\) such that, for every large \(N\) with \(n_0\mid N\),
+\[
+  \abs{G(P+w/N)}\ge A_1N^{-4/3}\quad\text{for }0<\abs w\le\epsilon N^{1/3},
+\]
+and some \(w\) with \(\abs w\le\epsilon N^{1/3}\) has \(0<\abs{G(P+w/N)}\le A_2N^{-4/3}\).
+\item Let \(P=(1/3,0)\).
+There is \(\epsilon>0\) such that, for every \(N\ge6\) with \(3\mid N\), the grid points \(P+w/N\) with \(w=(u,v)\ne0\), \(\abs u\le\epsilon N\) and \(\abs v\le\epsilon\sqrt N\) satisfy \(\abs{G(P+w/N)}\ge16N^{-2}\).
+The bound is attained at \(w=(0,\pm1)\), where \(\abs{G}=4\sin^2(\pi/N)\le4\pi^2N^{-2}\).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) By symmetry, we may take one of the two base points.
+Taylor's theorem gives
+\begin{equation}\label{eq:p3-taylor}
+  G(P+w/N)=\frac{L(w)}N+\frac{Q(w)}{N^2}+R,\qquad\abs R\le C_5\frac{\abs w^3}{N^3}.
+\end{equation}
+If \(v\ne0\), then \(\abs{L(w)}\ge\abs\gamma b_\beta/\abs v\ge\abs\gamma b_\beta/\abs w\).
+If \(v=0\), then \(\abs{L(w)}=\abs\gamma\abs u\ge\abs\gamma\ge\abs\gamma/\abs w\).
+So \(\abs{L(w)}/N\ge C_6/(\abs wN)\ge C_6\epsilon^{-1}N^{-4/3}\) in the window.
+The other two terms are at most \(C_7\abs w^2/N^2\le C_7\epsilon^2N^{-4/3}\).
+For small \(\epsilon\), the first bound wins and gives \(A_1\).
+
+For the second claim, let \(p_j/q_j\) be the convergents of \(\beta\) and \(w_j=(-p_j,q_j)\).
+Then \(\abs{L(w_j)}\le\abs\gamma/q_j\).
+Consecutive denominators satisfy \(q_{j+1}\le(a^*+1)q_j\), where \(a^*\) bounds the partial quotients.
+So some \(q_j\) lies in \([\epsilon N^{1/3}/(2(a^*+1)),\ \epsilon N^{1/3}/2]\), and then \(\abs{w_j}\le\epsilon N^{1/3}\) for large \(N\).
+By \eqref{eq:p3-taylor}, \(\abs{G(P+w_j/N)}\le A_2N^{-4/3}\).
+The value is not zero for large \(N\).
+Otherwise \(P+w_j/N\) would be a torsion zero other than \(P\) at distance at most \(\epsilon N^{-2/3}\) from \(P\), which \cref{thm:p3-mann} rules out.
+
+(2) Write \(w=(u,v)\), \(a=2\pi u/N\) and \(b=2\pi v/N\).
+A direct computation gives
+\[
+  G(P+w/N)=4\sin(a/2)\sin(a/2-\pi/3)-4\sin^2(b/2).
+\]
+If \(u=0\), then \(\abs G=4\sin^2(\pi v/N)\ge16v^2/N^2\ge16/N^2\), because \(\sin x\ge2x/\pi\) on \([0,\pi/2]\).
+If \(u\ne0\), then \(2\pi/N\le\abs a\le2\pi\epsilon\).
+For small \(\epsilon\), the first term has modulus at least \(\abs a\ge2\pi/N\).
+The second term is at most \(b^2\le4\pi^2\epsilon^2/N\).
+So \(\abs G\ge\pi/N\ge16/N^2\) for small \(\epsilon\) and \(N\ge6\).
+The window must also bound \(u\), because \((2/3,0)\) is another zero on the same horizontal line.
+\end{proof}
+
+\begin{theorem}[Curvature--tangent cancellation]\label{thm:p3-chord}
+Let \(P\) be one of the \(16\) torsion zeros of order \(n_0\in\{10,12\}\).
+There are \(A>0\) and integers \(N_1<N_2<\cdots\), all divisible by \(n_0\), and vectors \(w_j\in\Z^2\) with
+\[
+  0<g(N_j)\le\abs{G(P+w_j/N_j)}\le A\,N_j^{-7/3}.
+\]
+Consequently,
+\[
+  \limsup_{N\to\infty}\frac{-\log g(N)}{\log N}\ge\frac73,\qquad
+  \limsup_{N\to\infty}\frac{\log\Fill_3(X_{m,N})}{\log N}\ge\frac{7m}3>2m.
+\]
+\end{theorem}
+
+The vectors \(w_j\) change with \(j\), and the constants of \cref{thm:p3-torsion-ray}(1) depend on the direction.
+So this theorem is not a consequence of the torsion-ray bound.
+
+\begin{proof}
+By symmetry, we may take \(P=(1/10,3/10)\) or \(P=(1/4,1/6)\).
+Let \(p_j/q_j\) be the convergents of \(\beta\), and let \(w_j=\pm(-p_j,q_j)\), with the sign chosen below.
+Then \(\abs{w_j}\) is comparable to \(q_j\).
+
+\emph{Step 1: a small linear term.}
+We have \(\abs{L(w_j)}=\abs\gamma\abs{q_j\beta-p_j}\le\abs\gamma/q_j\).
+Bounded partial quotients also give \(\abs{q_j\beta-p_j}\ge b_\beta/q_j\).
+So \(\abs{L(w_j)}\) is comparable to \(1/\abs{w_j}\), and in particular \(L(w_j)\ne0\).
+The direction \(w_j/\abs{w_j}\) tends to a unit tangent vector \(\tau\) of \(S\) at \(P\).
+By \eqref{eq:p3-curvature}, \(Q(\tau)\ne0\), so \(\abs{Q(w_j)}\) is comparable to \(\abs{w_j}^2\) for large \(j\).
+The form \(Q\) is even and \(L\) is odd, so we can choose the sign with \(L(w_j)Q(w_j)<0\).
+
+\emph{Step 2: the chord meets the curve again.}
+Write \(w=w_j\), \(L=L(w)\) and \(Q=Q(w)\), and put \(s_0=-L/Q>0\).
+Then \(s_0\) is comparable to \(\abs w^{-3}\).
+Taylor's theorem gives \(f_w(s)=Ls+Qs^2+R(s)\) with \(\abs{R(s)}\le C_5\abs w^3\abs s^3\).
+At \(s=s_0/2\), we get \(f_w=Ls_0/4+R\).
+The main term has modulus comparable to \(\abs w^{-4}\), while \(\abs R\) is at most a constant times \(\abs w^{-6}\).
+At \(s=2s_0\), we get \(f_w=-2Ls_0+R\), which has the opposite sign for large \(j\).
+By the intermediate value theorem, there is \(s^*\in(s_0/2,2s_0)\) with \(f_w(s^*)=0\).
+
+\emph{Step 3: rounding.}
+Let \(N\) be \(n_0\) times the integer nearest to \(1/(n_0s^*)\).
+Then \(n_0\mid N\), and \(P+w/N\in\T^2[N]\).
+Also \(\abs{N-1/s^*}\le n_0/2\), so \(\abs{1/N-s^*}\le n_0s^*/(2N)\).
+For large \(j\), this gives \(1/N\in[s_0/4,4s_0]\), and \(N\) is comparable to \(\abs w^3\).
+
+\emph{Step 4: the size of \(G\).}
+On \([s_0/4,4s_0]\), we have \(f_w'(s)=L+2Qs+R'(s)\) with \(\abs{2Qs}\le8\abs L\) and \(\abs{R'(s)}\le3C_5\abs w^3s^2\).
+The last term is at most a constant times \(\abs w^{-3}\).
+So \(\abs{f_w'}\le C_8/\abs w\) on this interval.
+The mean value theorem gives
+\[
+  \abs{G(P+w/N)}=\abs{f_w(1/N)-f_w(s^*)}\le\frac{C_8}{\abs w}\cdot\frac{n_0s^*}{2N}.
+\]
+Since \(\abs w\) is comparable to \(N^{1/3}\) and \(s^*\) is comparable to \(1/N\), the right side is at most \(A\,N^{-7/3}\).
+
+\emph{Step 5: the value is not zero.}
+If \(G(P+w/N)=0\), then \(P+w/N\) would be a torsion zero other than \(P\).
+Its distance from \(P\) is \(\abs w/N\), which is comparable to \(N^{-2/3}\) and tends to zero.
+This contradicts \cref{thm:p3-mann} for large \(j\).
+
+The numbers \(N\) obtained in this way tend to infinity, so we can pass to a strictly increasing subsequence.
+The statement about \(\Fill_3\) follows from \eqref{eq:p3-fill-g}.
+\end{proof}
+
+The comparison with \(2m\) in \cref{thm:p3-chord} is exact, as the following lemma shows.
+
+\begin{lemma}\label{lem:p3-ray-on-curve}
+For the family \(X_m\), every ray exponent \(r_3(\xi;y_0)\) equals \(0\), \(m\) or \(2m\).
+The value \(2m\) occurs at a torsion point only at the four points of order \(3\), along the tangent direction.
+So the largest torsion-ray exponent is \(R_3^{\rm tors}=2m\), and the torsion-ray bound of \cref{thm:p3-torsion-ray} never gives more than \(N^{2m}\).
+\end{lemma}
+
+\begin{proof}
+The differential \(D_4\) of \(X_m\) is the single entry \(F^m\), so the Ray theorem gives \(r_3(\xi;y_0)=m\cdot\ord_{t=0}G(y_0+t\xi)\).
+If \(y_0\notin S\), the order is \(0\).
+If \(y_0\in S\), the first derivative in \(t\) is \(L(\xi)\).
+If \(L(\xi)=0\), then \(\xi\) is tangent, and the second derivative is \(2Q(\xi)\ne0\) by \eqref{eq:p3-curvature}.
+So the order is \(1\) or \(2\).
+An integer direction is tangent only where the tangent slope is rational.
+Among the \(20\) torsion zeros, this happens only at the four points of order \(3\).
+\end{proof}
+
+\begin{corollary}[Curved versus flat]\label{cor:p3-separation}
+Work in the family of \cite[Theorem~3.1]{hayami-paper2-2026} with a single integral Laurent polynomial \(F\) that satisfies \cite[Equation~(3.1)]{hayami-paper2-2026}.
+\begin{enumerate}
+\item \emph{Flat loci.}
+If the zero set \(S\) of \(F\) on \(\T^d\) is a finite union of torsion cosets, then \(\Fill_k(Y_N)\le C\,N^m\) for every \(N\).
+Also \(\Fill_k(Y_N)\ge a\,N^m\) along the multiples of the order of a torsion point of \(S\).
+\item \emph{The curved oval.}
+For \(F=t_1+t_1^{-1}+t_2+t_2^{-1}-1\), we have \(\Fill_3(X_{m,N})\ge A^{-m}N^{4m/3}\) for every large \(N\) and \(\Fill_3(X_{m,N_j})\ge A^{-m}N_j^{7m/3}\) along a sequence \(N_j\to\infty\).
+\end{enumerate}
+So no flat locus can reproduce the growth of the curved tower.
+The exponent rises from \(m\) to at least \(4m/3\) at every level, and to at least \(7m/3\) infinitely often.
+\end{corollary}
+
+\begin{proof}
+(1) Let \(Z\) be one of the cosets.
+It has the form \(Z=\{y:\inner\ell{y-\zeta}\in\Z\text{ for all }\ell\in\Lambda_Z\}\), where \(\Lambda_Z\subset\Z^d\) is a subgroup with generators \(\ell_1,\dots,\ell_p\) and \(\zeta\) is a torsion point of some order \(n_Z\).
+Let \(y\in\T^d[N]\) with \(y\notin Z\).
+Then some generator has \(\inner{\ell_i}{y-\zeta}\notin\Z\).
+This number lies in \((n_ZN)^{-1}\Z\), so its distance to \(\Z\) is at least \(1/(n_ZN)\).
+The function \(y\mapsto\dist(\inner{\ell_i}{y-\zeta},\Z)\) vanishes on \(Z\) and is \(\abs{\ell_i}\)-Lipschitz.
+So \(\dist(y,Z)\ge1/(\abs{\ell_i}n_ZN)\).
+Taking the minimum over the finitely many cosets gives \(\dist(y,S)\ge a_0/N\) for every grid point \(y\notin S\).
+Near \(S\), the proof of \cite[Theorem~3.1]{hayami-paper2-2026} gives \(M(y)\le U\dist(y,S)^{-m}\), and \(M\) is bounded away from \(S\).
+On \(S\), \(M=0\).
+This proves the upper bound.
+
+For the lower bound, let \(y_0\in S\) be a torsion point of order \(n_0\).
+Near \(y_0\), the set \(S\) is a finite union of proper affine subspaces through \(y_0\).
+Choose \(\xi\in\Z^d\) outside their directions.
+Then \(y_0+\xi/N\notin S\) for large \(N\), and its distance to \(S\) is at most \(\abs\xi/N\).
+So \(M(y_0+\xi/N)\ge L\abs\xi^{-m}N^m\), and \eqref{eq:p3-fourier} gives the claim along \(n_0\mid N\).
+
+(2) This is \cref{thm:p3-convex}(3) together with \cref{thm:p3-chord}.
+\end{proof}
+
+For example, \(F=t_1-1\) has the flat zero set \(\{y_1=0\}\).
+Since \(\abs{F(t(y))}=2\abs{\sin\pi y_1}\), the distance condition holds, and its tower grows like \(N^m\) up to constants.
+
+\subsection{Numerical checks}
+\label{ssec:p3-cong-numerics}
+
+The script \texttt{scripts/verify\_p3\_congruence.py} runs \(26\) checks, and all of them pass.
+It decides whether \(G\) vanishes at a grid point by exact integer arithmetic in \(\Z[x]/(\Phi_N)\).
+The scan of \(g(N)\) excludes exactly the points of \cref{thm:p3-mann}.
+\begin{itemize}
+\item It confirms the \(20\) torsion zeros of \cref{thm:p3-mann}, the gap \(5^{-3}\) on \((\Z/30)^2\), and the ten \(2+3\) splittings.
+\item It confirms the identity \eqref{eq:p3-curvature} symbolically, and the tangent slopes of \cref{ssec:p3-chord}.
+\item For the knot \(5_2\), it checks the Fox calculus and the ratio in \cref{ex:p3-knot52} for \(N\le5000\).
+\item For \(3\le N\le1500\), it checks \(N^2g(N)\le4\pi^2\) along \(3\mid N\), which follows from the point \((1/3,1/N)\).
+It also checks the Galois bound of \cref{thm:p3-torsion-ray}(4), and it finds the record exponent \(-\log g(N)/\log N=2.8438\) at \(N=1249\).
+\item At 160 significant digits, it runs \(608\) chords from all \(16\) points of orders \(10\) and \(12\), with \(N\) up to \(7.6\times10^{38}\).
+Every chord has a sign change on \([s_0/2,2s_0]\) and satisfies \(n_0\mid N\) and \(0<N^{7/3}\abs{G}\le46.8\).
+\item At the point \((1/10,3/10)\), it checks the window bound of \cref{prop:p3-window} for \(1000\le N\le20000\).
+The smallest value of \(N^{4/3}\abs G\) over \(0<\abs w\le N^{1/3}/2\) is \(9.23\).
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/p3_congruence_growth.pdf}
+\caption{Measured congruence-tower filling growth.
+(a)~The minimum nonzero value $g(N) = \Fill_3(X_{1,N})^{-1}$ on the curved oval $G(y) = 2\cos(2\pi y_1) + 2\cos(2\pi y_2) - 1 = 0$ for $2 \le N \le 2000$, plotted against the unconditional every-level bound $C N^{-4/3}$ (\cref{thm:p3-convex}), the $3 \mid N$ tangent envelope $4\pi^2 N^{-2}$, and the chord slope $N^{-7/3}$ (\cref{thm:p3-chord}); the record level $N = 1249$ attains exponent $2.844$.
+(b)~One-variable oscillation of $\Fill_1(Y_N)$ for the $5_2$ knot ($\Delta(t) = 2t^2 - 3t + 2$), whose record levels follow the convergents of $\theta = \arccos(3/4)/(2\pi)$ between $\liminf$ exponent $1$ and Dirichlet lower $\limsup$ exponent $2$ (\cref{ex:p3-knot52}).}
+\label{fig:p3-congruence-growth}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/p3_chord_geometry.pdf}
+\caption{Torsion zeros and curvature--tangent cancellation on $G = 0$.
+(a)~All $20$ torsion zeros of $G(y) = 0$ on $[-\tfrac{1}{2}, \tfrac{1}{2}]^2$ classified by \cref{thm:p3-mann}: four points of order~$3$ (rational tangents), eight golden points of order~$10$ (slopes $\pm 1/\varphi, \pm\varphi$), and eight points of order~$12$ (slopes $\pm 2/\sqrt{3}, \pm\sqrt{3}/2$).
+(b)~Rescaled chord values $N_j^{7/3}\abs{G(P + w_j/N_j)}$ along convergent chords from $(1/10, 3/10)$ and $(1/4, 1/6)$ up to $N_j \approx 10^{25}$, remaining strictly positive and bounded by the asymptotic rounding cap.}
+\label{fig:p3-chord-geometry}
+\end{figure}
+
+\subsection{Open problems}
+\label{ssec:p3-open}
+
+We list what the results above leave open.
+
+\begin{enumerate}
+\item \emph{A polynomial lower bound in two variables.}
+We cannot prove \(g(N)\ge N^{-C}\) for any \(C\).
+Only the exponential bound of \cref{thm:p3-torsion-ray}(4) is known.
+This is a two-variable case of Myerson's question on how small a nonzero sum of roots of unity can be \cite{myerson-1986}.
+Dimitrov and Habegger studied Galois orbits of torsion points near the zero sets of atoral polynomials \cite{dimitrov-habegger-2024}.
+Our \(F\) is toral in their sense, because its zero set meets \(\T^2\) in a curve. So their results do not cover this case.
+\item \emph{The exact exponents of the curve.}
+A random model treats the \(N^2\) grid values as independent, with a density near \(0\) given by \(\int_S\abs{\nabla G}^{-1}\).
+This model predicts \(\liminf(-\log g(N))/\log N=2\) and \(\limsup(-\log g(N))/\log N=3\).
+We have proved only that the liminf is at least \(4/3\) (\cref{thm:p3-convex}) and that the limsup is at least \(7/3\) (\cref{thm:p3-chord}).
+Any upper bound on these exponents would need a lower bound on \(g(N)\), which is item~1.
+The record exponent \(2.8438\) at \(N=1249\) is consistent with the model.
+\item \emph{The knot \(5_2\).}
+Is \(\mu(\theta)=2\) for \(\theta=\arccos(3/4)/(2\pi)\)?
+This would give \(\Fill_1(Y_N)\le N^{2+\epsilon}\) for every \(\epsilon>0\) and large \(N\).
+The number \(\theta\) is transcendental, so Roth's theorem does not apply.
+\item \emph{Beyond \(7/3\).}
+Chords from torsion points give at most \(7/3\), because \(\abs{L(w)}\) is at least a constant times \(1/\abs w\) at quadratic irrational slopes.
+To go further, one would need structure that does not come from torsion points.
+One idea is to start new chords from grid points where \(G\) is already very small.
+\end{enumerate}

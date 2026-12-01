@@ -18,7 +18,7 @@ The verifier runs the following checks, and it stops at the first failure:
    that the `lean` binary from `lake env` reports version 4.34.0.
 2. It searches every `.lean` file for `sorry`, `admit`, `native_decide`, `unsafe` and
    `axiom`. Comments are searched too.
-3. It compiles the nine modules with the pinned `lean`. All `.olean` and `.ilean` files go
+3. It compiles the thirteen modules with the pinned `lean`. All `.olean` and `.ilean` files go
    to `$HOME/lean-build/information-topology/`, and old outputs are deleted first. The script
    only reads the prebuilt Mathlib. It never runs `lake build`, `lake update`, `lake clean`
    or `lake exe cache get`.
@@ -27,8 +27,11 @@ The verifier runs the following checks, and it stops at the first failure:
 5. It checks that four lists of theorem names are equal: the sources, `Audit.lean`, the
    audit output and the theorem names written in backticks with the prefix InfoTop in this file.
 
-Result on 2026-12-01: **89 public theorems in 9 modules**. All 89 depend on exactly
+Result on 2026-12-01: **126 public theorems in 13 modules**. All 126 depend on exactly
 `propext`, `Classical.choice` and `Quot.sound`.
+
+Papers I and II (renewal v1) were checked with Modules 1–9, which hold 89 theorems. Modules 10–13
+were added for Paper III. They import Modules 1–9 but do not change them.
 
 Notation: `‖v‖²` means `Σ_i |v_i|²`, and `Aᴴ` is the conjugate transpose.
 Definitions are named without the `InfoTop.` prefix. Only theorems carry that prefix.
@@ -60,6 +63,15 @@ Definitions are named without the `InfoTop.` prefix. Only theorems carry that pr
 | `heisGram u v` | HigherDegreeCore | `G = ∂₂ ∂₂ᴴ` with `∂₂ = heisD2 u v` |
 | `heisS2 u v` | HigherDegreeCore | `s² = \|1−u\|² + \|1−v\|²` |
 | `lamPlus s²`, `lamMinus s²` | HigherDegreeCore | `λ± = ((1 + 2s²) ± √(1 + 4s²)) / 2` |
+| `torusCol u v` | GaugeNoGo | the `2×1` boundary `D₂ = (1−v, u−1)ᵀ` of the one-face cell structure of `T²` |
+| `matCLM A` | GaugeNoGo | a complex matrix `A` as a continuous linear map `ℂⁿ → ℂᵐ` with Euclidean norms |
+| `euclConj x` | GaugeNoGo | coordinatewise conjugation `x ↦ x̄` on `ℂⁿ` |
+| `dft f ψ` | CoverFourier | `f̂(ψ) = Σ_a conj ψ(a) f(a)` for `f : G → ℂ` and a character `ψ` of a finite abelian group `G` |
+| `dftVec f ψ` | CoverFourier | `dft` applied to each coordinate of `f : G → ℂⁿ` |
+| `symbolAt C ψ` | CoverFourier | `Ĉ(ψ) = Σ_g conj ψ(g) C_g` for matrices `C_g`, `g ∈ G` |
+| `groupRingApply C f` | CoverFourier | `(C ⋆ f)(a) = Σ_g C_g f(a − g)` |
+| `blockDiag B` | CoverFourier | the orthogonal direct sum `⊕_y B_y`, with `ℓ²` norms on both sides |
+| `heisPaperD2 u v` | HeisenbergSpectrum | the paper's `D₂`, with columns `(1−v, u−1, −1)ᵀ`, `(0, 0, u−1)ᵀ`, `(0, 0, v−1)ᵀ` |
 
 ## Theorems
 
@@ -210,6 +222,73 @@ single character.
 | `InfoTop.heisS2_le_eight` | if `\|u\| = \|v\| = 1`, then `s² ≤ 8` |
 | `InfoTop.lamMinus_bounds` | if `0 ≤ s² ≤ 8`, then `s⁴/17 ≤ λ₋ ≤ s⁴` |
 
+### Module 10: `InfoTop/CurvedLocus.lean` (9 theorems; over `ℝ`)
+
+Here `G = 2cos 2πy₁ + 2cos 2πy₂ − 1` and `H = 2cos 2πy₁ + 1`.
+
+| Lean name | Statement |
+|---|---|
+| `InfoTop.curve_slice` | `2cos(2π/3) + 2cos(2πy) − 1 = −4 sin²(πy)` |
+| `InfoTop.G_sub_H` | `G − H = −4 sin²(πy₂)` for all `y₁, y₂` |
+| `InfoTop.golden_zero` | `2cos(π/5) + 2cos(3π/5) − 1 = 0` (the zero `(1/10, 3/10)`) |
+| `InfoTop.sixth_quarter_zero` | `2cos(2π/6) + 2cos(2π/4) − 1 = 0` (the zero `(1/6, 1/4)`) |
+| `InfoTop.order_three_zero` | `2cos(2π/3) + 2cos 0 − 1 = 0` (the zero `(1/3, 0)`) |
+| `InfoTop.curvature_bracket_pos` | if `0 < c < 4` and `u + v = c/2` (any real `u`, `v`), then `(c/2)(1 − c²/16) ≤ (c/2)(1 − uv)` and `(c/2)(1 − c²/16) > 0` |
+| `InfoTop.curved_slice_witness_bound` | if `N > 0` and `N = 3a`, then `\|2cos(2πa/N) + 2cos(2π/N) − 1\| = 4 sin²(π/N)` and `4 sin²(π/N) ≤ 4π²/N²` |
+| `InfoTop.bulge_row_norm_sq` | `\|G²\|² + \|GH\|² = G²(G² + H²)` for real `G`, `H`; if also `G − H = −4 sin²(πv)`, then it equals `G²(G² + (G + 4 sin²(πv))²)` |
+| `InfoTop.bulge_comparison` | if `K ≥ 0`, then `(\|g\| + K)/(1 + √2) ≤ √(g² + (g + K)²) ≤ 2(\|g\| + K)` |
+
+### Module 11: `InfoTop/GaugeNoGo.lean` (14 theorems)
+
+`D₁ D₂ = 0` holds over any commutative ring. All other rows are over `ℂ`. Here `Ā` is the
+entrywise conjugate of a matrix `A`, and a filling constant is meant in the sense of `FillsWith`.
+
+| Lean name | Statement |
+|---|---|
+| `InfoTop.norm_one_sub_conj` | `\|1 − z̄\| = \|1 − z\|` |
+| `InfoTop.heis_D1_mul_D2` | Heisenberg, paper orientation: `(u−1, v−1, 0) · D₂ = 0`, where `D₂` has columns `(1−v, u−1, −1)ᵀ`, `(0, 0, u−1)ᵀ`, `(0, 0, v−1)ᵀ` |
+| `InfoTop.torus_D1_mul_D2` | torus: `(u−1, v−1) · (1−v, u−1)ᵀ = 0` |
+| `InfoTop.exists_phase_conj` | for every `w ∈ ℂ` there is `a` with `\|a\| = 1` and `w̄ = a w` |
+| `InfoTop.diagonal_mem_unitaryGroup` | if `\|a\| = \|b\| = 1`, then `diag(a, b)` is unitary |
+| `InfoTop.one_face_torus_diag_collapse` | for all `u, v ∈ ℂ` there are a diagonal unitary `U` (`2×2`) and a diagonal unitary `V` (`1×1`) with `D₂(ū, v̄) = U D₂(u, v) Vᴴ`, where `D₂ = (1−v, u−1)ᵀ` |
+| `InfoTop.fillsWith_of_isometric_intertwine` | if `σ_E`, `σ_F` preserve norms, `σ_F` is an involution, `∂ σ_E = σ_F ∂'` and `∂' σ_E = σ_F ∂`, then every filling constant of `∂` is one of `∂'` |
+| `InfoTop.norm_euclConj` | `‖x̄‖ = ‖x‖` on `ℂⁿ` |
+| `InfoTop.euclConj_euclConj` | conjugating twice gives `x` back |
+| `InfoTop.matCLM_map_conj` | `Ā x̄ = conj(A x)` |
+| `InfoTop.matCLM_map_conj_symm` | `A x̄ = conj(Ā x)` |
+| `InfoTop.conj_matrix_gram_equiv` | `Āᴴ Ā = conj(Aᴴ A)` entrywise, and for every `M`: `M` is a filling constant of `Ā` if and only if it is one of `A` |
+| `InfoTop.heis_fillsWith_conj_iff` | `M` is a filling constant of `heisD2 ū v̄` if and only if it is one of `heisD2 u v` |
+| `InfoTop.torus_fillsWith_conj_iff` | `M` is a filling constant of `D₂(ū, v̄)` if and only if it is one of `D₂(u, v)`, for `D₂ = (1−v, u−1)ᵀ` |
+
+### Module 12: `InfoTop/CoverFourier.lean` (9 theorems)
+
+`G` is a finite abelian group and `ψ`, `φ` are characters `G → ℂ`. In the last row, `Y` is a
+finite index set, each `B_y` is a continuous linear map between normed spaces, and `M ≥ 0`.
+
+| Lean name | Statement |
+|---|---|
+| `InfoTop.char_orthogonality` | `𝔼_a conj ψ(a) φ(a) = 1` if `ψ = φ`, and `0` otherwise |
+| `InfoTop.zmodPi_char_orthogonality` | on `G = (ℤ/N)^d`: `Σ_a conj ψ(a) φ(a) = N^d` if `ψ = φ`, and `0` otherwise |
+| `InfoTop.dft_translate` | the transform of `a ↦ f(a − g)` is `conj ψ(g) f̂(ψ)` |
+| `InfoTop.dft_conv` | for matrices `C_g` and `f : G → ℂⁿ`: the transform of `C ⋆ f` at `ψ` is `Ĉ(ψ) f̂(ψ)` |
+| `InfoTop.char_dual_orthogonality` | `Σ_ψ ψ(a) conj ψ(b) = \|G\|` if `a = b`, and `0` otherwise |
+| `InfoTop.dft_parseval` | `Σ_ψ conj f̂(ψ) f̂(ψ) = \|G\| Σ_a conj f(a) f(a)` |
+| `InfoTop.dft_norm_sq` | `Σ_ψ \|f̂(ψ)\|² = \|G\| Σ_a \|f(a)\|²` |
+| `InfoTop.blockDiag_apply` | `(⊕_y B_y)(x)_y = B_y(x_y)` |
+| `InfoTop.fillsWith_blockDiag_iff` | if `M ≥ 0`, then `M` is a filling constant of `⊕_y B_y` if and only if `M` is a filling constant of every `B_y` |
+
+### Module 13: `InfoTop/HeisenbergSpectrum.lean` (5 theorems)
+
+Here `D₂ = heisPaperD2 u v` is the paper's Heisenberg boundary and `s² = \|1−u\|² + \|1−v\|²`.
+
+| Lean name | Statement |
+|---|---|
+| `InfoTop.heisD2_eq_transpose` | `heisD2 u v = D₂ᵀ` |
+| `InfoTop.heisGram_eq_map_conj` | `heisGram u v = conj(D₂ᴴ D₂)` entrywise |
+| `InfoTop.heisPaperGram_charDet_eq_zero_iff` | for real `t`: `det(t − D₂ᴴ D₂) = 0` if and only if `t ∈ {0, λ₊, λ₋}` |
+| `InfoTop.lamMinus_pos` | if `s² > 0`, then `λ₋ > 0` |
+| `InfoTop.lamMinus_lt_lamPlus` | if `s² ≥ 0`, then `λ₋ < λ₊` |
+
 ## What Lean does not check (negative scope)
 
 The statements below stay on paper. A paper must not call them Lean-checked.
@@ -243,7 +322,9 @@ The statements below stay on paper. A paper must not call them Lean-checked.
   Koszul complex, signs included.
 - Heisenberg: Lean takes `∂₂` as a definition and does not derive it by Fox calculus.
   It proves the Gram identities, the factorisation of `det(t − G)` and the bounds on `λ₋`.
-  It does not prove that `σ_min^+(∂₂)² = λ₋`. So the bounds
+  Module 13 adds the link to the paper orientation: the real roots of `det(t − D₂ᴴ D₂)` are
+  `0 < λ₋ < λ₊` when `s² > 0`. Lean still does not prove that `σ_min^+(∂₂)² = λ₋` in the sense
+  of `LinearMap.singularValues`, or that the minimum-norm filler has norm `λ₋^{−1/2} ‖z‖`. So the bounds
   `b_1^{−2} ≤ F_1 ≤ √((17+√33)/2) b_1^{−2} < √17 b_1^{−2}` are not Lean-checked, and neither is `F_1 ≍ d_T(y,0)^{−2}`.
 - Lean does not check any Hausdorff-dimension statement. This covers Sol's Theorems 1 and 2,
   the Heisenberg dimension shift, the Yomdin–Gromov covering and the mass transference step.
@@ -256,3 +337,22 @@ The statements below stay on paper. A paper must not call them Lean-checked.
   example and the remark on induced algebra maps are not formalized.
 - Lean does not prove that the response equals the span of `Algebra.adjoin K (range G)` applied
   to the seeds. That item from the Round 1 plan was dropped.
+
+**Paper III (Modules 10–13).**
+- `CurvedLocus` proves single identities at three torsion points. It does not prove that the
+  curve `G = 0` has exactly 20 torsion points; that classification uses Mann's theorem and stays
+  on paper. The bounds `g_c(N) ≤ C N^{−4/3}` (van der Corput or stationary phase), the chord bound
+  `g(N_j) ≤ C N_j^{−7/3}`, and every Hausdorff-dimension statement are not formalised.
+  `curvature_bracket_pos` is the algebraic inequality only; the formula for the curvature of the
+  level curve in terms of this bracket is on paper.
+- `GaugeNoGo` does not formalise Weyl's or Mirsky's inequality for singular values, the
+  gauge distances `d^𝒰_k` and `d^𝒟_k` as minima over gauge groups, the holonomy criterion on the
+  support graph, the surface duality with Paper I's `d_op`, or the Hölder obstruction. The two
+  `D₁ D₂ = 0` identities check a postulated `D₂`; they do not derive `D₂` by Fox calculus.
+  The statement `M_{X,k}(−y) = M_{X,k}(y)` is proved for every complex matrix through
+  `conj_matrix_gram_equiv`. The fact that `D(−y)` is the entrywise conjugate of `D(y)` is checked
+  only for the Heisenberg and one-face torus boundaries.
+- `CoverFourier` proves character orthogonality, Parseval, the convolution identity and the
+  block-diagonal filling criterion separately. It does not identify the cellular complex of the
+  cover `Y_N` with `ℂ[(ℤ/N)^d] ⊗ C_*(X)`, and it does not assemble the pieces into the statement
+  `Fill_k(Y_N) = max_y M_{X,k}(y)` of `lem:p2-fourier`.

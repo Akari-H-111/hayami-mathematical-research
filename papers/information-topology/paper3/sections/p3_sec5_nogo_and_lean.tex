@@ -1,0 +1,574 @@
+\section{Higher-degree gauge and H\"older no-go dichotomy}
+\label{sec:p3-nogo}
+
+In degree zero, Paper~I~\cite{hayami-paper1-2026} turned the twisted boundary of a loopless graph into a metric on the character torus.
+Two characters are close when their boundary matrices agree up to a diagonal unitary change of basis, and this gauge distance $d_{\mathrm{op}}$ is bi-Lipschitz to the flat metric $d_\T$.
+This section asks whether the same construction works in a higher degree $k\ge1$, and whether such a metric can also record the filling cost $F_k$.
+
+The answer has three parts.
+If we allow every unitary change of basis, then the distance depends only on singular values, and it cannot separate $y$ from $-y$.
+If we allow only diagonal changes of basis, then on cell structures with regular incidences the distance is bi-Lipschitz exactly when a voltage map is surjective.
+In that case it contains no information beyond $d_\T$.
+Finally, if a ray exponent satisfies $r_k\ge2$, then no metric can be bi-Lipschitz and faithful to filling costs at the same time.
+\Cref{thm:p3-nogo} states all three parts, and \cref{fig:p3-nogo} illustrates the second and third parts.
+
+\subsection{Gauge distances and two properties of a bridge metric}
+
+Fix a marked finite CW complex $X$ with marking $\vartheta\colon\pi_1(X)\twoheadrightarrow\Z^d$ and a degree $k\ge0$.
+Write $D(y)=D_{k+1}(y)\in\C^{n_k\times n_{k+1}}$ for the specialized boundary in orthonormal cell bases, as in \cref{sec:p3-intro}.
+Its singular values $\sigma_1(y)\ge\sigma_2(y)\ge\cdots\ge\sigma_m(y)\ge0$, with $m=\min\{n_k,n_{k+1}\}$, are listed with multiplicity.
+Let $\rho=\rho_{k+1}$ be the generic rank.
+Off the rank-drop locus $\mathcal D_k$ we have $F_k(y)=M_{X,k}(y)=1/\sigma_\rho(y)$, and $\sigma_\rho(y)=0$ on $\mathcal D_k$.
+
+\begin{definition}[Gauge distances]\label{def:p3-gauge}
+Let $\mathcal U=U(n_k)\times U(n_{k+1})$ be the \emph{unitary gauge group}, and let $\mathcal G_{\mathrm{diag}}=U(1)^{n_k}\times U(1)^{n_{k+1}}$ be its subgroup of diagonal pairs, the \emph{diagonal gauge group}.
+A pair $(U,V)$ acts on matrices by $B\mapsto UBV^*$.
+For $\mathcal H\in\{\mathcal U,\mathcal G_{\mathrm{diag}}\}$ and $y,y'\in\T^d$, put
+\[
+  d^{\mathcal H}_k(y,y')=\min_{(U,V)\in\mathcal H}\norm{D(y)-U\,D(y')\,V^*}.
+\]
+\end{definition}
+
+Both groups are compact, so the minimum is attained.
+The operator norm is invariant under unitary factors on both sides.
+Hence $d^{\mathcal H}_k$ is symmetric, and
+\[
+  \norm{D(y)-U_1U_2D(y'')V_2^*V_1^*}\le\norm{D(y)-U_1D(y')V_1^*}+\norm{D(y')-U_2D(y'')V_2^*}
+\]
+gives the triangle inequality.
+So $d^{\mathcal H}_k$ is a pseudometric on $\T^d$.
+It vanishes exactly on pairs whose boundaries lie in the same gauge orbit.
+In degree $k=0$ on a loopless graph, $d^{\mathcal G_{\mathrm{diag}}}_0$ is the metric $d_{\mathrm{op}}$ of Paper~I~\cite[Theorem ``Intrinsic bi-Lipschitz bridge'']{hayami-paper1-2026}.
+
+\begin{definition}[Bi-Lipschitz and filling-faithful pseudometrics]\label{def:p3-faithful}
+Let $\delta$ be a pseudometric on $\T^d$, and let $y_0\in\T^d$.
+\begin{enumerate}
+\item $\delta$ is \emph{bi-Lipschitz at $y_0$} if there are a neighborhood $W$ of $y_0$ and constants $0<c\le C$ such that $c\,d_\T(y,y_0)\le\delta(y,y_0)\le C\,d_\T(y,y_0)$ for all $y\in W$.
+\item Let $y_0\in\mathcal D_k$.
+Then $\delta$ is \emph{filling-faithful in degree $k$ at $y_0$} if there are a neighborhood $W$ of $y_0$ and constants $0<c\le C$ such that
+\[
+  \frac{c}{F_k(y)}\le\delta(y,y_0)\le\frac{C}{F_k(y)}\qquad\text{for all }y\in W\setminus\mathcal D_k.
+\]
+\end{enumerate}
+\end{definition}
+
+Both properties are local and concern a single base point.
+So a no-go statement about them is stronger than a statement about global bi-Lipschitz maps.
+Both properties also refer to the identity map of $\T^d$, that is, to the character $y$ itself; \cref{rem:p3-nogo-scope} explains why this matters.
+
+\begin{example}[A filling-faithful pseudometric]\label{ex:p3-sigma-metric}
+Put $\delta_\sigma(y,y')=\abs{\sigma_\rho(y)-\sigma_\rho(y')}$.
+This is a pseudometric, because it is pulled back from $\R$.
+At every $y_0\in\mathcal D_k$ we have $\sigma_\rho(y_0)=0$, so $\delta_\sigma(y,y_0)=\sigma_\rho(y)=1/F_k(y)$ off $\mathcal D_k$.
+Hence $\delta_\sigma$ is filling-faithful at every point of $\mathcal D_k$, with $c=C=1$.
+By Weyl's inequality (\cref{lem:p3-weyl} below), $\delta_\sigma\le d^{\mathcal U}_k$, and $\delta_\sigma$ is Lipschitz for $d_\T$, because the entries of $D(y)$ are trigonometric polynomials.
+\end{example}
+
+\subsection{Statement}
+
+The entries of $D_{k+1}$ lie in the integral group ring of $\Z^d$.
+We say that $D_{k+1}$ has \emph{regular incidences} if every entry is either $0$ or $\varepsilon\,t^g$ with $\varepsilon\in\{1,-1\}$ and $g\in\Z^d$.
+The \emph{support graph} $\Gamma$ is the bipartite graph whose vertices are the $k$-cells and the $(k+1)$-cells.
+It has one edge $\{i,j\}$ for each nonzero entry $D_{ij}=\varepsilon_{ij}t^{g_{ij}}$.
+Orient each such edge from the $k$-cell $i$ to the $(k+1)$-cell $j$ and give it the voltage $g_{ij}$.
+Let $\gamma$ be a closed walk in $\Gamma$.
+We define $\nu(\gamma)\in\Z^d$ as the sum of the voltages of the edges that $\gamma$ traverses forward, minus the sum for the edges that it traverses backward.
+This defines a homomorphism $\nu\colon H_1(\Gamma;\Z)\to\Z^d$, the \emph{voltage map}.
+Its annihilator is the closed subgroup $(\im\nu)^\perp=\{x\in\T^d:\inner{\nu(\gamma)}{x}\in\Z\text{ for every cycle }\gamma\}$.
+
+Let $\Sigma$ be a closed oriented surface with a CW structure.
+Its \emph{dual graph} $\Sigma^*$ has one vertex for each $2$-cell and one edge for each $1$-cell.
+The edge of a $1$-cell joins the $2$-cells on its two sides.
+For the $2$-torus we use $u=e^{2\pi iy_1}$, $v=e^{2\pi iy_2}$ and $b_1(y)=(\abs{u-1}^2+\abs{v-1}^2)^{1/2}$; then $4d_\T(y,0)\le b_1(y)\le2\pi d_\T(y,0)$.
+For the Heisenberg $2$-complex $X_{\mathrm{Heis}}$ of Paper~II, $s=b_1(y)$ and $\lambda_\pm(s)=((1+2s^2)\pm\sqrt{1+4s^2})/2$.
+
+\begin{theorem}[Higher-degree gauge and H\"older no-go]\label{thm:p3-nogo}
+Let $X$, $k$ and $D=D_{k+1}$ be as above.
+\begin{enumerate}
+\item \emph{Spectral collapse.}
+For all $y,y'\in\T^d$,
+\begin{equation}\label{eq:p3-unitary-gauge}
+  d^{\mathcal U}_k(y,y')=\max_{1\le j\le m}\abs{\sigma_j(y)-\sigma_j(y')}.
+\end{equation}
+In particular, $d^{\mathcal U}_k(y,-y)=0$ for every $y$.
+For the Koszul torus $K_d$ and $0\le k<d$, $d^{\mathcal U}_k(y,y')=\abs{b_1(y)-b_1(y')}$.
+For $X_{\mathrm{Heis}}$ and $k=1$, $d^{\mathcal U}_1(y,y')$ depends only on $b_1(y)$ and $b_1(y')$, and
+\begin{equation}\label{eq:p3-heis-unitary}
+  \frac{b_1(y)^2}{\sqrt{17}}\le d^{\mathcal U}_1(y,0)\le b_1(y)^2\qquad(y\in\T^2).
+\end{equation}
+\item \emph{Diagonal gauge.}
+Suppose that $D_{k+1}$ has regular incidences, and let $\nu$ be its voltage map.
+  \begin{enumerate}
+  \item $d^{\mathcal G_{\mathrm{diag}}}_k(y,y')=0$ if and only if $y-y'\in(\im\nu)^\perp$.
+  \item $d^{\mathcal G_{\mathrm{diag}}}_k$ is a metric on $\T^d$ if and only if $\nu$ is surjective.
+  In that case there is a constant $C\ge1$ such that $C^{-1}d_\T\le d^{\mathcal G_{\mathrm{diag}}}_k\le C\,d_\T$ on $\T^d\times\T^d$.
+  \item Let $X=\Sigma$ be a closed oriented surface with a CW structure and a surjective marking, and let $k=1$.
+  If the dual graph $\Sigma^*$ has no loops, then $D_2$ has regular incidences, and $d^{\mathcal G_{\mathrm{diag}}}_1$ equals the metric $d_{\mathrm{op}}$ of Paper~I for $\Sigma^*$ with its induced voltages.
+  In particular, $d^{\mathcal G_{\mathrm{diag}}}_1$ is bi-Lipschitz to $d_\T$.
+  This applies to the $n\times n$ square grid on $\T^2$ for every $n\ge2$.
+  \item \emph{Two cell structures without regular incidences.}
+  For the one-face cell structure of $\T^2$, with $D_2=(1-v,\,u-1)^{\mathsf T}$,
+\begin{equation}\label{eq:p3-one-face}
+  d^{\mathcal G_{\mathrm{diag}}}_1(y,y')=2\Bigl(\bigl(\abs{\sin\pi y_1}-\abs{\sin\pi y'_1}\bigr)^2+\bigl(\abs{\sin\pi y_2}-\abs{\sin\pi y'_2}\bigr)^2\Bigr)^{1/2}.
+\end{equation}
+This distance vanishes exactly when $y'=(\pm y_1,\pm y_2)$ for some choice of the two signs.
+It is not bi-Lipschitz even to the quotient metric on $\T^2/\{\pm1\}^2$.
+For example, if $y'_1=1/2$ and $y=y'+(h,0)$ with $\abs h\le1/2$, then the quotient distance is $\abs h$, while $d^{\mathcal G_{\mathrm{diag}}}_1(y,y')=4\sin^2(\pi h/2)$.
+For $X_{\mathrm{Heis}}$ and $k=1$, two characters have diagonal-gauge distance $0$ exactly when $\abs{\sin\pi y_j}=\abs{\sin\pi y'_j}$ for $j=1,2$, and
+\begin{equation}\label{eq:p3-heis-diag}
+  \frac{b_1(y)}{\sqrt2}\le d^{\mathcal G_{\mathrm{diag}}}_1(y,0)\le\sqrt2\,b_1(y)\qquad(y\in\T^2).
+\end{equation}
+  \end{enumerate}
+\item \emph{H\"older obstruction.}
+Let $y_0\in\mathcal D_k$, and let $\xi\in\R^d\setminus\{0\}$ be a direction whose ray is not contained in $\mathcal D_k$, so that $\rho_\xi=\rho$.
+Put $r=r_k(\xi;y_0)$.
+If $\delta$ is filling-faithful at $y_0$, then there are $t_1>0$ and $0<c'\le C'$ with
+\begin{equation}\label{eq:p3-holder-ray}
+  c'\abs t^{r}\le\delta(y_0+t\xi,y_0)\le C'\abs t^{r}\qquad(0<\abs t<t_1).
+\end{equation}
+If $r\ge2$, then $\delta$ is not bi-Lipschitz at $y_0$.
+More precisely, for every $\theta>1/r$ there is no constant $C''$ with $d_\T(y,y_0)\le C''\delta(y,y_0)^{\theta}$ on a neighborhood of $y_0$.
+For $X_{\mathrm{Heis}}$ at $y_0=0$, every filling-faithful $\delta$ satisfies $\delta(y,0)\asymp d_\T(y,0)^2$ on a punctured neighborhood of $0$, so the exponent $\theta=1/2$ is attained and is optimal.
+\item \emph{Dichotomy.}
+Let $y_0\in\mathcal D_k$, and suppose that some ray through $y_0$ that is not contained in $\mathcal D_k$ has $r_k(\xi;y_0)\ge2$.
+Then no pseudometric on $\T^d$ is both bi-Lipschitz at $y_0$ and filling-faithful at $y_0$.
+Both properties occur separately: $d_\T$ is bi-Lipschitz, and $\delta_\sigma$ of \cref{ex:p3-sigma-metric} is filling-faithful.
+The threshold $r_k\ge2$ is sharp: for the Koszul torus $K_d$ at $y_0=0$, where every ray exponent is $1$, the flat metric $d_\T$ is both bi-Lipschitz and filling-faithful.
+\end{enumerate}
+\end{theorem}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth, font=\small]
+  % (a) one-face torus and its dual bouquet
+  \begin{scope}
+    \draw[thick, itNavy] (0,0) rectangle (2.4,2.4);
+    \draw[itNavy, ->, thick] (0,0) -- (1.3,0);
+    \draw[itNavy, ->, thick] (0,2.4) -- (1.3,2.4);
+    \draw[itNavy, ->>, thick] (0,0) -- (0,1.3);
+    \draw[itNavy, ->>, thick] (2.4,0) -- (2.4,1.3);
+    \fill[itCrimson] (1.2,1.2) circle (2pt);
+    \draw[itCrimson, thick, dashed] (1.2,0) -- (1.2,2.4);
+    \draw[itCrimson, thick, dashed] (0,1.2) -- (2.4,1.2);
+    \node[align=center, font=\footnotesize] at (1.2,-0.55) {(a) one face;\\ dual graph has loops};
+  \end{scope}
+  % (b) 2x2 grid and its loopless dual graph
+  \begin{scope}[xshift=4.6cm]
+    \draw[thick, itNavy] (0,0) rectangle (2.4,2.4);
+    \draw[thick, itNavy] (1.2,0) -- (1.2,2.4);
+    \draw[thick, itNavy] (0,1.2) -- (2.4,1.2);
+    \foreach \x in {0.6,1.8} \foreach \y in {0.6,1.8} \fill[itTeal] (\x,\y) circle (2pt);
+    \draw[itTeal, thick] (0.6,0.6) -- (1.8,0.6) -- (1.8,1.8) -- (0.6,1.8) -- cycle;
+    \draw[itTeal, thick, dashed] (1.8,0.6) -- (2.4,0.6) (0,0.6) -- (0.6,0.6);
+    \draw[itTeal, thick, dashed] (1.8,1.8) -- (2.4,1.8) (0,1.8) -- (0.6,1.8);
+    \draw[itTeal, thick, dashed] (0.6,1.8) -- (0.6,2.4) (0.6,0) -- (0.6,0.6);
+    \draw[itTeal, thick, dashed] (1.8,1.8) -- (1.8,2.4) (1.8,0) -- (1.8,0.6);
+    \node[align=center, font=\footnotesize] at (1.2,-0.55) {(b) $2\times2$ grid;\\ loopless dual graph};
+  \end{scope}
+  % (c) distances to 0 along the ray y = (t, 0) for the Heisenberg complex
+  \begin{scope}[xshift=9.0cm, yshift=-0.1cm]
+    \begin{axis}[
+      width=5.6cm, height=4.8cm, ytickten={-6,-3,0,3}, xmode=log, ymode=log,
+      xmin=1e-3, xmax=0.25, ymin=1e-6, ymax=1e4,
+      xlabel={$t$}, ylabel={distance to $0$},
+      xlabel style={yshift=3pt}, ylabel style={yshift=-4pt},
+      tick label style={font=\scriptsize}, label style={font=\scriptsize},
+      legend style={font=\tiny, at={(0.02,0.98)}, anchor=north west, draw=none, fill=none},
+      legend cell align=left, title={(c) $X_{\mathrm{Heis}}$, ray $y=(t,0)$}, title style={font=\small, yshift=-3pt}]
+      \addplot[domain=1e-3:0.25, samples=60, thick, itNavy] {x};
+      \addlegendentry{$d_\T(y,0)=t$}
+      \addplot[domain=1e-3:0.25, samples=60, thick, itAmber, dashed] {2*sin(deg(pi*x))/sqrt(2)};
+      \addlegendentry{lower bound in \eqref{eq:p3-heis-diag}}
+      \addplot[domain=1e-3:0.25, samples=60, thick, itCrimson]
+        {(2*sin(deg(pi*x)))^2/sqrt(((1+2*(2*sin(deg(pi*x)))^2) + sqrt(1+4*(2*sin(deg(pi*x)))^2))/2)};
+      \addlegendentry{$\delta_\sigma(y,0)=\sqrt{\lambda_-}$}
+    \end{axis}
+  \end{scope}
+\end{tikzpicture}
+\caption{Diagonal gauge and filling cost.
+(a)~The one-face cell structure of $\T^2$ (opposite sides identified, dual graph dashed); its dual graph is a bouquet of two loops, and the diagonal-gauge distance collapses the four points $(\pm y_1,\pm y_2)$ to one class (\cref{thm:p3-nogo}(2d)).
+(b)~The $2\times2$ grid; its dual graph has no loops (dashed edges cross the identified sides), and the diagonal-gauge distance is bi-Lipschitz (\cref{thm:p3-nogo}(2c)).
+(c)~Distances to $0$ for $X_{\mathrm{Heis}}$ along the ray $y=(t,0)$, in log--log scale.
+The flat distance and the lower bound $b_1/\sqrt2$ for the diagonal-gauge distance have slope $1$.
+The filling-faithful distance $\delta_\sigma=\sqrt{\lambda_-(b_1)}$ has slope $2$.
+The curves are computed by \texttt{pgfplots} from the closed formulas, with $b_1(t,0)=2\sin\pi t$ and $\sqrt{\lambda_-}=b_1^2/\sqrt{\lambda_+}$.}
+\label{fig:p3-nogo}
+\end{figure}
+
+\subsection{Proofs}
+
+We use one classical perturbation inequality.
+For general unitarily invariant norms it is due to Mirsky~\cite{mirsky-1960}; see also Horn and Johnson~\cite{horn-johnson-1991}.
+We include the short proof for the operator norm.
+
+\begin{lemma}[Weyl's inequality for singular values]\label{lem:p3-weyl}
+For $A,B\in\C^{p\times q}$ and $1\le j\le\min\{p,q\}$, $\abs{\sigma_j(A)-\sigma_j(B)}\le\norm{A-B}$.
+\end{lemma}
+
+\begin{proof}
+By the Courant--Fischer principle, $\sigma_j(A)=\min_W\max\{\norm{Ax}:x\in W,\ \norm x=1\}$, where $W$ runs over the subspaces of $\C^q$ of codimension $j-1$.
+For every unit vector $x$, $\norm{Ax}\le\norm{Bx}+\norm{A-B}$.
+Taking the maximum over $x\in W$ and then the minimum over $W$ gives $\sigma_j(A)\le\sigma_j(B)+\norm{A-B}$.
+Exchanging $A$ and $B$ gives the other inequality.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:p3-nogo}(1)]
+Let $A=D(y)$ and $B=D(y')$.
+For every $(U,V)\in\mathcal U$, the matrix $UBV^*$ has the same singular values as $B$.
+So \cref{lem:p3-weyl} gives $\norm{A-UBV^*}\ge\max_j\abs{\sigma_j(A)-\sigma_j(B)}$.
+For the reverse inequality, take singular value decompositions $A=P\Sigma_AQ^*$ and $B=P'\Sigma_BQ'^*$ with unitary $P,P',Q,Q'$.
+Here $\Sigma_A$ and $\Sigma_B$ are the $n_k\times n_{k+1}$ diagonal matrices of singular values, both in decreasing order.
+With $U=PP'^*$ and $V=QQ'^*$ we get $A-UBV^*=P(\Sigma_A-\Sigma_B)Q^*$.
+Its norm is the largest diagonal entry of $\abs{\Sigma_A-\Sigma_B}$, which proves \eqref{eq:p3-unitary-gauge}.
+
+The entries of $D_{k+1}$ are Laurent polynomials with integer coefficients.
+So $D(-y)$ is the entrywise complex conjugate $\overline{D(y)}$, and $\overline{D(y)}^*\,\overline{D(y)}$ is the entrywise conjugate of $D(y)^*D(y)$.
+A Hermitian matrix and its entrywise conjugate have the same characteristic polynomial, because that polynomial has real coefficients.
+Hence $D(-y)$ and $D(y)$ have the same singular values, and $d^{\mathcal U}_k(y,-y)=0$.
+
+Let $X=K_d$ and $0\le k<d$.
+For $y\ne0$, Paper~II~\cite[Theorem ``Koszul torus'']{hayami-paper2-2026} shows that the positive singular values of $D_{k+1}(y)$ all equal $b_1(y)$, with multiplicity $\binom{d-1}{k}$.
+It also shows that $D_{k+1}(0)=0$.
+So the singular value list of $D_{k+1}(y)$ is $(b_1(y),\dots,b_1(y),0,\dots,0)$ with a fixed number of copies of $b_1(y)$, also at $y=0$.
+Then \eqref{eq:p3-unitary-gauge} gives $\abs{b_1(y)-b_1(y')}$.
+
+For $X_{\mathrm{Heis}}$, Paper~II~\cite[Theorem ``Heisenberg 2-complex'']{hayami-paper2-2026} gives the singular values $(\sqrt{\lambda_+(s)},\sqrt{\lambda_-(s)},0)$ with $s=b_1(y)$.
+This also holds at $y=0$, where $\lambda_+(0)=1$, $\lambda_-(0)=0$, and $D_2(0)$ has the single nonzero entry $-1$.
+So $d^{\mathcal U}_1(y,y')$ depends only on $s=b_1(y)$ and $s'=b_1(y')$.
+For $y'=0$ we get $d^{\mathcal U}_1(y,0)=\max\{\sqrt{\lambda_+(s)}-1,\sqrt{\lambda_-(s)}\}$.
+Since $\lambda_+(s)\le1+2s^2$, we have $\sqrt{\lambda_+(s)}-1\le s^2$.
+Since $\lambda_-=s^4/\lambda_+$ and $1\le\lambda_+\le17$ for $s^2\le8$, we have $s^2/\sqrt{17}\le\sqrt{\lambda_-(s)}\le s^2$.
+On the unit torus $s^2\le8$, so these two bounds prove \eqref{eq:p3-heis-unitary}.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:p3-nogo}(2)]
+\emph{(a)} Every gauge pair keeps the zero pattern of a matrix.
+With regular incidences, every nonzero entry of $D(y)$ has modulus $1$.
+Fix a cycle $\gamma=(i_1,j_1,i_2,j_2,\dots,i_\ell,j_\ell,i_1)$ in $\Gamma$, which alternates between $k$-cells $i_p$ and $(k+1)$-cells $j_p$.
+Its \emph{holonomy} is
+\[
+  \mathrm{hol}_\gamma(B)=B_{i_1j_1}\overline{B_{i_2j_1}}\,B_{i_2j_2}\overline{B_{i_3j_2}}\cdots B_{i_\ell j_\ell}\overline{B_{i_1j_\ell}}.
+\]
+Replacing $B$ by $UBV^*$ with $U=\operatorname{diag}(\phi_i)$ and $V=\operatorname{diag}(\psi_j)$ multiplies $B_{ij}$ by $\phi_i\overline{\psi_j}$.
+In the holonomy, each $\phi_{i_p}$ and each $\overline{\psi_{j_p}}$ appears once together with its conjugate, so the holonomy is gauge invariant.
+For $B=D(y)$ we get $\mathrm{hol}_\gamma(D(y))=\varepsilon_\gamma\,e^{2\pi i\inner{\nu(\gamma)}{y}}$.
+The sign $\varepsilon_\gamma=\pm1$ is the product of the signs of the entries along $\gamma$, and it does not depend on $y$.
+So if $d^{\mathcal G_{\mathrm{diag}}}_k(y,y')=0$, then $e^{2\pi i\inner{\nu(\gamma)}{y-y'}}=1$ for every cycle, that is, $y-y'\in(\im\nu)^\perp$.
+
+Conversely, let $y-y'\in(\im\nu)^\perp$.
+Choose a spanning forest $T$ of $\Gamma$.
+Walking along $T$ from one root in each component, we can choose unimodular $\phi_i$ and $\psi_j$ such that $\phi_i\overline{\psi_j}D_{ij}(y')=D_{ij}(y)$ on every edge of $T$.
+Every other edge $e$ closes a unique cycle $\gamma_e$ with $T$.
+The holonomies of $\gamma_e$ for $D(y)$ and for $UD(y')V^*$ agree, because they agree for $D(y)$ and $D(y')$.
+All factors except the one at $e$ already agree, so the entries at $e$ agree too.
+Hence $D(y)=UD(y')V^*$.
+
+\emph{(b)} The annihilator of a subgroup $H\subseteq\Z^d$ in $\T^d$ is trivial exactly when $H=\Z^d$.
+So by (a), $d^{\mathcal G_{\mathrm{diag}}}_k$ separates points if and only if $\nu$ is surjective.
+
+Assume that $\nu$ is surjective.
+The upper bound uses $U=V=I$: since the entries of $D$ are trigonometric polynomials, $\norm{D(y)-D(y')}\le C_1d_\T(y,y')$.
+For the lower bound, let $(U,V)$ attain $\delta=d^{\mathcal G_{\mathrm{diag}}}_k(y,y')$.
+Every entry of a matrix has modulus at most its operator norm.
+So $\abs{D_{ij}(y)-\phi_i\overline{\psi_j}D_{ij}(y')}\le\delta$ for every edge $\{i,j\}$ of $\Gamma$, and the same bound holds for the conjugates.
+Let $\gamma$ be a cycle with $L$ edges.
+For unimodular numbers, $\abs{a_1\cdots a_L-b_1\cdots b_L}\le\sum_p\abs{a_p-b_p}$.
+Apply this to the holonomy of $D(y)$ and of $UD(y')V^*$; the second holonomy equals that of $D(y')$, and the sign $\varepsilon_\gamma$ cancels.
+This gives $\abs{e^{2\pi i\inner{\nu(\gamma)}{y-y'}}-1}\le L\delta$.
+Since $\abs{e^{2\pi ix}-1}\ge4\norm x_\T$, we get $\norm{\inner{\nu(\gamma)}{y-y'}}_\T\le L\delta/4$.
+Choose cycles $\gamma_1,\dots,\gamma_b$ and integers $m_{li}$ with $\mathbf e_l=\sum_im_{li}\nu(\gamma_i)$ for $l=1,\dots,d$; this is possible because $\nu$ is surjective.
+Then $\norm{y_l-y'_l}_\T\le\sum_i\abs{m_{li}}\,L_i\delta/4$ for each $l$.
+Summing squares gives $d_\T(y,y')\le C_2\delta$, with $C_2$ depending only on the chosen cycles.
+
+\emph{(c)} Since $\Sigma$ is a closed surface, each $1$-cell $e$ has exactly two sides, and these lie in $2$-cells $f$ and $f'$.
+If $\Sigma^*$ has no loops, then $f\ne f'$, so $e$ occurs exactly once in the boundary of $f$ and exactly once in the boundary of $f'$.
+Hence row $e$ of $D_2$ has exactly two nonzero entries, each a signed monomial.
+Because $\Sigma$ is oriented, $f$ and $f'$ induce opposite orientations on $e$, so the two signs are opposite.
+Thus $D_2$ has regular incidences, and row $e$ reads $(\dots,\varepsilon t^{g_{e,f}},\dots,-\varepsilon t^{g_{e,f'}},\dots)$.
+
+Transposition preserves the operator norm and turns a diagonal gauge pair into a diagonal gauge pair, since $(UBV^*)^{\mathsf T}=\overline VB^{\mathsf T}\,\overline U^{\,*}$.
+So $d^{\mathcal G_{\mathrm{diag}}}_1$ is also the diagonal-gauge distance of $D_2(y)^{\mathsf T}$.
+In $D_2(y)^{\mathsf T}$, column $e$ has the entries $\varepsilon t^{g_{e,f}}$ in row $f$ and $-\varepsilon t^{g_{e,f'}}$ in row $f'$.
+Multiplying column $e$ by the unimodular number $\varepsilon t^{-g_{e,f}}$ is a diagonal gauge transformation.
+It turns column $e$ into $1$ in row $f$ and $-h_e(y)$ in row $f'$, with $h_e(y)=e^{2\pi i\inner{g_{e,f'}-g_{e,f}}{y}}$.
+This is the twisted boundary $\partial_1^y$ of Paper~I for the graph $\Sigma^*$, with edge $e$ directed from $f'$ to $f$ and voltage $g_{e,f'}-g_{e,f}$.
+The diagonal-gauge orbit of a matrix contains every column rescaling, so $d^{\mathcal G_{\mathrm{diag}}}_1(y,y')=d_{\mathrm{op}}([y],[y'])$ for $\Sigma^*$.
+
+It remains to check the hypotheses of Paper~I~\cite[Theorem ``Intrinsic bi-Lipschitz bridge'']{hayami-paper1-2026}.
+The graph $\Sigma^*$ is connected because $\Sigma$ is connected, it has no loops by assumption, and its edges are labelled by the $1$-cells.
+The voltage $g_{e,f'}-g_{e,f}$ is the translation in $\Z^d$ between the lifts of $f'$ and $f$ that meet along a lift of $e$ in the $\Z^d$-cover of $\Sigma$.
+So the voltage of a closed walk in $\Sigma^*$ is $\vartheta$ of the loop in $\Sigma$ that it traces.
+The surface minus its $0$-cells deformation retracts onto an embedded copy of $\Sigma^*$, and removing finitely many points from a surface keeps $\pi_1$ surjective~\cite{hatcher}.
+Hence the voltage map of $\Sigma^*$ is surjective, and Paper~I gives the bi-Lipschitz bounds.
+For the $n\times n$ grid with $n\ge2$, the two sides of every edge are different squares, so $\Sigma^*$ is the loopless $n\times n$ grid on the torus.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:p3-nogo}(2d)]
+For a $2\times1$ matrix, the operator norm is the Euclidean norm of the column.
+With $w=D_2(y)$ and $w'=D_2(y')$, a diagonal gauge pair multiplies $w'_1$ and $w'_2$ by independent phases.
+For each coordinate, $\min_\theta\abs{w_i-e^{i\theta}w'_i}=\bigl\lvert\abs{w_i}-\abs{w'_i}\bigr\rvert$.
+So $d^{\mathcal G_{\mathrm{diag}}}_1(y,y')=(\sum_i(\abs{w_i}-\abs{w'_i})^2)^{1/2}$.
+Formula \eqref{eq:p3-one-face} follows from $\abs{e^{2\pi ix}-1}=2\abs{\sin\pi x}$.
+The distance vanishes exactly when $\abs{\sin\pi y_j}=\abs{\sin\pi y'_j}$ for $j=1,2$, that is, when $y'_j=\pm y_j$ in $\R/\Z$.
+
+For the example, let $y'_1=1/2$, $y_1=1/2+h$ and $y_2=y'_2$.
+Then $\abs{\sin\pi y_1}=\cos\pi h$ and $\abs{\sin\pi y'_1}=1$, so \eqref{eq:p3-one-face} gives $2(1-\cos\pi h)=4\sin^2(\pi h/2)$.
+The classes of $1/2$ and $1/2+h$ in $(\R/\Z)/\{\pm1\}$ are at distance $\abs h$, because $\norm{1/2+h}_\T=1/2-\abs h$.
+The ratio $4\sin^2(\pi h/2)/\abs h$ tends to $0$ as $h\to0$.
+
+For $X_{\mathrm{Heis}}$, the support of $D_2$ consists of the five entries in rows $a$, $b$ of column $f_1$ and in row $c$ of columns $f_1,f_2,f_3$.
+This bipartite graph has six vertices, five edges and is connected, so it is a tree.
+On a tree, the argument in (2a) with $T=\Gamma$ shows that two matrices with the same entry moduli lie in the same diagonal-gauge orbit.
+Conversely, a diagonal gauge pair preserves entry moduli.
+The moduli of the entries of $D_2(y)$ are $\abs{1-v}=2\abs{\sin\pi y_2}$, $\abs{u-1}=2\abs{\sin\pi y_1}$ and $1$.
+This proves the description of the zero set.
+For \eqref{eq:p3-heis-diag}, the upper bound uses $U=V=I$: the Frobenius norm of $D_2(y)-D_2(0)$ is $(2\abs{u-1}^2+2\abs{v-1}^2)^{1/2}=\sqrt2\,b_1(y)$.
+For the lower bound, the entries of $D_2(0)$ in positions $(a,f_1)$ and $(b,f_1)$ are $0$.
+So every gauge pair leaves the entries $1-v$ and $u-1$ of $D_2(y)-UD_2(0)V^*$ unchanged.
+Each of them has modulus at most $\delta=d^{\mathcal G_{\mathrm{diag}}}_1(y,0)$, so $b_1(y)^2\le2\delta^2$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:p3-nogo}(3) and (4)]
+By the Ray theorem of Paper~II~\cite[Theorem ``Ray theorem'']{hayami-paper2-2026}, there are $t_0>0$ and $0<c_0\le C_0$ such that $\rank D(y_0+t\xi)=\rho_\xi=\rho$ and $c_0\abs t^{-r}\le F_k(y_0+t\xi)\le C_0\abs t^{-r}$ for $0<\abs t<t_0$.
+In particular, $y_0+t\xi\notin\mathcal D_k$ for these $t$.
+Choose $t_1\le t_0$ so small that $y_0+t\xi$ lies in the neighborhood $W$ of \cref{def:p3-faithful} and $\abs t\abs\xi\le1/2$.
+Filling-faithfulness then gives \eqref{eq:p3-holder-ray}, with $c'=c/C_0$ and $C'=C/c_0$.
+For these $t$ we also have $d_\T(y_0+t\xi,y_0)=\abs t\abs\xi$.
+
+Suppose that $r\ge2$ and $d_\T(y,y_0)\le C''\delta(y,y_0)^\theta$ near $y_0$ for some $\theta>1/r$.
+Along the ray this gives $\abs t\abs\xi\le C''(C')^\theta\abs t^{r\theta}$.
+Since $r\theta>1$, the right side is smaller than the left side for small $\abs t$, which is a contradiction.
+The case $\theta=1$ shows that $\delta$ is not bi-Lipschitz at $y_0$.
+This proves the first part of (3) and the mutual exclusion in (4).
+
+For $X_{\mathrm{Heis}}$ at $y_0=0$, Paper~II~\cite[Theorem ``Heisenberg 2-complex'']{hayami-paper2-2026} gives $\mathcal D_1=\{0\}$ and $b_1(y)^{-2}\le F_1(y)\le\sqrt{17}\,b_1(y)^{-2}$ for every $y\ne0$.
+With $4d_\T\le b_1\le2\pi d_\T$, every filling-faithful $\delta$ satisfies $\delta(y,0)\asymp d_\T(y,0)^2$ on a punctured neighborhood of $0$.
+Then $d_\T(y,0)\le C''\delta(y,0)^{1/2}$ holds there, and no $\theta>1/2$ works by the first part, since $r_1(\xi;0)=2$.
+
+For (4), the flat metric $d_\T$ is bi-Lipschitz, and \cref{ex:p3-sigma-metric} gives a filling-faithful pseudometric.
+For $K_d$ at $y_0=0$ we have $\mathcal D_k=\{0\}$ and $F_k(y)=1/b_1(y)$ for $y\ne0$ and $0\le k<d$, by Paper~II~\cite[Theorem ``Koszul torus'']{hayami-paper2-2026}.
+With $4d_\T\le b_1\le2\pi d_\T$, the metric $d_\T$ is filling-faithful at $0$.
+\end{proof}
+
+\subsection{Consequences, examples and scope}
+
+\begin{corollary}[Where the dichotomy applies]\label{cor:p3-nogo-examples}
+The conclusion of \cref{thm:p3-nogo}(4) holds in each of the following cases.
+\begin{enumerate}
+\item $X=X_{\mathrm{Heis}}$, $k=1$, $y_0=0$ and any $\xi\ne0$; here $r_1(\xi;0)=2$ in every direction.
+\item $X$ is the Wirtinger presentation complex of the knot $8_{20}$ in \cref{ex:p3-820}, $k=1$, $d=1$ and $y_0=1/6$; there the exponents along the ray are $[0,2]$, so the ray has full rank $2$ and $r_1(1;1/6)=2$.
+\item Any marked complex with $r_1(\xi;0)\ge2$ along a ray $\xi$ that is not contained in $\mathcal D_1$.
+By the non-formality theorem of Paper~II~\cite{hayami-paper2-2026}, $\pi_1(X)$ is then not $1$-formal.
+\end{enumerate}
+In these cases, every diagonal-gauge distance that is bi-Lipschitz by \cref{thm:p3-nogo}(2b) fails to be filling-faithful at $y_0$.
+\end{corollary}
+
+\begin{proof}
+Case~(1) is \cref{thm:p3-nogo}(3).
+In case~(2), $d=1$ and the ray through $y_0$ is all of $\T^1$; it is not contained in the finite set $\mathcal D_1$, so its rank $2$ is the generic rank.
+Case~(3) restates the hypothesis of \cref{thm:p3-nogo}(4).
+\end{proof}
+
+\begin{remark}[Dependencies and status]\label{rem:p3-nogo-status}
+Part~(1) uses only \cref{lem:p3-weyl} and the singular values computed in Paper~II.
+Parts~(2a), (2b) and (2d) are self-contained.
+Part~(2c) also uses the bi-Lipschitz theorem of Paper~I for loopless graphs.
+Parts~(3) and~(4) use the Ray theorem of Paper~II for general $X$, and the Heisenberg bounds of Paper~II for $X_{\mathrm{Heis}}$.
+\end{remark}
+
+\begin{remark}[The one-face torus is a cell-structure effect]\label{rem:p3-one-face}
+The collapse in \cref{thm:p3-nogo}(2d) for the one-face torus is not an obstruction in the sense of (3) or (4).
+The dual graph of the one-face structure is a bouquet of two loops.
+A loop in the dual graph produces an entry $1-t^g$ of $D_2$, which is the loop entry that Paper~I excluded in degree~$0$.
+Subdividing to the $2\times2$ grid removes all loops of the dual graph, and then (2c) gives a bi-Lipschitz metric.
+The two cell structures give chain homotopy equivalent complexes.
+By the homotopy comparison of Paper~II, their filling profiles therefore satisfy $1+M_{X,1}\asymp1+M_{X',1}$ uniformly in $y$.
+The Lean theorem \leanid{InfoTop.fillsWith_of_homotopy} checks the algebraic step of that comparison at one character.
+So a change of cell structure can turn a collapsing gauge distance into a bi-Lipschitz one, while it changes the filling profile only by bounded factors in this sense.
+This is why the robust parts of the theorem are the spectral collapse (1) and the dichotomy (4).
+\end{remark}
+
+\begin{remark}[The obstruction concerns the character map]\label{rem:p3-nogo-scope}
+\Cref{def:p3-faithful} compares $\delta$ with $d_\T$ through the identity map of $\T^d$.
+Without this, the statement would be false.
+For example, on a small ball around $0$ the pull-back of $d_\T$ under the homeomorphism $y\mapsto\abs y\,y$ satisfies $\delta(y,0)=\abs y^2$, yet it is isometric to the flat metric through that homeomorphism.
+So a no-go statement for bridge metrics must always name the map that it compares.
+\end{remark}
+
+\subsection{Lean coverage of this section}
+
+The Lean companion checks the algebraic inputs of this section and nothing more; \cref{sec:p3-verification} lists the exact declarations.
+\begin{itemize}
+\item \leanid{InfoTop.conj_matrix_gram_equiv}: entrywise conjugation conjugates the Gram matrix and preserves every filling constant.
+\item \leanid{InfoTop.heis_fillsWith_conj_iff} and \leanid{InfoTop.torus_fillsWith_conj_iff}: the sign flip $y\mapsto-y$ preserves the filling constants of the one-face torus boundary.
+It also preserves those of the companion's Heisenberg matrix \leanid{heisD2}. That matrix is the transpose of the $D_2$ of this paper, so the Heisenberg statement concerns $D_2^{\mathsf T}$; Lean does not transfer it to $D_2$.
+\item \leanid{InfoTop.one_face_torus_diag_collapse}: explicit diagonal unitaries $U$, $V$ with $D_2(-y)=UD_2(y)V^*$ for the one-face torus.
+\item \leanid{InfoTop.heis_D1_mul_D2} and \leanid{InfoTop.torus_D1_mul_D2}: $D_1D_2=0$ in the orientation of this paper.
+\item \leanid{InfoTop.heisPaperGram_charDet_eq_zero_iff}: the real roots of $\det(t-D_2^*D_2)$ for $X_{\mathrm{Heis}}$ are $0$, $\lambda_+$ and $\lambda_-$.
+\item \leanid{InfoTop.lamMinus_pos} and \leanid{InfoTop.lamMinus_bounds}: $\lambda_->0$ for $s>0$, and $s^4/17\le\lambda_-\le s^4$, which enters \eqref{eq:p3-heis-unitary}.
+\end{itemize}
+Weyl's inequality, the gauge distances, the holonomy argument, the surface duality and the H\"older obstruction are not formalized.
+
+\section{Reproducible verification, Lean~4.34.0 coverage, and scope}
+\label{sec:p3-verification}
+
+This section records what was checked by machine for Paper~III, how to repeat each check, and what the checks do not cover.
+All results below are from runs on 1~December~2026.
+
+\subsection{The Lean~4.34.0 companion}
+
+The companion lives in \nolinkurl{companions/lean/information-topology/}.
+It is checked by one command:
+\begin{center}
+\nolinkurl{~/mamba/envs/arithscope/bin/python -B companions/lean/information-topology/verify_lean.py}
+\end{center}
+The verifier stops at the first failure.
+It runs five checks.
+\begin{enumerate}
+\item The borrowed build tree pins Lean \texttt{v4.34.0} and Mathlib revision \texttt{7801e84}, and the \texttt{lean} binary reports version 4.34.0.
+\item No source file contains \texttt{sorry}, \texttt{admit}, \texttt{native\_decide}, \texttt{unsafe} or \texttt{axiom}, not even in a comment.
+\item All modules compile with the pinned \texttt{lean}.
+\item \leanid{InfoTop/Audit.lean} prints the axioms of every public theorem, and each theorem depends only on \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+\item Four lists of theorem names are equal: the sources, \leanid{Audit.lean}, the audit output and the coverage file \leanid{LEAN_COVERAGE.md}.
+\end{enumerate}
+The run for this paper reported \textbf{126 public theorems in 13 modules}, with zero holes and only the three standard axioms.
+Papers~I and~II were checked with the first nine modules, which hold 89 theorems; these files are unchanged.
+For Paper~III we added four modules with 37 theorems, listed in \cref{tab:p3-lean-new}.
+\Cref{tab:p3-lean-modules} gives the count for each new module.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}llp{8.6cm}@{}}
+\toprule
+Module & Theorems & Content \\
+\midrule
+\leanid{CurvedLocus} & 9 & identities for the curved locus $G=0$, three torsion zeros, the curvature bracket, the witness at $(1/3,1/N)$, the bulge row \\
+\leanid{GaugeNoGo} & 14 & $D_1D_2=0$, the one-face torus collapse, transfer of filling constants under conjugation \\
+\leanid{CoverFourier} & 9 & character orthogonality, Parseval, the convolution identity, block-diagonal filling constants \\
+\leanid{HeisenbergSpectrum} & 5 & the paper orientation of the Heisenberg boundary and the real roots of $\det(t-D_2^*D_2)$ \\
+\midrule
+Modules 1--9 (Papers I--II) & 89 & unchanged \\
+\textbf{Total} & \textbf{126} & \\
+\bottomrule
+\end{tabular}
+\caption{The Lean modules after the Paper~III extension.}
+\label{tab:p3-lean-modules}
+\end{table}
+
+{\footnotesize
+\begin{longtable}{@{}p{7.0cm}p{8.1cm}@{}}
+\caption{Every theorem added for Paper~III. Here $G=2\cos2\pi y_1+2\cos2\pi y_2-1$, $H=2\cos2\pi y_1+1$, $\bar A$ is the entrywise conjugate of a matrix $A$, $\hat f(\psi)=\sum_a\overline{\psi(a)}f(a)$, and ``filling constant'' is meant in the sense of the Lean predicate \leanid{FillsWith}.}\label{tab:p3-lean-new}\\
+\toprule
+Lean name & Statement \\
+\midrule
+\endfirsthead
+\toprule
+Lean name & Statement \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\multicolumn{2}{@{}l}{\emph{Module \leanid{CurvedLocus}}}\\
+\leanid{InfoTop.curve_slice} & $2\cos(2\pi/3)+2\cos(2\pi y)-1=-4\sin^2(\pi y)$ \\
+\leanid{InfoTop.G_sub_H} & $G-H=-4\sin^2(\pi y_2)$ for all $y_1,y_2$ \\
+\leanid{InfoTop.golden_zero} & $2\cos(\pi/5)+2\cos(3\pi/5)-1=0$ \\
+\leanid{InfoTop.sixth_quarter_zero} & $2\cos(2\pi/6)+2\cos(2\pi/4)-1=0$ \\
+\leanid{InfoTop.order_three_zero} & $2\cos(2\pi/3)+2\cos0-1=0$ \\
+\leanid{InfoTop.curvature_bracket_pos} & if $0<c<4$ and $u+v=c/2$, then $\tfrac c2(1-\tfrac{c^2}{16})\le\tfrac c2(1-uv)$ and $\tfrac c2(1-\tfrac{c^2}{16})>0$ \\
+\leanid{InfoTop.curved_slice_witness_bound} & if $N=3a>0$, then $\abs{2\cos(2\pi a/N)+2\cos(2\pi/N)-1}=4\sin^2(\pi/N)\le4\pi^2/N^2$ \\
+\leanid{InfoTop.bulge_row_norm_sq} & $\abs{G^2}^2+\abs{GH}^2=G^2(G^2+H^2)$, and $=G^2(G^2+(G+4\sin^2\pi v)^2)$ if $G-H=-4\sin^2\pi v$ \\
+\leanid{InfoTop.bulge_comparison} & if $K\ge0$, then $(\abs g+K)/(1+\sqrt2)\le\sqrt{g^2+(g+K)^2}\le2(\abs g+K)$ \\
+\multicolumn{2}{@{}l}{\emph{Module \leanid{GaugeNoGo}}}\\
+\leanid{InfoTop.norm_one_sub_conj} & $\abs{1-\bar z}=\abs{1-z}$ \\
+\leanid{InfoTop.heis_D1_mul_D2} & $D_1D_2=0$ for $X_{\mathrm{Heis}}$ in the paper orientation, over any commutative ring \\
+\leanid{InfoTop.torus_D1_mul_D2} & $D_1D_2=0$ for the one-face torus, over any commutative ring \\
+\leanid{InfoTop.exists_phase_conj} & every $w\in\C$ satisfies $\bar w=aw$ for some $a$ with $\abs a=1$ \\
+\leanid{InfoTop.diagonal_mem_unitaryGroup} & $\operatorname{diag}(a,b)$ is unitary if $\abs a=\abs b=1$ \\
+\leanid{InfoTop.one_face_torus_diag_collapse} & $D_2(\bar u,\bar v)=UD_2(u,v)V^*$ with diagonal unitaries $U$, $V$, for $D_2=(1-v,u-1)^{\mathsf T}$ \\
+\leanid{InfoTop.fillsWith_of_isometric_intertwine} & filling constants transfer along norm-preserving maps $\sigma_E$, $\sigma_F$ with $\sigma_F$ an involution, $\partial\sigma_E=\sigma_F\partial'$ and $\partial'\sigma_E=\sigma_F\partial$ \\
+\leanid{InfoTop.norm_euclConj} & $\norm{\bar x}=\norm x$ on $\C^n$ \\
+\leanid{InfoTop.euclConj_euclConj} & $\bar{\bar x}=x$ \\
+\leanid{InfoTop.matCLM_map_conj} & $\bar A\bar x=\overline{Ax}$ \\
+\leanid{InfoTop.matCLM_map_conj_symm} & $A\bar x=\overline{\bar Ax}$ \\
+\leanid{InfoTop.conj_matrix_gram_equiv} & $\bar A^*\bar A=\overline{A^*A}$, and $\bar A$ and $A$ have the same filling constants \\
+\leanid{InfoTop.heis_fillsWith_conj_iff} & \leanid{heisD2} $=D_2^{\mathsf T}$ has the same filling constants at $(\bar u,\bar v)$ and at $(u,v)$ \\
+\leanid{InfoTop.torus_fillsWith_conj_iff} & the one-face torus boundary at $(\bar u,\bar v)$ and at $(u,v)$ have the same filling constants \\
+\multicolumn{2}{@{}l}{\emph{Module \leanid{CoverFourier}} (finite abelian group $G$, characters $\psi$, $\phi$)}\\
+\leanid{InfoTop.char_orthogonality} & the average of $\overline{\psi(a)}\phi(a)$ over $a\in G$ is $1$ if $\psi=\phi$ and $0$ otherwise \\
+\leanid{InfoTop.zmodPi_char_orthogonality} & on $G=(\Z/N)^d$: $\sum_a\overline{\psi(a)}\phi(a)=N^d$ if $\psi=\phi$ and $0$ otherwise \\
+\leanid{InfoTop.dft_translate} & the transform of $a\mapsto f(a-g)$ is $\overline{\psi(g)}\hat f(\psi)$ \\
+\leanid{InfoTop.dft_conv} & the transform of $a\mapsto\sum_gC_gf(a-g)$ is $\hat C(\psi)\hat f(\psi)$, with $\hat C(\psi)=\sum_g\overline{\psi(g)}C_g$ \\
+\leanid{InfoTop.char_dual_orthogonality} & $\sum_\psi\psi(a)\overline{\psi(b)}=\abs G$ if $a=b$ and $0$ otherwise \\
+\leanid{InfoTop.dft_parseval} & $\sum_\psi\overline{\hat f(\psi)}\hat f(\psi)=\abs G\sum_a\overline{f(a)}f(a)$ for $f\colon G\to\C$ \\
+\leanid{InfoTop.dft_norm_sq} & $\sum_\psi\abs{\hat f(\psi)}^2=\abs G\sum_a\abs{f(a)}^2$ for $f\colon G\to\C$ \\
+\leanid{InfoTop.blockDiag_apply} & $(\bigoplus_yB_y)(x)_y=B_y(x_y)$ \\
+\leanid{InfoTop.fillsWith_blockDiag_iff} & if $M\ge0$, then $M$ is a filling constant of $\bigoplus_yB_y$ if and only if it is one of every $B_y$ \\
+\multicolumn{2}{@{}l}{\emph{Module \leanid{HeisenbergSpectrum}} ($D_2$ in the paper orientation, $s^2=\abs{1-u}^2+\abs{1-v}^2$)}\\
+\leanid{InfoTop.heisD2_eq_transpose} & the matrix \leanid{heisD2} of Papers~I--II's companion is $D_2^{\mathsf T}$ \\
+\leanid{InfoTop.heisGram_eq_map_conj} & \leanid{heisGram} is the entrywise conjugate of $D_2^*D_2$ \\
+\leanid{InfoTop.heisPaperGram_charDet_eq_zero_iff} & for real $t$: $\det(t-D_2^*D_2)=0$ if and only if $t\in\{0,\lambda_+,\lambda_-\}$ \\
+\leanid{InfoTop.lamMinus_pos} & if $s^2>0$, then $\lambda_->0$ \\
+\leanid{InfoTop.lamMinus_lt_lamPlus} & if $s^2\ge0$, then $\lambda_-<\lambda_+$ \\
+\end{longtable}
+}
+
+\subsection{What Lean does not check}
+
+A statement in this paper is Lean-checked only if it appears in \cref{tab:p3-lean-new} or in the coverage file of Papers~I--II.
+The following parts stay on paper.
+\begin{itemize}
+\item \emph{Curved locus.} Lean proves single identities at three torsion points of $G=0$. It does not prove that $G=0$ has exactly $20$ torsion points; that classification uses Mann's theorem~\cite{mann-1965}. The bounds of order $N^{-4/3}$ and $N^{-7/3}$, the curvature formula that contains the bracket of \leanid{InfoTop.curvature_bracket_pos}, and all Hausdorff-dimension statements are not formalized.
+\item \emph{Gauge no-go.} Lean does not formalize Weyl's inequality or the gauge distances as minima over gauge groups. The holonomy criterion, the surface duality with Paper~I and the H\"older obstruction are also not formalized. The two identities $D_1D_2=0$ check a given $D_2$; Lean does not derive $D_2$ by Fox calculus. The identity $D(-y)=\overline{D(y)}$ is checked only for the Heisenberg and one-face torus boundaries.
+\item \emph{Covers.} Lean proves character orthogonality, Parseval's identity for scalar functions, the convolution identity and the block-diagonal criterion as separate theorems. It does not identify the cellular chain complex of a cover with $\C[(\Z/N)^d]\otimes C_\bullet(X)$, and it does not assemble these facts into $\Fill_k(Y_N)=\max_{y\in\T^d[N]}M_{X,k}(y)$.
+\item \emph{Heisenberg spectrum.} Lean proves that the real roots of $\det(t-D_2^*D_2)$ are $0<\lambda_-<\lambda_+$ when $s^2>0$. It does not connect this to Mathlib's singular values or to the norm of the minimum-norm filler. So the identity $F_1=\lambda_-^{-1/2}$ is not Lean-checked.
+\item \emph{Sections~2--4.} The DVR dictionary, the comparison with Farber and Sullivan, and the non-formality theorems are not formalized. The same holds for the torsion-ray bounds, the Baker--W\"ustholz dichotomy and the anisotropic dimension formulas.
+\end{itemize}
+
+\subsection{Python verifiers}
+
+Each script below runs with \nolinkurl{~/mamba/envs/arithscope/bin/python -B} from the directory \nolinkurl{papers/information-topology/paper3/}.
+Each one exits with a nonzero status if any check fails.
+The scripts check finite algebra and sampled numerics.
+They do not prove asymptotic or measure-theoretic statements.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}p{4.7cm}p{1.2cm}p{6.6cm}r@{}}
+\toprule
+Script & Section & What it checks & Result \\
+\midrule
+\leanid{verify_p3_spectral.py} & \ref{sec:p3-spectral} & exact Smith normal forms over $\Q[[\epsilon]]$ against Toeplitz Bockstein ranks; Borromean, Whitehead, filiform and $\mathrm{Heis}\vee\T^2$ examples; $8_{20}$ and its $6$-fold cover; a degree-$3$ example & 40/40 \\
+\leanid{verify_p3_congruence.py} & \ref{sec:p3-congruence} & the $20$ torsion zeros of $G$ by exact cyclotomic arithmetic; the curvature identity; the $5_2$ knot; $g(N)$ for $N\le1500$; chords at the $16$ irrational-tangent zeros; the window at the golden zero & 26/26 \\
+\leanid{verify_p3_anisotropic.py} & \ref{sec:p3-anisotropic} & exact identities and rational grids for the $(G^2,GH)$ model, separated from high-precision diagnostics & 75{,}835 \\
+\leanid{verify_p3_nogo.py} & \ref{sec:p3-nogo} & $D_1D_2=0$; $D(-y)=\overline{D(y)}$; dual graphs and voltages of the grids; the Heisenberg tree and characteristic polynomial; Weyl's inequality and its equality case; formula \eqref{eq:p3-one-face}; Koszul and Heisenberg singular values & 2{,}015 \\
+\bottomrule
+\end{tabular}
+\caption{Python verifiers for Paper~III and the number of passed checks on 1~December~2026.}
+\label{tab:p3-python}
+\end{table}
+
+The script \leanid{verify_p3_nogo.py} has fourteen check groups.
+Six groups are exact SymPy computations:
+\begin{itemize}
+\item $D_1D_2=0$ and $D(-y)=\overline{D(y)}$ for four complexes;
+\item the rows of the $n\times n$ grid boundary have two monomial entries exactly when $n\ge2$;
+\item the cycle voltages of the grids for $n=2,3$ have Smith normal form $\operatorname{diag}(1,1)$;
+\item the support of the Heisenberg boundary is a tree, and $\det(t-D_2^*D_2)$ has the stated form.
+\end{itemize}
+The other eight are double-precision checks with the fixed seed $20261201$.
+The brute-force check of \eqref{eq:p3-one-face} minimizes over $720$ phases per coordinate, so it agrees with the closed form only up to the grid spacing.
+
+\subsection{Figures}
+
+The figures of Sections~\ref{sec:p3-congruence} and~\ref{sec:p3-anisotropic} are produced by \leanid{scripts/build_p3_figures.py}.
+Each of its four functions writes one file:
+\begin{itemize}
+\item \leanid{fig1_congruence_growth} writes \leanid{p3_congruence_growth.pdf};
+\item \leanid{fig2_chord_geometry} writes \leanid{p3_chord_geometry.pdf};
+\item \leanid{fig3_anisotropic_bulge} writes \leanid{p3_3d_anisotropic_bulge.png};
+\item \leanid{fig4_phase_transition} writes \leanid{p3_phase_transition.pdf}.
+\end{itemize}
+All four files go to \nolinkurl{papers/information-topology/paper3/figures/}, and their SHA-256 digests are recorded in \nolinkurl{papers/information-topology/paper3/SHA256SUMS.txt} alongside all Paper~III TeX, bibliography, and script sources.
+\Cref{fig:p3-nogo} is drawn by TikZ and \texttt{pgfplots} inside this source file, from the closed formulas in its caption.

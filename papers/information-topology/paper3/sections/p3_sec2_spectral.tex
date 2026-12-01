@@ -1,0 +1,405 @@
+\section{Spectral-sequence divisors and formality obstructions}
+\label{sec:p3-spectral}
+
+Paper~II~\cite{hayami-paper2-2026} associates to each marked finite CW complex \(X\) and each ray \(t\mapsto y_0+t\xi\) a sequence of elementary-divisor exponents \(0\le e_1\le\cdots\le e_{\rho_\xi}\), whose maximum is the ray exponent \(r_k(\xi;y_0)\).
+It also conjectures that \(r_k(\xi;0)\ge 2\) records the page at which a cohomology class dies in Farber's spectral sequence for a closed \(1\)-form~\cite{farber-2001}.
+In this section, we resolve that question completely.
+We prove an exact page-by-page dictionary over discrete valuation rings.
+We also establish a comparison theorem on both smooth manifolds and arbitrary finite CW complexes, together with four structural boundaries.
+We then use this dictionary to extend non-formality obstructions in two directions: to finite congruence covers via torsion characters, and to arbitrary degrees via Sullivan formality~\cite{sullivan-1977}.
+
+\subsection{Setup and local coefficient rings}
+
+Let \(X\) be a connected finite CW complex with a surjective marking \(\vartheta\colon\pi_1(X)\twoheadrightarrow\Z^d\).
+As in Paper~II~\cite{hayami-paper2-2026}, write \(n_j=\dim C_j(X;\C)\) for the cell counts, \(\Lambda=\C[\Z^d]\) for the group ring, and \(D_j(y)\colon C_j\to C_{j-1}\) for the twisted cellular differential at \(y\in\T^d=\R^d/\Z^d\), which computes homology with \(\mathcal L_y^\vee\).
+Set \(\rho_{k+1}=\max_{y\in\T^d}\rank D_{k+1}(y)\), and let \(\mathcal D_k=\{y\in\T^d:\rank D_{k+1}(y)<\rho_{k+1}\}\) be the rank-drop locus.
+Recall that \(M_{X,k}(y)=\norm{D_{k+1}(y)^\dagger}=1/\sigma_{\min}^+(D_{k+1}(y))\) when \(\rank D_{k+1}(y)>0\) and \(M_{X,k}(y)=0\) when \(\rank D_{k+1}(y)=0\), while \(F_k(y)=M_{X,k}(y)\) for \(y\notin\mathcal D_k\) and \(F_k(y)=+\infty\) for \(y\in\mathcal D_k\).
+
+Fix a base character \(y_0\in\T^d\) and a nonzero direction \(\xi\in\R^d\setminus\{0\}\).
+Let \(R=\C\{t\}\) be the ring of convergent power series at \(t=0\), and let \(\widehat R=\C[[t]]\) be its \(t\)-adic completion.
+Both \(R\) and \(\widehat R\) are discrete valuation rings, and hence principal ideal domains, with uniformizer \(t\) and residue field \(\C\).
+Their fraction fields are \(K=\operatorname{Frac}(R)\subset\widehat K=\C((t))\).
+Because the \(t\)-adic valuation \(v_t\) agrees on \(R\) and \(\widehat R\) and the inclusion \(R\hookrightarrow\widehat R\) is faithfully flat, the Smith normal form exponents of \(D_{k+1}(y_0+t\xi)\) over \(R\) coincide with those over \(\widehat R\).
+Moreover, \(\epsilon=e^{2\pi i t}-1=2\pi i t(1+O(t))\) generates the maximal ideal \((t)\), so replacing \(t\) by \(\epsilon\) is a unit rescaling that preserves every valuation and every elementary divisor.
+
+Write \(C_\bullet=C_\bullet(X;R)=R^{n_\bullet}\) with differential \(D_\bullet(t)=D_\bullet(y_0+t\xi)\).
+For each degree \(k\ge 0\), let \(\rho_\xi(k+1)=\rank_K D_{k+1}(t)\le\rho_{k+1}\) be the generic rank along the ray, and put
+\[
+\beta_k^{\mathrm{ray}}(\xi;y_0)=n_k-\rank_K D_k(t)-\rank_K D_{k+1}(t).
+\]
+By analyticity, \(\beta_k(y_0+t\xi)\) equals \(\beta_k^{\mathrm{ray}}(\xi;y_0)\) on a punctured neighborhood \(0<\abs t<t_0\).
+
+\subsection{The DVR and \texorpdfstring{\(t\)}{t}-adic spectral-sequence dictionary}
+
+We first decompose the twisted cellular complex over \(R\) into elementary pieces.
+
+\begin{lemma}[Internal \(2\)-term splitting over a PID/DVR]\label{lem:p3-pid-split}
+Let \((C_\bullet,D_\bullet)\) be a bounded chain complex of finitely generated free modules over a discrete valuation ring \(R\) with uniformizer \(t\) and fraction field \(K\).
+Then \((C_\bullet,D_\bullet)\) decomposes internally as a finite direct sum of elementary complexes of three types:
+\begin{enumerate}
+\item free \(1\)-term blocks \(F(k)=(R)\) concentrated in degree \(k\) with zero differential, occurring with multiplicity \(\beta_k^{\mathrm{ray}}=\rank_K H_k(C_\bullet\otimes_R K)\);
+\item acyclic \(2\)-term blocks \(E(k;0)=(R\xrightarrow{1}R)\) concentrated in degrees \((k+1,k)\), occurring with multiplicity \(\rank_\C D_{k+1}(0)\);
+\item torsion \(2\)-term blocks \(E(k;e)=(R\xrightarrow{t^e}R)\) with \(e\ge 1\), concentrated in degrees \((k+1,k)\).
+\end{enumerate}
+Moreover, for each \(k\ge 0\), the multiset of exponents appearing in the \(2\)-term blocks between degrees \(k+1\) and \(k\) equals the multiset of elementary-divisor exponents \(\{0\le e_1\le\cdots\le e_{\rho_\xi(k+1)}\}\) of \(D_{k+1}\).
+\end{lemma}
+
+\begin{proof}
+For each degree \(k\), put \(Z_k=\ker(D_k\colon C_k\to C_{k-1})\) and \(I_k=\im(D_k\colon C_k\to C_{k-1})\).
+Since \(C_{k-1}\) is free over the principal ideal domain \(R\), its submodule \(I_k\cong C_k/Z_k\) is finitely generated and torsion-free, so \(I_k\) is free.
+Hence the short exact sequence
+\[
+0\longrightarrow Z_k\longrightarrow C_k\xrightarrow{\ D_k\ } I_k\longrightarrow 0
+\]
+splits.
+Choose a free complement \(W_k\subseteq C_k\) so that \(C_k=Z_k\oplus W_k\) and \(D_k|_{W_k}\colon W_k\xrightarrow{\sim} I_k\) is an isomorphism.
+
+Because \(D_k D_{k+1}=0\), we have \(\im(D_{k+1})\subseteq Z_k\).
+Since \(D_{k+1}\) vanishes on \(Z_{k+1}\) and \(W_{k+1}\cap Z_{k+1}=0\), \(D_{k+1}\) maps \(W_{k+1}\) injectively into \(Z_k\).
+Therefore \((C_\bullet,D_\bullet)\) splits internally as
+\[
+(C_\bullet,D_\bullet)=\bigoplus_{k\ge 0}\bigl(0\longrightarrow W_{k+1}\xrightarrow{D_{k+1}|_{W_{k+1}}} Z_k\longrightarrow 0\bigr),
+\]
+because degree \(k\) receives \(Z_k\) from the \(k\)-th summand and \(W_k\) from the \((k-1)\)-st summand.
+
+Fix \(k\), and set \(\rho=\rank_R W_{k+1}=\rho_\xi(k+1)\) and \(s_k=\rank_R Z_k\).
+Both \(W_{k+1}\) and \(Z_k\) are free \(R\)-modules because they are submodules of free \(R\)-modules.
+By the stacked-basis theorem over the discrete valuation ring \(R\), there exist \(R\)-bases \(\{w_1,\ldots,w_\rho\}\) of \(W_{k+1}\) and \(\{z_1,\ldots,z_{s_k}\}\) of \(Z_k\), together with integers \(0\le e_1\le\cdots\le e_\rho\), such that
+\[
+D_{k+1}(w_j)=t^{e_j}z_j\qquad (1\le j\le\rho),
+\]
+where any unit factor in \(R^\times\) has been absorbed into \(w_j\).
+This splits the \((k+1,k)\) summand into \(\rho\) blocks \(E(k;e_j)\) and \(s_k-\rho\) free blocks \(F(k)\) in degree \(k\).
+
+In the \(R\)-bases \(\{w_1,\ldots,w_\rho\}\sqcup\{\text{basis of }Z_{k+1}\}\) of \(C_{k+1}\) and \(\{z_1,\ldots,z_{s_k}\}\sqcup\{\text{basis of }W_k\}\) of \(C_k\), the matrix of \(D_{k+1}\) is \(\operatorname{diag}(t^{e_1},\ldots,t^{e_\rho},0,\ldots,0)\).
+Thus \(\{e_1,\ldots,e_\rho\}\) is the multiset of elementary-divisor exponents of \(D_{k+1}\).
+Setting \(t=0\) shows that \(\rank_\C D_{k+1}(0)=\#\{j:e_j=0\}\), and over \(K\) we obtain \(s_k-\rho=(n_k-\rank_K D_k)-\rank_K D_{k+1}=\beta_k^{\mathrm{ray}}\).
+\end{proof}
+
+Now consider the short exact sequence of \(R\)-chain complexes
+\begin{equation}\label{eq:p3-bockstein-ses}
+0\longrightarrow C_\bullet\xrightarrow{\ t\ } C_\bullet\longrightarrow C_\bullet/tC_\bullet\longrightarrow 0.
+\end{equation}
+Its long exact sequence in homology forms the \emph{twisted cellular Bockstein exact couple} \((D^1_\bullet,E^1_\bullet)\), where \(D^1_k=H_k(C_\bullet)\), \(E^1_k=H_k(C_\bullet/tC_\bullet)=H_k(X;\mathcal L_{y_0}^\vee)\), \(i=t_*\colon D^1_k\to D^1_k\), \(j\colon D^1_k\to E^1_k\) is reduction modulo \(t\), and \(\partial\colon E^1_k\to D^1_{k-1}\) is the connecting homomorphism \([x_0]\mapsto[t^{-1}D_k(x)]\).
+Iterating the derived couple produces the Bockstein spectral sequence \((E^r_k,d^r)\) with differentials \(d^r\colon E^r_{k+1}\to E^r_k\) of homological degree \(-1\).
+
+Dually, the \(R\)-linear dual cochain complex \(C^\bullet=\operatorname{Hom}_R(C_\bullet,R)\) has differential \(\delta^k=D_{k+1}(y_0+t\xi)^T\colon C^k\to C^{k+1}\) and computes cohomology with \(\mathcal L_{y_0+t\xi}\).
+Its Bockstein spectral sequence \((E_r^\bullet,d_r)\) starts at \(E_1^k=H^k(X;\mathcal L_{y_0})\), and each differential \(d_r\colon E_r^k\to E_r^{k+1}\) is transpose to \(d^r\colon E^r_{k+1}\to E^r_k\).
+
+\begin{remark}[Unlocalized \(t\)-adic filtration indexing]\label{rem:p3-unlocalized-indexing}
+One can also equip the localized complex \(C_\bullet[t^{-1}]=C_\bullet\otimes_R K\) with the filtration \(F^p C_\bullet[t^{-1}]=t^p C_\bullet\) for all \(p\in\Z\).
+Multiplication by \(t\) shifts \(p\) to \(p+1\) and identifies \(E^r_{0,k+1}\xrightarrow{d^r}E^r_{r,k-r}\xrightarrow{t^{-r}}E^r_{0,k}\) with the Bockstein differential \(d^r\colon E^r_{k+1}\to E^r_k\).
+By contrast, if one filters the unlocalized complex \(C_\bullet\) itself by \(F^p C_\bullet=t^p C_\bullet\) with \(p\ge 0\) only, then on a torsion block \(E(k;e)\) the classes \(t^p z\) for \(0\le p<e\) survive to \(E^\infty_{p,k-p}\) because \(F^{p-e}C_{k+1}\) stops at \(p=0\).
+In that unlocalized spectral sequence, \(\rank(d^r\colon E^r_{p,k+1-p}\to E^r_{p+r,k-p-r})\) still equals \(\#\{j:e_j=r\}\) for every \(p\ge 0\), whereas \(E^r_{0,k}\) does not record the classes killed from negative filtration degree \(p-r<0\).
+Using the Bockstein exact couple~\eqref{eq:p3-bockstein-ses} or \(C_\bullet[t^{-1}]\) avoids this truncation and keeps every page \(E^r_k\) inside \(H_k(X;\mathcal L_{y_0}^\vee)\) as a subquotient.
+\end{remark}
+
+\begin{theorem}[DVR / \(t\)-adic spectral-sequence dictionary]\label{thm:p3-dictionary}
+Let \(X\) be a connected finite CW complex with a surjective marking \(\vartheta\colon\pi_1(X)\twoheadrightarrow\Z^d\).
+Fix \(y_0\in\T^d\), \(\xi\in\R^d\setminus\{0\}\), and \(k\ge 0\).
+Let \(0\le e_1\le\cdots\le e_{\rho_\xi}\) be the elementary-divisor exponents of \(D_{k+1}(y_0+t\xi)\) over \(\C\{t\}\) (equivalently over \(\C[[t]]\)), where \(\rho_\xi=\rank_K D_{k+1}(y_0+t\xi)\).
+Then:
+\begin{enumerate}
+\item For every integer \(r\ge 1\),
+\[
+\#\{1\le j\le\rho_\xi : e_j=r\}
+=\rank\bigl(d^r\colon E^r_{k+1}\to E^r_k\bigr)
+=\rank\bigl(d_r\colon E_r^k\to E_r^{k+1}\bigr).
+\]
+\item The ray exponent \(r_k(\xi;y_0)\) is the extinction page:
+\[
+r_k(\xi;y_0)=
+\begin{cases}
+\max\bigl\{r\ge 1 : \rank(d^r\colon E^r_{k+1}\to E^r_k)>0\bigr\}, & \text{if }\rho_\xi>\rank D_{k+1}(y_0),\\
+0, & \text{if }\rho_\xi=\rank D_{k+1}(y_0).
+\end{cases}
+\]
+\item If \(\rho_\xi<\rho_{k+1}\), then the ray lies inside \(\mathcal D_k\) so \(F_k(y_0+t\xi)\equiv+\infty\); nevertheless, parts~(1) and~(2) remain valid for the surviving rank-\(\rho_\xi\) summand and govern \(M_{X,k}(y_0+t\xi)\asymp\abs t^{-r_k(\xi;y_0)}\) whenever \(\rho_\xi>0\).
+When positive exponents are distinct, \(r_k(\xi;y_0)\) equals the maximum death page, whereas
+\[
+\sum_{j=1}^{\rho_\xi}e_j=\sum_{r\ge 1}r\rank\bigl(d^r\colon E^r_{k+1}\to E^r_k\bigr)
+\]
+equals the vanishing order at \(t=0\) of the greatest common divisor of the \(\rho_\xi\times\rho_\xi\) minors of \(D_{k+1}(y_0+t\xi)\).
+\item At the infinity page, \(\dim E^\infty_k=\dim E_\infty^k=\beta_k^{\mathrm{ray}}(\xi;y_0)\).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By \cref{lem:p3-pid-split}, \((C_\bullet,D_\bullet(y_0+t\xi))\) splits over \(R=\C\{t\}\) as a finite direct sum of blocks \(F(m)\), \(E(m;0)\), and \(E(m;e)\) with \(e\ge 1\).
+Both the homological Bockstein spectral sequence and its dual cohomological counterpart commute with finite direct sums, so we inspect each block type separately.
+
+On \(F(k)=(R)\) in degree \(k\), we have \(D^1_k=R\), \(E^1_k=\C\), and \(\partial=0\).
+Because \(i=t\) is injective on \(D^r_k=t^{r-1}R\) and \(j\colon D^r_k\to E^r_k\) is surjective, every \(d^r\) vanishes and \(F(k)\) contributes \(1\) to \(\dim E^\infty_k\).
+
+On \(E(k;0)=(R\xrightarrow{1}R)\), the complex is exact both over \(R\) and modulo \(t\), so \(D^1=0\) and \(E^1=0\).
+Hence all \(e_j=0\) exponents are invisible from the \(E^1\) page onward.
+
+On \(E(k;e)=(R\xrightarrow{t^e}R)\) with \(e\ge 1\), let \(w\) generate degree \(k+1\) and \(z\) generate degree \(k\), so that \(Dw=t^e z\).
+Then \(H_{k+1}=0\), \(D^1_k=H_k=R/t^e R\), \(E^1_{k+1}=\C w\), and \(E^1_k=\C z\).
+The connecting map \(\partial\colon E^1_{k+1}\to D^1_k\) sends \(w\) to \([t^{e-1}z]\).
+In the \(r\)-th derived couple, \(D^r_k=t^{r-1}(R/t^e R)\), and \(d^r(w)\) is computed by choosing \(y\in D^1_k\) with \(t^{r-1}y=\partial(w)=[t^{e-1}z]\) and projecting to \(j(y)\in E^r_k\).
+For \(1\le r<e\), every such \(y\) lies in \(t^{e-r}R/t^e R\subseteq tR/t^e R=\ker j\), so \(d^r=0\) and both \(w\) and \(z\) survive to page \(e\).
+At \(r=e\), we take \(y=[z]\), which maps under \(j\) to \(z\neq 0\).
+Therefore \(d^e\colon E^e_{k+1}\to E^e_k\) sends \(w\) to \(z\) with rank \(1\), and \(E^{e+1}_{k+1}=E^{e+1}_k=0\).
+
+Summing over all blocks from \cref{lem:p3-pid-split} establishes~(1) and~(4).
+By the Ray Theorem of Paper~II~\cite{hayami-paper2-2026}, \(r_k(\xi;y_0)=e_{\rho_\xi}\) when \(\rho_\xi>0\), and \(r_k(\xi;y_0)=0\) when \(\rho_\xi=0\).
+Since \(\rho_\xi>\rank D_{k+1}(y_0)\) holds if and only if at least one \(e_j\ge 1\), part~(2) follows.
+Part~(3) follows from \cref{lem:p3-pid-split}, the Ray Theorem on the rank-\(\rho_\xi\) summand, and the determinantal divisor identity \(\sum_{j=1}^{\rho_\xi}e_j=v_t(\gcd(\rho_\xi\times\rho_\xi\text{ minors}))\).
+Dualizing over \(R\) exchanges \(E(k;e)\) in degrees \((k+1,k)\) with \((R\xrightarrow{t^e}R)\) in cohomological degrees \((k,k+1)\), which yields the cohomological assertions in~(1) and~(4).
+\end{proof}
+
+\subsection{Comparison with Farber's spectral sequence and Sullivan PL forms}
+
+In this subsection, we specialize to the trivial base character \(y_0=0\), and compare the twisted cellular Bockstein spectral sequence with Farber's deformation of the de Rham complex~\cite{farber-2001,farber-2004} and its piecewise-polynomial counterpart~\cite{sullivan-1977}.
+
+Suppose first that \(X=M\) is a closed smooth manifold equipped with a smooth triangulation \(K\), and let \(\omega\in\Omega^1(M)\) be a closed smooth \(1\)-form representing \(\vartheta^*\xi\in H^1(M;\R)\).
+Farber's deformed de Rham complex is \((\Omega^\bullet(M)[[t]], d_t=d+2\pi i\,t\,\omega\wedge\cdot)\), filtered by \(F^p=t^p\Omega^\bullet(M)[[t]]\) (the normalization \(d+t\omega\wedge\cdot\) in~\cite{farber-2001} is isomorphic over \(\C[[t]]\) via the unit rescaling \(t\mapsto t/(2\pi i)\)).
+On the \(\Z^d\)-cover \(\pi\colon\tilde M\to M\), every loop projects into \(\ker\vartheta\), so \(\pi^*\omega=df\) for a smooth function \(f\colon\tilde M\to\R\) satisfying \(f(g\cdot x)=f(x)+\inner{\xi}{g}\) for all \(g\in\Z^d\).
+Fixing a lift \(\tilde\sigma\subset\tilde M\) of each simplex \(\sigma\) of \(K\), define twisted de Rham integration
+\[
+\mathcal I_t\colon\Omega^\bullet(M)[[t]]\longrightarrow C^\bullet(K;\C[[t]]),\qquad
+\mathcal I_t(\psi)(\sigma)=\int_{\tilde\sigma} e^{2\pi i t f}\psi,
+\]
+where \(C^\bullet(K;\C[[t]])\) carries the twisted cellular coboundary \(\delta_t=D_{\bullet+1}(t\xi)^T\).
+
+Next, let \(X\) be an arbitrary connected finite CW complex.
+Because \(X\) need not be a smooth manifold, \(\Omega^\bullet(X)\) is generally undefined.
+By cellular and simplicial approximation (as in Paper~II~\cite{hayami-paper2-2026}), choose a finite simplicial complex \(K\) and a cellular homotopy equivalence \(h\colon K\to X\) respecting the marking.
+On \(K\), Sullivan's commutative differential graded algebra \(A_{\mathrm{PL}}^\bullet(K;\C)\) of piecewise-polynomial forms~\cite{sullivan-1977} is defined.
+Represent the simplicial \(1\)-cocycle \(\varphi([v_0,v_1])=\inner{\xi}{\vartheta(h_*[v_0,v_1])}\) by the affine-linear Whitney \(1\)-form \(\omega_{\mathrm{PL}}\in A_{\mathrm{PL}}^1(K;\R)\), given on each simplex by \(\omega_{\mathrm{PL}}=d(\sum_i f_0(v_i)t_i)\) for a local potential \(\varphi=df_0\).
+Then \(f_{\mathrm{PL}}\) extends to a \(\Z^d\)-equivariant piecewise-affine function on \(\tilde K\), and the same formula \(\mathcal I_t(\psi)(\sigma)=\int_{\tilde\sigma} e^{2\pi i t f_{\mathrm{PL}}}\psi\) maps \((A_{\mathrm{PL}}^\bullet(K;\C)[[t]], d+2\pi i\,t\,\omega_{\mathrm{PL}}\wedge\cdot)\) to \((C^\bullet(K;\C[[t]]),\delta_t)\).
+
+\begin{proposition}[Filtered comparison with Farber and Sullivan PL forms]\label{prop:p3-farber-sullivan}
+Let \(X\) be a connected finite CW complex with marking \(\vartheta\colon\pi_1(X)\twoheadrightarrow\Z^d\), and fix \(\xi\in\R^d\setminus\{0\}\).
+\begin{enumerate}
+\item Let \((A^\bullet,d,\omega)\) denote either \((\Omega^\bullet(M),d,\omega)\) on a closed smooth manifold \(M\) with smooth triangulation \(K\), or \((A_{\mathrm{PL}}^\bullet(K;\C),d,\omega_{\mathrm{PL}})\) on a marked simplicial replacement \(h\colon K\xrightarrow{\simeq} X\).
+Then \(\mathcal I_t\colon (A^\bullet[[t]], d+2\pi i\,t\,\omega\wedge\cdot)\to(C^\bullet(K;\C[[t]]),\delta_t)\) is a \(\C[[t]]\)-linear chain map that preserves the \(t\)-adic filtration and induces an isomorphism on every page \(E_r\) (\(r\ge 1\)).
+Furthermore, \(\mathcal I_t\) is a quasi-isomorphism over \(\C[[t]]\).
+\item Conversely, any \(\C[[t]]\)-linear quasi-isomorphism between \(t\)-torsion-free \(\C[[t]]\)-complexes induces an isomorphism on \(E_1\) and hence on every page \(E_r\) (\(r\ge 1\)).
+\item The pullback \(h^*\colon C^\bullet(X;\C[[t]])\to C^\bullet(K;\C[[t]])\) is a chain homotopy equivalence over \(\C[[t]]\).
+Consequently, all pages \(E_r\) (\(r\ge 1\)) of \((A_{\mathrm{PL}}^\bullet(K;\C)[[t]], d+2\pi i\,t\,\omega_{\mathrm{PL}}\wedge\cdot)\) coincide with the twisted cellular Bockstein spectral sequence of \(X\) at \(y_0=0\).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+We check the chain map property first.
+On each simplex \(\sigma\) with boundary \(\partial\tilde\sigma=\sum_i (-1)^i g_i\cdot\widetilde{\tau_i}\), Stokes' theorem and the equivariance \(f(g_i\cdot x)=f(x)+\inner{\xi}{g_i}\) give
+\[
+\mathcal I_t\bigl((d+2\pi i\,t\,\omega\wedge\cdot)\psi\bigr)(\sigma)
+=\int_{\tilde\sigma} d\bigl(e^{2\pi i t f}\psi\bigr)
+=\sum_i (-1)^i e^{2\pi i t\inner{\xi}{g_i}}\mathcal I_t(\psi)(\tau_i)
+=(\delta_t\,\mathcal I_t(\psi))(\sigma).
+\]
+Since \(\mathcal I_t\) is \(\C[[t]]\)-linear, it maps \(t^p A^\bullet[[t]]\) into \(t^p C^\bullet(K;\C[[t]])\).
+
+Both \((A^\bullet[[t]],d_t)\) and \((C^\bullet(K;\C[[t]]),\delta_t)\) are \(t\)-torsion-free over \(\widehat R=\C[[t]]\), so multiplication by \(t\) gives short exact sequences \(0\to B^\bullet\xrightarrow{t} B^\bullet\to B^\bullet/tB^\bullet\to 0\).
+Modulo \(t\), \(\mathcal I_0(\psi)(\sigma)=\int_\sigma\psi\) is the classical de Rham integration map when \(A^\bullet=\Omega^\bullet(M)\), and Sullivan's piecewise-linear integration map when \(A^\bullet=A_{\mathrm{PL}}^\bullet(K;\C)\)~\cite{sullivan-1977}.
+In both settings, \(\mathcal I_0\) is a quasi-isomorphism, so \(\mathcal I_t\) induces an isomorphism on \(E_1\).
+Because a morphism of spectral sequences commutes with every differential \(d_r\), induction on \(r\) shows that \(\mathcal I_t\) induces an isomorphism \(E_r(A^\bullet[[t]])\xrightarrow{\sim} E_r(C^\bullet(K;\C[[t]]))\) for all \(r\ge 1\).
+
+To see that \(\mathcal I_t\) is also a quasi-isomorphism over \(\C[[t]]\), apply the five-lemma inductively to the short exact sequences \(0\to B^\bullet/tB^\bullet\xrightarrow{t^n} B^\bullet/t^{n+1}B^\bullet\to B^\bullet/t^n B^\bullet\to 0\).
+This gives isomorphisms \(H^k(A^\bullet[[t]]/t^n)\xrightarrow{\sim} H^k(C^\bullet(K;\C[[t]])/t^n)\) for all \(n\ge 1\).
+Since \(C^\bullet(K;\C[[t]])\) has finite rank over \(\C[[t]]\), each \(H^k(C^\bullet(K;\C[[t]])/t^n)\) is finite-dimensional over \(\C\), so the inverse system satisfies the Mittag--Leffler condition.
+Both complexes are \(t\)-adically complete with surjective transition maps, so the Milnor \(\varprojlim^1\) exact sequence shows that \(\mathcal I_t\) induces an isomorphism on cohomology over \(\C[[t]]\), proving~(1).
+
+For~(2), consider the long exact sequences associated with \(0\to B^\bullet\xrightarrow{t} B^\bullet\to B^\bullet/tB^\bullet\to 0\) and the corresponding sequence for \(B'^\bullet\).
+By hypothesis, \(\Phi\) induces isomorphisms on the four outer terms \(H^\bullet(B^\bullet)\) and \(H^{\bullet+1}(B^\bullet)\).
+By the five-lemma, \(\Phi\bmod t\) is a quasi-isomorphism, so \(\Phi\) induces an isomorphism on \(E_1\) and hence on every \(E_r\) (\(r\ge 1\)).
+
+Finally, for~(3), the marked cellular homotopy equivalence \(h\colon K\to X\) lifts equivariantly to the \(\Z^d\)-covers and induces a chain homotopy equivalence over \(\Lambda\), hence over \(\C[[t]]\) after specializing at \(t(t\xi)\) and dualizing.
+Applying~(2) completes the proof.
+\end{proof}
+
+\Cref{prop:p3-farber-sullivan} together with \cref{thm:p3-dictionary} settles the conjecture of Paper~II~\cite{hayami-paper2-2026} on \(M\) and on arbitrary finite CW complexes via \(A_{\mathrm{PL}}^\bullet(K;\C)\).
+At the same time, the comparison reveals four exact boundaries between the twisted cellular Bockstein theory and Farber's spectral sequence:
+\begin{enumerate}
+\item \emph{Nonlinear gauge versus linear deformation.} Farber's differential \(d+2\pi i\,t\,\omega\wedge\cdot\) is strictly linear in \(t\), whereas \(D(t\xi)\) contains all powers of \(t\) through \(e^{2\pi i t\inner{\xi}{g}}\).
+The bridge requires the nonlinear gauge factor \(e^{2\pi i t f}\), which converts the DGA identity \(\omega\wedge\omega=0\) into the higher cup-product corrections encoded in the Taylor series of \(e^{2\pi i t\inner{\xi}{g}}\).
+\item \emph{Univariate Massey products only.} Because \(\omega\wedge\omega=0\) identically in \(\Omega^\bullet\) and \(A_{\mathrm{PL}}^\bullet\), solving \((d+2\pi i\,t\,\omega\wedge\cdot)(x_0+tx_1+\cdots+t^{r-1}x_{r-1})\equiv 0\pmod{t^r}\) expresses \(d_r[x_0]\) as a restricted \((r+1)\)-fold Farber--Massey product \(\langle u_\xi,\ldots,u_\xi,[x_0]\rangle\)~\cite{farber-2001}.
+A single ray cannot detect mixed multivariable Massey products \(\langle u_1,u_2,x_0\rangle\).
+In a different direction, Papadima and Suciu~\cite{papadima-suciu-2010} study an \(I\)-adic spectral sequence on the group ring, which uses a multivariable augmentation filtration rather than the \(t\)-adic ray filtration.
+\item \emph{Twisted base characters \(y_0\neq 0\).} When \(y_0\neq 0\), the flat line bundle \(\mathcal L_{y_0}\) has nontrivial holonomy.
+The cellular Bockstein spectral sequence applies verbatim at every \(y_0\in\T^d\) with \(E_1^k=H^k(X;\mathcal L_{y_0})\), whereas a de Rham or PL model requires replacing \(d\) by the flat twisted connection \(\nabla_{y_0}\) on \(\mathcal L_{y_0}\).
+\item \emph{Topological versus metric content.} Farber's spectral sequence over \(\C[[t]]\) detects only the positive exponents \(\{e_j\ge 1\}\) and the ray Betti numbers \(\beta_k^{\mathrm{ray}}\).
+It does not detect \(e_j=0\) factors, the metric constants \(c,C\) in the singular-value bounds \(c\abs t^{e_j}\le\sigma_j\le C\abs t^{e_j}\), or off-ray multivariable variations.
+\end{enumerate}
+
+\subsection{Congruence-cover non-\texorpdfstring{\(1\)}{1}-formality from torsion points}
+
+Paper~II~\cite{hayami-paper2-2026} proves that if \(r_1(\xi;0)\ge 2\) at the trivial character \(y_0=0\), then \(G=\pi_1(X)\) is not \(1\)-formal.
+One might ask whether \(r_1(\xi;y_0)\ge 2\) at a nonzero torsion character \(y_0\in\T^d_{\mathrm{tors}}\setminus\{0\}\) likewise obstructs \(1\)-formality of \(G\) itself.
+The following knot example shows that the answer for \(G\) is negative.
+
+\begin{example}[Knot \(8_{20}\): \(1\)-formal group with \(r_1(1;1/6)=2\)]\label{ex:p3-820}
+Let \(K=8_{20}\) be the \(3\)-braid closure of \(\sigma_1^3\sigma_2^{-1}\sigma_1^{-3}\sigma_2^{-1}\), with Wirtinger presentation complex \(X\) marked by sending each meridian to \(1\in\Z\).
+Every knot group \(G_K=\pi_1(S^3\setminus K)\) satisfies \(H_1(G_K;\Z)=\Z\) and \(H_2(G_K;\Z)=0\), so its Malcev Lie algebra is \(\Q\) and \(G_K\) is \(1\)-formal (with \(r_1(1;0)=0\)).
+Yet exact Fox calculus shows that the Alexander module of \(X\) is cyclic of the form \(\C[t^{\pm 1}]/(t^2-t+1)^2\): the \(1\times 1\) minors of \(D_2\) have greatest common divisor \(1\), while the \(2\times 2\) minors have greatest common divisor \((t^2-t+1)^2\).
+At the primitive \(6\)-th root of unity \(y_0=1/6\) (\(\zeta_6=e^{\pi i/3}\)), exact Smith normal form over \(\Q(\zeta_6)[[\epsilon]]\) yields exponents \([0,2]\), so \(r_1(1;1/6)=2\) and \(\rank(d^2\colon E^2_2\to E^2_1)=1\), even though \(G_K\) is \(1\)-formal.
+\end{example}
+
+Although \(r_1(\xi;y_0)\ge 2\) at \(y_0\neq 0\) fails to obstruct \(1\)-formality of \(G\), it unconditionally obstructs \(1\)-formality of a finite-index congruence subgroup.
+
+\begin{theorem}[Congruence-cover non-\(1\)-formality from torsion ray exponents]\label{thm:p3-congruence-nonformal}
+Let \(X\) be a connected finite CW complex with a surjective marking \(\vartheta\colon\pi_1(X)\twoheadrightarrow\Z^d\).
+For an integer \(n_0\ge 1\), let \(X_{n_0}\to X\) be the finite regular cover corresponding to the congruence subgroup \(G_{n_0}=\vartheta^{-1}(n_0\Z^d)\), equipped with the surjective marking \(\vartheta_{n_0}=n_0^{-1}\vartheta\colon G_{n_0}\twoheadrightarrow\Z^d\).
+Then:
+\begin{enumerate}
+\item A twisted discrete Fourier transform gives a \(\C\{t\}\)-chain isomorphism (which is unitary for real \(t\))
+\[
+C_\bullet(X_{n_0};\mathcal L_{t\xi}^\vee)
+\cong\bigoplus_{y_0\in\T^d[n_0]} C_\bullet\bigl(X;\mathcal L_{y_0+n_0^{-1}t\xi}^\vee\bigr),
+\]
+where \(\T^d[n_0]=(n_0^{-1}\Z/\Z)^d\).
+Consequently, for every \(k\ge 0\) and every \(\xi\in\R^d\setminus\{0\}\),
+\[
+r_k^{X_{n_0}}(\xi;0)=\max_{y_0\in\T^d[n_0]} r_k^X(\xi;y_0).
+\]
+\item If there exist \(y_0\in\T^d[n_0]\) and \(\xi\in\R^d\setminus\{0\}\) with \(r_1^X(\xi;y_0)\ge 2\), then \(r_1^{X_{n_0}}(\xi;0)\ge 2\), and therefore \(G_{n_0}\) is not \(1\)-formal.
+Moreover, if \(\xi\in\Z^d\setminus\{0\}\), then there exists \(c>0\) depending on \((X,y_0,\xi)\) such that the \((\Z/N\Z)^d\)-cover \(X_N\) satisfies \(\Fill_1(X_N)\ge c\,N^{r_1^X(\xi;y_0)}\) for all \(N\) divisible by \(n_0\).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since \(\vartheta\) is surjective, \(G_{n_0}\) has index \(n_0^d\) in \(\pi_1(X)\) and \(X_{n_0}\) is connected.
+Choose coset representatives \(g\in\{0,\ldots,n_0-1\}^d\) for \(\Z^d/n_0\Z^d\).
+For each cell \(c\) of \(X\), write \((c,g)\) for the corresponding lifted cell of \(X_{n_0}\).
+If a term \(t^h\) in the differential of \(X\) shifts a lift by \(h\in\Z^d\), writing \(g+h=n_0 q+r\) with \(r\in\{0,\ldots,n_0-1\}^d\) and \(q\in\Z^d\) sends \((c,g)\) to \(e^{2\pi i\inner{q}{t\xi}}(c,r)\) in \(C_\bullet(X_{n_0};\mathcal L_{t\xi}^\vee)\).
+
+For each \(y_0\in\T^d[n_0]\), define the twisted Fourier basis vector
+\[
+u_{c,y_0}(t)=n_0^{-d/2}\sum_{g\in\{0,\ldots,n_0-1\}^d} e^{-2\pi i\inner{g}{y_0+n_0^{-1}t\xi}}\,(c,g).
+\]
+The change-of-basis matrix from \(\{(c,g)\}\) to \(\{u_{c,y_0}(t)\}\) factors as the diagonal gauge \(\operatorname{diag}(e^{-2\pi i\inner{g}{n_0^{-1}t\xi}})\) composed with the constant unitary discrete Fourier transform on \((\Z/n_0\Z)^d\), so it is invertible over \(\C\{t\}\) and unitary for all real \(t\).
+Since \(\inner{n_0 q}{y_0}\in\Z\), we have
+\[
+-\inner{g}{y_0+n_0^{-1}t\xi}+\inner{q}{t\xi}
+\equiv -\inner{r}{y_0+n_0^{-1}t\xi}+\inner{h}{y_0+n_0^{-1}t\xi}\pmod{\Z}.
+\]
+Thus the differential on the \(y_0\)-summand acts by \(D_\bullet^X(y_0+n_0^{-1}t\xi)\).
+Because \(t\mapsto n_0^{-1}t\) is a unit rescaling in \(\C\{t\}\), each summand has the same elementary-divisor exponents as \(D_{k+1}^X(y_0+t\xi)\).
+Taking the maximum exponent over all \(y_0\in\T^d[n_0]\) gives~(1).
+
+For~(2), if \(r_1^X(\xi;y_0)\ge 2\) for some \(y_0\in\T^d[n_0]\), then~(1) yields \(r_1^{X_{n_0}}(\xi;0)\ge 2\).
+Applying the non-\(1\)-formality criterion of Paper~II~\cite{hayami-paper2-2026} (which uses the Dimca--Papadima--Suciu germ isomorphism~\cite[Theorem~A]{dimca-papadima-suciu-2009}) to the marked connected finite CW complex \((X_{n_0},\vartheta_{n_0})\) proves that \(G_{n_0}\) is not \(1\)-formal.
+When \(\xi\in\Z^d\setminus\{0\}\) and \(n_0\mid N\), we have \(y_0\in\T^d[n_0]\subseteq\T^d[N]\) and hence \(y_0+N^{-1}\xi\in\T^d[N]\).
+By the discrete Fourier lemma and the Ray Theorem of Paper~II~\cite{hayami-paper2-2026}, for \(N\) sufficiently large (with \(N^{-1}<t_0\)),
+\[
+\Fill_1(X_N)=\max_{y\in\T^d[N]}M_{X,1}(y)\ge M_{X,1}(y_0+N^{-1}\xi)\ge c\,N^{r_1^X(\xi;y_0)},
+\]
+since \(r_1^X(\xi;y_0)\ge 2\) implies \(\rho_\xi>0\).
+Adjusting \(c>0\) covers the finitely many smaller multiples of \(n_0\) as well.
+\end{proof}
+
+On the knot \(8_{20}\) of \cref{ex:p3-820}, lifting to the \(6\)-fold cyclic cover \(X_6\) yields a connected complex with \(b_1(X_6)=3\).
+At \(y_0=0\), the exact Smith normal form of \(D_2^{X_6}(t)\) is \([0]^{10}\sqcup[2,2]\) (with \(\rank(d^2\colon E^2_2\to E^2_1)=2\), coming from the two primitive characters \(y_0=\pm 1/6\)), so \(r_1^{X_6}(1;0)=2\) and \(G_6=\pi_1(X_6)\) is not \(1\)-formal.
+For \(N\in\{5,\ldots,30\}\), direct SVD computation on the integer boundary matrices of \(X_N\) confirms \(\Fill_1(X_N)=\Theta(N^2)\).
+
+\begin{corollary}[Tower-\(1\)-formal and K\"ahler bound]\label{cor:p3-tower-formal}
+Suppose that \(G=\pi_1(X)\) is tower-\(1\)-formal, meaning that every finite-index subgroup of \(G\) is \(1\)-formal; in particular, this holds whenever \(X\) is a compact K\"ahler manifold.
+Then \(r_1^X(\xi;y_0)\le 1\) at every torsion point \(y_0\in\T^d_{\mathrm{tors}}\) and every \(\xi\in\R^d\setminus\{0\}\).
+Consequently, along every torsion ray with \(\xi\in\Z^d\setminus\{0\}\), we have \(M_{X,1}(y_0+N^{-1}\xi)=O(N)\).
+\end{corollary}
+
+\begin{proof}
+Every finite \'etale cover of a compact K\"ahler manifold is again a compact K\"ahler manifold, so its fundamental group is \(1\)-formal.
+Thus every compact K\"ahler manifold has tower-\(1\)-formal fundamental group.
+If \(r_1^X(\xi;y_0)\ge 2\) at some \(y_0\in\T^d[n_0]\), then \cref{thm:p3-congruence-nonformal}(2) shows that \(G_{n_0}\) is not \(1\)-formal, a contradiction.
+Hence \(r_1^X(\xi;y_0)\le 1\), and the Ray Theorem of Paper~II~\cite{hayami-paper2-2026} gives \(M_{X,1}(y_0+N^{-1}\xi)=O(N)\) as \(N\to\infty\).
+\end{proof}
+
+\subsection{All-degree Sullivan non-formality}
+
+The non-\(1\)-formality criterion of Paper~II~\cite{hayami-paper2-2026} applies only to degree \(k=1\), because it relies on the Dimca--Papadima--Suciu germ theorem~\cite{dimca-papadima-suciu-2009} for \(\pi_1(X)\).
+In arbitrary degree \(k\ge 0\), \cref{prop:p3-farber-sullivan} and \cref{thm:p3-dictionary} yield an unconditional obstruction to Sullivan formality~\cite{sullivan-1977}.
+
+\begin{theorem}[All-degree Sullivan non-formality]\label{thm:p3-sullivan-nonformal}
+Let \(X\) be a connected finite CW complex with a surjective marking \(\vartheta\colon\pi_1(X)\twoheadrightarrow\Z^d\).
+If \(X\) is formal over \(\C\) (in particular, if \(X\) is formal over \(\Q\) in the sense of Sullivan~\cite{sullivan-1977}), then for every degree \(k\ge 0\) and every direction \(\xi\in\R^d\setminus\{0\}\),
+\[
+r_k(\xi;0)\le 1.
+\]
+Contrapositively, if \(r_k(\xi;0)\ge 2\) for some \(k\ge 0\) and some \(\xi\in\R^d\setminus\{0\}\), then \(X\) is not formal.
+\end{theorem}
+
+\begin{proof}
+Choose a marked simplicial replacement \(h\colon K\xrightarrow{\simeq} X\), and represent \(u=\vartheta^*\xi\in H^1(X;\R)\) by \(\omega_{\mathrm{PL}}\in A_{\mathrm{PL}}^1(K;\C)\).
+By \cref{prop:p3-farber-sullivan}, the \(t\)-adic spectral-sequence pages \(E_r\) (\(r\ge 1\)) of \((C^\bullet(X;\C[[t]]),\delta_t)\) agree with those of \((A_{\mathrm{PL}}^\bullet(K;\C)[[t]],d+2\pi i\,t\,\omega_{\mathrm{PL}}\wedge\cdot)\).
+
+Suppose that \(A_{\mathrm{PL}}^\bullet(K;\C)\) is connected to \((H^\bullet(X;\C),0)\) by a zigzag of differential graded algebra quasi-isomorphisms.
+Along any DGA quasi-isomorphism \(\phi\colon A^\bullet\to B^\bullet\), let \(\tilde\omega\in A^1\) be a closed \(1\)-cocycle representing \(u\).
+Any two closed \(1\)-cocycles in \(B^1\) representing the same cohomology class differ by \(df\) for some \(f\in B^0\).
+Because \(B^\bullet\) is graded-commutative and \(f\) has degree \(0\), the formal gauge \(\alpha\mapsto e^{-2\pi i t f}\alpha\) is a \(\C[[t]]\)-linear automorphism of \(B^\bullet[[t]]\) reducing to the identity modulo \(t\), and it satisfies
+\[
+d\bigl(e^{-2\pi i t f}\alpha\bigr)+2\pi i\,t\,(\omega_1+df)\wedge\bigl(e^{-2\pi i t f}\alpha\bigr)
+=e^{-2\pi i t f}\bigl(d+2\pi i\,t\,\omega_1\wedge\cdot\bigr)\alpha.
+\]
+Thus it induces an isomorphism of filtered complexes \((B^\bullet[[t]],d+2\pi i\,t\,\omega_1\wedge\cdot)\xrightarrow{\sim}(B^\bullet[[t]],d+2\pi i\,t\,(\omega_1+df)\wedge\cdot)\) that is the identity on \(E_1\).
+Meanwhile, \(\phi[[t]]\colon (A^\bullet[[t]],d+2\pi i\,t\,\tilde\omega\wedge\cdot)\to(B^\bullet[[t]],d+2\pi i\,t\,\phi(\tilde\omega)\wedge\cdot)\) is a \(\C[[t]]\)-linear chain map between \(t\)-torsion-free complexes that equals \(\phi\) modulo \(t\).
+Since \(\phi\) is a quasi-isomorphism, \(\phi[[t]]\) induces an isomorphism on \(E_1\) and hence on every page \(E_r\) (\(r\ge 1\)).
+
+Chaining the formality zigzag therefore shows that every page \(E_r\) (\(r\ge 1\)) of \((C^\bullet(X;\C[[t]]),\delta_t)\) is isomorphic to that of \((H^\bullet(X;\C)[[t]],2\pi i\,t\,u\cup\cdot)\).
+In the latter complex, each differential matrix is \(t\) times a constant matrix over \(\C\), so every positive elementary-divisor exponent over \(\C[[t]]\) equals \(1\).
+By \cref{thm:p3-dictionary}, \(d_r=0\) for all \(r\ge 2\) in every degree \(k\ge 0\), and therefore \(r_k(\xi;0)\le 1\).
+\end{proof}
+
+\begin{example}[Higher-degree non-formality with \(1\)-formal fundamental group]\label{ex:p3-higher-degree-witness}
+Consider the finite CW complex \(X=(\T^2\vee S^3)\cup e^4_{(t_1-1)^2}\), whose \(4\)-cell is attached along \((t_1-1)^2\) times the \(S^3\) generator in \(\pi_3(\T^2\vee S^3)\otimes_\Z\Z[\Z^2]\).
+Its fundamental group is \(\pi_1(X)=\Z^2\), which is \(1\)-formal with \(r_1(\xi;0)=1\) in every nonzero direction, so the degree-\(1\) criterion of Paper~II~\cite{hayami-paper2-2026} gives no obstruction.
+In degree \(3\), however, \(D_3=0\) and \(D_4(t\xi)=(e^{2\pi i t\xi_1}-1)^2\), which has Smith normal form \([2]\) along \(\xi=(1,1)\) (and along \(\xi=(1,0)\)).
+Hence \(r_3((1,1);0)=2\) and \(\rank(d^2\colon E^2_4\to E^2_3)=1\), so \cref{thm:p3-sullivan-nonformal} detects that \(X\) is not formal (corresponding to the nonzero triple Massey product \(\langle u_1,u_1,[S^3]\rangle\in H^4(X;\C)\)).
+\end{example}
+
+\subsection{Exact verification across links, nilmanifolds, wedges, and covers}
+
+All predictions of \cref{thm:p3-dictionary,thm:p3-congruence-nonformal,thm:p3-sullivan-nonformal} are verified in \texttt{scripts/verify\_p3\_spectral.py} across \(40\) exact and numerical checks.
+For each complex, the script computes the Fox differentials~\cite{hatcher} (or the Chevalley--Eilenberg Farber complex on the closed \(5\)-manifold \(M_5\)), checks \(D_j D_{j+1}=0\), computes the exact Smith normal form over \(\Q[[\epsilon]]\) or \(\Q(\zeta_6)[[\epsilon]]\), and independently computes \(\rank(d^r\colon E^r_{k+1}\to E^r_k)\) from lower-triangular block Toeplitz matrices without invoking Smith normal form.
+The results are summarized in \cref{tab:p3-spectral-verify}.
+
+We highlight three structural phenomena visible in \cref{tab:p3-spectral-verify}:
+\begin{itemize}
+\item \emph{Borromean rank-drop locus.} In the Artin presentation of the Borromean rings (closure of \((\sigma_1\sigma_2^{-1})^3\)), every \(2\times 2\) minor of \(D_2(y)\) equals \((t_j-1)(t_1-1)(t_2-1)(t_3-1)\) up to monomial units.
+Hence every minor vanishes whenever any \(t_i=1\), so \(\mathcal D_1\supseteq\bigcup_{i=1}^3\{y_i=0\}\) contains three \(2\)-dimensional subtori (in particular, \(\mathcal D_1\neq\{0\}\)).
+Coordinate rays have \(\rho_\xi=0<\rho_2=2\) and \(\beta_1^{\mathrm{ray}}=2\), while axis-plane rays such as \((1,1,0)\) have \(\rho_\xi=1<2\), \(\beta_1^{\mathrm{ray}}=1\), and \(r_1=2\) on the surviving rank-\(1\) summand, even though \(F_1\equiv+\infty\) along the ray.
+\item \emph{Whitehead link and \(4\)-step filiform nilmanifold.} The \(2\)-bridge Whitehead link \(b(8,3)=\langle a,b\mid [a,w]\rangle\) with \(w=bab^{-1}a^{-1}b^{-1}ab\) has vanishing linking number and \(3\)-fold Milnor invariants, and a nonzero \(4\)-fold Milnor invariant verified via degree-\(4\) Magnus expansion; on generic rays, \(\mathrm{SNF}=[3]\) and \(d^3_{2\to 1}=1\).
+For the \(4\)-step filiform nilpotent presentation \(X_{\mathrm{fil},4}^{(2)}\), the exceptional ray \(\xi=(1,0)\) yields \(\mathrm{SNF}=[0,0,0,4]\) and \(d^4_{2\to 1}=1\), whereas generic rays yield \([0,0,0,2]\).
+On the Chevalley--Eilenberg Farber complex \((\Lambda^\bullet\mathfrak f_4^*[[t]],d_{\mathrm{CE}}+t\omega_\xi\wedge\cdot)\) of the closed \(5\)-manifold \(M_5\), all degrees \(k=0,\ldots,4\) match the Bockstein dictionary, and degree \(2\to 3\) along \(\xi=(1,0)\) exhibits a mixed fifth-page jump with positive exponents \([1,5]\).
+\item \emph{Wedge additivity on \(\mathrm{Heis}\vee\T^2\).} Because a wedge sum adds reduced chain complexes, the augmented cellular complex of \(\mathrm{Heis}\vee\T^2\) decomposes directly as the sum of the complexes of \(X_{\mathrm{Heis}}\) and \(\T^2\) in positive degrees.
+Its mixed exponents \([0,1,2]\) (with \(d^1=1\) from \(\T^2\) and \(d^2=1\) from Heisenberg) therefore test direct-sum additivity of \cref{thm:p3-dictionary} and sub-torus rank drops rather than new interaction behavior.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}llcclcc@{}}
+\toprule
+Complex (degree \(k\)) & Ray \(\xi\) / base \(y_0\) & \(\rho_\xi\) (\(\rho_{k+1}\)) & Exact SNF & \(d^r\) ranks (\(r\ge 1\)) & \(\beta_k^{\mathrm{ray}}\) & Slope\\
+\midrule
+Borromean (\(k=1\)) & \((1,2,3)\), \(y_0=0\) & \(2\) (\(2\)) & \([2,2]\) & \(d^2=2\) & \(0\) & \(2.0000\)\\
+Borromean (\(k=1\)) & \((1,0,0),(0,1,0),(0,0,1)\) & \(0\) (\(2\)) & \([]\) & all \(0\) & \(2\) & ---\\
+Borromean (\(k=1\)) & \((1,1,0),(1,0,1),(0,1,1)\) & \(1\) (\(2\)) & \([2]\) & \(d^2=1\) & \(1\) & \(2.000\)\\
+\midrule
+Whitehead \(b(8,3)\) (\(k=1\)) & \((1,1),(1,2),(2,-3)\) & \(1\) (\(1\)) & \([3]\) & \(d^3=1\) & \(0\) & \(3.0000\)\\
+Whitehead \(b(8,3)\) (\(k=1\)) & \((1,0),(0,1)\) & \(0\) (\(1\)) & \([]\) & all \(0\) & \(1\) & ---\\
+\midrule
+Filiform-\(4\) \(X_{\mathrm{fil},4}^{(2)}\) (\(k=1\)) & \((1,0)\), \(y_0=0\) & \(4\) (\(4\)) & \([0,0,0,4]\) & \(d^4=1\) & \(0\) & \(3.9993\)\\
+Filiform-\(4\) \(X_{\mathrm{fil},4}^{(2)}\) (\(k=1\)) & \((0,1),(1,1),(2,3)\) & \(4\) (\(4\)) & \([0,0,0,2]\) & \(d^2=1\) & \(0\) & \(2.000\)\\
+Filiform-\(4\) \(M_5\) (CE) & \((1,0)\), \(k=0..4\) & --- & pos.\([1],[4],[1,5],[4],[1]\) & matches SNF & \(0\) & ---\\
+Filiform-\(4\) \(M_5\) (CE) & \((0,1),(1,1)\), \(k=0..4\) & --- & pos.\([1],[2],[1,1],[2],[1]\) & matches SNF & \(0\) & ---\\
+\midrule
+\(\mathrm{Heis}\vee\T^2\) (\(\Z^4\), \(k=1\)) & \((1,1,1,1),(1,2,-1,3)\) & \(3\) (\(3\)) & \([0,1,2]\) & \(d^1=1,\,d^2=1\) & \(1\) & \(1.9998\)\\
+\(\mathrm{Heis}\vee\T^2\) (\(\Z^4\), \(k=1\)) & \((1,2,0,0)\) / \((0,0,1,2)\) & \(2\) (\(3\)) & \([0,2]\) / \([0,1]\) & \(d^2=1\) / \(d^1=1\) & \(2\) & ---\\
+\(\mathrm{Heis}\vee\T^2\) (\(\Z^2\), \(k=1\)) & \((1,2)\), \(y_0=0\) & \(3\) (\(3\)) & \([0,1,2]\) & \(d^1=1,\,d^2=1\) & \(1\) & ---\\
+\midrule
+Knot \(8_{20}\) (\(k=1\)) & \(\xi=1\), \(y_0=0\) & \(2\) (\(2\)) & \([0,0]\) & all \(0\) & \(0\) & ---\\
+Knot \(8_{20}\) (\(k=1\)) & \(\xi=1\), \(y_0=1/6\) & \(2\) (\(2\)) & \([0,2]\) & \(d^2=1\) & \(0\) & \(1.9935\)\\
+\(8_{20}\) cover \(X_6\) (\(k=1\)) & \(\xi=1\), \(y_0=0\) & \(12\) (\(12\)) & \([0]^{10}\sqcup[2,2]\) & \(d^2=2\) & \(0\) & ---\\
+\midrule
+\((\T^2\vee S^3)\cup e^4_{(t_1-1)^2}\) (\(k=3\)) & \((1,1),(1,0)\), \(y_0=0\) & \(1\) (\(1\)) & \([2]\) & \(d^2=1\) & \(0\) & ---\\
+\bottomrule
+\end{tabular}
+\caption{Exact Smith normal form exponents over \(\Q[[\epsilon]]\) (or \(\Q(\zeta_6)[[\epsilon]]\) for \(8_{20}\) at \(y_0=1/6\)), independent Toeplitz Bockstein differential ranks, ray Betti numbers, and numeric singular-value slopes verified by \texttt{scripts/verify\_p3\_spectral.py}.
+For \(M_5\), the Chevalley--Eilenberg Farber complex uses \(\Q[[t]]\) and lists the positive exponents across degrees \(0\to 1\) through \(4\to 5\).}
+\label{tab:p3-spectral-verify}
+\end{table}
