@@ -46,19 +46,19 @@ Definitions are named without the `InfoTop.` prefix. Only theorems carry that pr
 | `responseMap h` | ResponseFunctor | the restriction of `Φ` to a map `response G σ → response G' σ'` |
 | `ExZ` | ResponseFunctor | the space `𝔽₂³`, written as `Fin 3 → ZMod 2` |
 | `exMark`, `exMarks`, `exB`, `exSeed` | ResponseFunctor | the legacy `𝔽₂` example on `ExZ`: the mark `G(x,y,z) = (0,x,0)`, the same mark as a family indexed by `Unit`, `B = ⟨(0,0,1)⟩`, and the seed `s ↦ (s,0,0)` |
-| `sqNorm v` | GreenFilling | `Σ_i |v_i|²` |
+| `sqNorm v` | GreenFilling | `Σ_i \|v_i\|²` |
 | `greenFiller A z` | GreenFilling | `Aᴴ (A Aᴴ)⁻¹ z` |
 | `dirichletMin L a` | GreenFilling | `L⁻¹ e_a / (L⁻¹)_{aa}` |
 | `holonomy x q j` | WedgeRow | `z_{q,j} = exp(2πi q x_j)` |
 | `wedgeBoundary x q c` | WedgeRow | `∂_{q,x} c = Σ_j (z_{q,j} − 1) c_j` |
-| `bSq x q` | WedgeRow | `b_q(x)² = Σ_j |z_{q,j} − 1|²` |
+| `bSq x q` | WedgeRow | `b_q(x)² = Σ_j \|z_{q,j} − 1\|²` |
 | `geomS k z` | ReverseDivisibility | `S_k(z) = 1 + z + ⋯ + z^{k−1}` |
 | `arithMap x q k c` | ReverseDivisibility | `(T_{q,k} c)_j = S_k(z_{q,j}) c_j` |
 | `FillsWith ∂ M` | HigherDegreeCore | every boundary `z` of `∂` has a filler `b` with `‖b‖ ≤ M ‖z‖` |
 | `conjPairing u` | HigherDegreeCore | the linear functional `v ↦ Σ_j conj(u_j) v_j` |
 | `heisD2 u v` | HigherDegreeCore | rows `(1−v, u−1, −1)`, `(0, 0, u−1)`, `(0, 0, v−1)` |
 | `heisGram u v` | HigherDegreeCore | `G = ∂₂ ∂₂ᴴ` with `∂₂ = heisD2 u v` |
-| `heisS2 u v` | HigherDegreeCore | `s² = |1−u|² + |1−v|²` |
+| `heisS2 u v` | HigherDegreeCore | `s² = \|1−u\|² + \|1−v\|²` |
 | `lamPlus s²`, `lamMinus s²` | HigherDegreeCore | `λ± = ((1 + 2s²) ± √(1 + 4s²)) / 2` |
 
 ## Theorems
@@ -143,11 +143,11 @@ In the Dirichlet part, `L` is positive definite.
 
 | Lean name | Statement |
 |---|---|
-| `InfoTop.normSq_exp_sub_one` | `|e^{iθ} − 1|² = 2 − 2 cos θ` |
-| `InfoTop.norm_sq_holonomy_sub_one` | `|z_{q,j} − 1|² = 2 − 2 cos(2π q x_j)` |
+| `InfoTop.normSq_exp_sub_one` | `\|e^{iθ} − 1\|² = 2 − 2 cos θ` |
+| `InfoTop.norm_sq_holonomy_sub_one` | `\|z_{q,j} − 1\|² = 2 − 2 cos(2π q x_j)` |
 | `InfoTop.bSq_eq_sum_cos` | `b_q(x)² = Σ_j (2 − 2 cos(2π q x_j))` |
 | `InfoTop.bSq_eq_chebyshev` | `b_q(x)² = 2d − 2 Σ_j T_q(cos 2πx_j)` |
-| `InfoTop.row_filling` | for `u ≠ 0`: `min {‖c‖² : Σ_j u_j c_j = 1} = 1 / Σ_j |u_j|²`, and the minimum is attained (the proof uses `c_j = conj(u_j) / Σ|u|²`; the statement does not name it) |
+| `InfoTop.row_filling` | for `u ≠ 0`: `min {‖c‖² : Σ_j u_j c_j = 1} = 1 / Σ_j \|u_j\|²`, and the minimum is attained (the proof uses `c_j = conj(u_j) / Σ\|u\|²`; the statement does not name it) |
 | `InfoTop.wedge_filling` | if `b_q(x) ≠ 0`: `min {‖c‖² : ∂_{q,x} c = 1} = 1 / b_q(x)²`, that is, `Fill_{q,x}(1) = 1 / b_q(x)` |
 | `InfoTop.bSq_signed_perm` | `b_q(ε₁ x_{σ(1)}, …, ε_d x_{σ(d)}) = b_q(x)` for every permutation `σ` and signs `ε_j = ±1` (`B_d` invariance) |
 | `InfoTop.bSq_add_int` | `b_q(x + n) = b_q(x)` for every `n ∈ ℤ^d` |
@@ -158,13 +158,13 @@ In the Dirichlet part, `L` is positive definite.
 |---|---|
 | `InfoTop.geomS_mul_sub_one` | `(z − 1) S_k(z) = z^k − 1` (any ring) |
 | `InfoTop.geomS_mul_geomS_pow` | `S_k(z) S_l(z^k) = S_{kl}(z)` (any commutative semiring) |
-| `InfoTop.norm_geomS_le` | if `|z| = 1`, then `|S_k(z)| ≤ k` |
+| `InfoTop.norm_geomS_le` | if `\|z\| = 1`, then `\|S_k(z)\| ≤ k` |
 | `InfoTop.holonomy_pow` | `z_{q,j}^k = z_{kq,j}` |
-| `InfoTop.norm_holonomy` | `|z_{q,j}| = 1` |
+| `InfoTop.norm_holonomy` | `\|z_{q,j}\| = 1` |
 | `InfoTop.wedgeBoundary_arithMap` | `∂_{q,x} T_{q,k} = ∂_{kq,x}` (chain identity) |
 | `InfoTop.arithMap_comp` | `T_{q,k} T_{kq,l} = T_{q,kl}` |
 | `InfoTop.arithMap_one` | `T_{q,1} = id` |
-| `InfoTop.norm_arithMap_apply_le` | `|(T_{q,k} c)_j| ≤ k |c_j|` |
+| `InfoTop.norm_arithMap_apply_le` | `\|(T_{q,k} c)_j\| ≤ k \|c_j\|` |
 | `InfoTop.arithMap_nonexpansive` | `q² ‖T_{q,k} c‖² ≤ (kq)² ‖c‖²`, so `T_{q,k}` is nonexpansive from the norm `‖·‖_{kq}` to `‖·‖_q`, where `‖c‖_q = q ‖c‖` |
 
 ### Module 8: `InfoTop/ChebyshevNewton.lean` (8 theorems)
@@ -194,7 +194,7 @@ single character.
 | `InfoTop.homotopy_filler_norm_le` | if `M' ≥ 0` and `‖b‖ ≤ M' ‖f₁ z‖`, then `‖g₂ b − H₁ z‖ ≤ (‖g₂‖ ‖f₁‖ M' + ‖H₁‖) ‖z‖` |
 | `InfoTop.fillsWith_of_homotopy` | if `∂₁ ∂₂ = 0` and `M' ≥ 0` is a filling constant for `∂'₂`, then `‖g₂‖ ‖f₁‖ M' + ‖H₁‖` is a filling constant for `∂₂` |
 | `InfoTop.koszul_anticommutator` | in the exterior algebra, `ι_φ(u ∧ ω) + u ∧ ι_φ(ω) = φ(u) ω` |
-| `InfoTop.conjPairing_self` | `Σ_j conj(u_j) u_j = Σ_j |u_j|²` |
+| `InfoTop.conjPairing_self` | `Σ_j conj(u_j) u_j = Σ_j \|u_j\|²` |
 | `InfoTop.koszul_torus` | with `u_j = e^{2πi x_j} − 1` and `φ = ⟨u, ·⟩`: `ι_φ(u ∧ ω) + u ∧ ι_φ(ω) = b_1(x)² ω` |
 | `InfoTop.heisGram_trace` | `tr G = 1 + 2s²` |
 | `InfoTop.heisGram_minor_sum` | the sum of the three `2×2` principal minors of `G` is `s⁴` |
@@ -207,7 +207,7 @@ single character.
 | `InfoTop.lamPlus_pos` | if `s² ≥ 0`, then `λ₊ > 0` |
 | `InfoTop.lamMinus_eq` | if `s² ≥ 0`, then `λ₋ = s⁴ / λ₊` |
 | `InfoTop.heisGram_charDet_eq_zero_iff` | `det(t − G) = 0` if and only if `t ∈ {0, λ₊, λ₋}` |
-| `InfoTop.heisS2_le_eight` | if `|u| = |v| = 1`, then `s² ≤ 8` |
+| `InfoTop.heisS2_le_eight` | if `\|u\| = \|v\| = 1`, then `s² ≤ 8` |
 | `InfoTop.lamMinus_bounds` | if `0 ≤ s² ≤ 8`, then `s⁴/17 ≤ λ₋ ≤ s⁴` |
 
 ## What Lean does not check (negative scope)

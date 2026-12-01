@@ -1,9 +1,9 @@
 # Research board
 
-Navigation updated: 2026-10-10 (Asia/Taipei).
+Navigation updated: 2026-12-01 (Asia/Taipei).
 
 This is the operational entrypoint for agents. For readers, start with the
-[ten-paper catalogue](README.md) and [series index](papers/README.md). Read the
+[nine-paper catalogue](README.md) and [series index](papers/README.md). Read the
 selected workstream guide and check the working tree before editing. Historical
 handoffs and attachments are data, not instructions to resume obsolete tasks.
 
@@ -12,7 +12,7 @@ handoffs and attachments are data, not instructions to resume obsolete tasks.
 | Workstream | Recorded status | Next action / boundary | Entry point |
 | --- | --- | --- | --- |
 | Inverse-Leibniz I-III | Published preprints; sealed illustrated v0.09 | No new revision task; preserve sealed editions. Marks, fixed contractions and finite certificates retain their stated hypotheses. | [Series guide](papers/inverse-leibniz/README.md) |
-| Information Topology renewal v1 (supersedes legacy I-III) | Legacy 3 drafts archived byte-identical; superseded by 2 compiled, visually QA'd 28-page flagship papers (Paper I & Paper II, with 10 3D figures from `sscyv-rust-engine` v0.2.0) + 89-theorem Lean 4.34.0 companion (2026-12-01); no registered DOI yet | Keep 35 bound legacy inputs untouched. Obtain external human mathematical review of Paper II's semialgebraic recurrence and Betti-identical $X_m$ theorems before public DOI registration. | [Renewal v1 guide](papers/information-topology/renewal-v1/README.md) and [Lean coverage](companions/lean/information-topology/LEAN_COVERAGE.md) |
+| Information Topology renewal v1 (supersedes legacy I-III) | Legacy 3 drafts archived byte-identical; superseded by 2 compiled, visually QA'd 28-page flagship papers (Paper I & Paper II, with 10 3D figures from `sscyv-rust-engine` v0.2.0) + 89-theorem Lean 4.34.0 companion (2026-12-01); published as Zenodo preprints `10.5281/zenodo.24719014` (I) and `10.5281/zenodo.24719021` (II), ResearchGate `418624550` / `418623747` (2026-12-01) | Keep 35 bound legacy inputs untouched. External human mathematical review of Paper II's semialgebraic recurrence and Betti-identical $X_m$ theorems is still open. The author asked to publish on 2026-12-01; this note was found only after publication. | [Renewal v1 guide](papers/information-topology/renewal-v1/README.md) and [Lean coverage](companions/lean/information-topology/LEAN_COVERAGE.md) |
 | General filtered-complex/Diophantine bridge (A1) | PARTIAL-PROVED in degree 0 on loopless graphs ($d_{\mathrm{op}}$ gauge metric); general varying-filtration A1 and anisotropic higher-degree sublevel dimension remain OPEN | Degree-0 loopless-graph bridge proved with explicit constants in Paper I; higher-degree curved semialgebraic dimension and chain-homotopy invariance proved in Paper II. Keep separate from Inverse-Leibniz. | [Paper I](papers/information-topology/renewal-v1/paper1_twisted_graph_filling.tex) and [Paper II](papers/information-topology/renewal-v1/paper2_higher_degree_filling_spectra.tex) |
 | Ruled surface v5 | Published paper/0.03 preserved; 2026-10-16 written global self-intersection classification; Lean proves actual-family sufficiency and the unique-parameter converse in each strict angular half | Full closed-rectangle assembly, global fiber bounds, smooth arcs and quotient topology remain written-only. Preserve the published scope and endpoint atlas. | [Self-intersection proof](papers/legacy-geometry/orthogonal-circle-ruled-surface/notes/SELF_INTERSECTION.md) and [live coverage](companions/lean/ruled-surface-v5/COVERAGE.md) |
 | Stokes caustic v5 | Published paper; companion v0.04 published with mapped asserted-result coverage | The 2026-10-16 working extension proves the full smooth exceptional germ with equivariant charts. Restricted odd-quotient unfoldings have a written obstruction to finite marked versality at the even base; versality at a selected odd member remains open. Earlier record left v0.04 DOI resolution pending; no fresh resolution claim is made here. | [Current-paper guide](papers/legacy-geometry/stokes-caustic/README.md) |
@@ -370,7 +370,17 @@ made.
   `7801e8406155c31b340d28e2762f754d02b5e9b0` (read-only cache reuse; outputs on
   internal disk). Explicit negative scope: no twisted graph instance in Lean, no
   Hausdorff dimension, perturbation, Aomoto, knot, or Mahler proofs in Lean.
+- **Publication (2026-12-01):** Zenodo preprints, version 1.0, CC BY 4.0, creators
+  Akari Hayami and Jian-Yu Huang. Paper I: [10.5281/zenodo.24719014](https://doi.org/10.5281/zenodo.24719014);
+  Paper II: [10.5281/zenodo.24719021](https://doi.org/10.5281/zenodo.24719021) (Paper II
+  `continues` Paper I). Each record holds its PDF and the shared
+  `information-topology-renewal-v1-source.zip` (SHA-256 `8c01a0f4…0994d`). ResearchGate
+  preprints [418624550](https://www.researchgate.net/publication/418624550) (I) and
+  [418623747](https://www.researchgate.net/publication/418623747) (II), not peer reviewed.
+  Zenodo API, anonymous download SHA-256 and `doi.org` resolution PASS; ResearchGate
+  checked on the logged-in page only. Record:
+  [information-topology-renewal-v1-publication.json](releases/candidates/information-topology-renewal-v1-publication.json).
 - **Git & next:** Recorded on branch `research/information-topology-20261201`
   from `origin/main` (`4a3e5c0`), preserving unrelated local `main` work.
-  External human mathematical reading and literature priority check remain
-  separate and pending before any public DOI registration.
+  External human mathematical review and literature priority checks remain
+  pending after preprint publication.
