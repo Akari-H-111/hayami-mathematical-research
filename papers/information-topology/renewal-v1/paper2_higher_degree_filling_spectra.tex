@@ -1,0 +1,42 @@
+\documentclass[11pt,a4paper]{article}
+\input{renewal_preamble.tex}
+
+\hypersetup{
+  pdftitle={Higher-Degree Twisted Filling Spectra: Curved Characteristic Loci, Non-Formality Exponents, and Homotopy Invariance}
+}
+
+\title{\textbf{Higher-Degree Twisted Filling Spectra}\\
+\large Curved Characteristic Loci, Non-Formality Exponents, and Homotopy Invariance}
+\author{Akari Hayami}
+\date{Information Topology Renewal --- Paper~II (1 December 2026)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In Paper~I we showed that degree-zero twisted filling on any marked connected graph shares the universal simultaneous-approximation dimension $\min\{d,\, (d+1)/(1+\alpha)\}$ (equal to $(d+1)/(1+\alpha)$ for $\alpha > 1/d$).
+Here we prove that higher-degree twisted filling ($k \ge 1$) breaks that universality and separates finite CW complexes whose reduced cohomology jump loci and pointwise twisted Betti tables coincide.
+
+First, for every nonempty compact semialgebraic target $S \subset \T^d$ of dimension $s < d$ and codimension $c = d - s$, we prove that the infinitely-often recurrence locus $\{x \in \T^d : \dist(qx, S) < A q^{-\tau} \text{ i.o.}\}$ has exact Hausdorff dimension $\min\{d,\, s + (c+1)/(1+\tau)\}$, including when $S$ is a curved algebraic locus rather than a union of translated subtori.
+Second, for every $m \ge 1$ we construct finite CW complexes $X_m$ with identical twisted Betti numbers at every complex rank-one character whose degree-$k$ filling spectra attain exact dimension $\min\{d,\, s + (c+1)m/(m+\alpha)\}$, realized concretely on the curved locus $t_1 + t_1^{-1} + t_2 + t_2^{-1} - 1 = 0$.
+Third, we prove that the reciprocal singular-value cost satisfies a uniform comparison $1 + M_{X,k}(y) \asymp 1 + M_{X',k}(y)$ under marked Laurent cellular chain-homotopy equivalence, making divergence orders homotopy invariants of the marked complex.
+
+We then analyze the spectral structure of $F_k(y) = 1/\sigma_{\min}^+(D_{k+1}(y))$.
+We relate its rank-drop locus $\mathcal D_k$ to the cohomology jump loci via $\Sigma_k = \mathcal D_{k-1} \cup \mathcal D_k$, and we prove the all-degree Koszul formula $\Delta_k^y = b_1(y)^2 \id$ on $\T^d$.
+Along any real ray, Smith normal form over $\C\{t\}$ produces an integer filling exponent.
+We identify the first-order derivative with the Aomoto cap product using a dual-number cellular argument, and we derive a non-$1$-formality obstruction from the Dimca--Papadima--Suciu germ isomorphism.
+On the Heisenberg presentation $2$-complex, exact Gram-matrix eigenvalues give $b_1(y)^{-2} \le F_1(y) \le \sqrt{(17+\sqrt{33})/2}\, b_1(y)^{-2}$.
+This shifts the recurrence dimension from $3/(1+\alpha)$ to $3/(1+\alpha/2)$, and it raises finite congruence-cover filling costs from $\Theta(N)$ to $\Theta(N^2)$ at constant first Betti number $2$.
+Finally, for two-bridge knot presentations we identify the ratio of degree-$0$ and degree-$1$ filling costs with Reidemeister torsion and prove a sharp Ces\`aro convergence criterion to the Alexander Mahler measure.
+Exact Python verification scripts and 19 machine-checked Lean~4.34.0 algebraic declarations accompany these results.
+\end{abstract}
+
+\tableofcontents
+\clearpage
+
+\input{sections/p2_sol_core.tex}
+\input{sections/p2_opus_nonformality.tex}
+
+\bibliographystyle{plain}
+\bibliography{renewal_references}
+\end{document}

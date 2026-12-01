@@ -1,0 +1,81 @@
+\begin{tikzpicture}
+  % Left panel: Duality & Intrinsic Gauge-Quotient Bridge
+  \begin{scope}[xshift=0cm, yshift=0cm, >=Latex, font=\footnotesize]
+    \node[draw=itNavy, rounded corners=3pt, fill=itLight, align=center, inner sep=4.5pt, line width=0.8pt]
+      (graph) at (2.4, 4.45) {\textbf{Marked voltage graph} $(G,a,\vartheta)$\\
+      loopless, surjective $\vartheta_G\colon\pi_1(G,a)\twoheadrightarrow\Z^d$};
+
+    \node[draw=itTeal, rounded corners=3pt, fill=itTeal!8, align=center, inner sep=4.5pt, line width=0.8pt]
+      (class) at (2.4, 2.75) {\textbf{Gauge class} $[\partial_1^y]\bmod U(1)^V{\times}U(1)^E$\\
+      metric $d_{\mathrm{op}}([y],[y'])$};
+
+    \node[draw=itAmber, rounded corners=3pt, fill=itAmber!8, align=center, inner sep=4.5pt, line width=0.8pt]
+      (torus) at (2.4, 1.05) {\textbf{Character torus} $(\T^d, d_{\T})$\\
+      $d_{\mathrm{op}}\asymp d_{\T}$ with constants $\frac{2}{M|V|},\,2\pi A$};
+
+    \draw[->, line width=0.85pt, draw=itNavy] (graph) -- node[right, font=\scriptsize] {twist $y\in\T^d$} (class);
+    \draw[<->, line width=0.85pt, draw=itTeal] (class) -- node[right, font=\scriptsize] {bi-Lipschitz (Gate 5a)} (torus);
+
+    % Bottom duality box (wrapped cleanly to match left column width)
+    \node[draw=itCrimson, rounded corners=3pt, fill=itCrimson!6, align=center, inner sep=4.5pt, line width=0.8pt]
+      (dual) at (2.4, -0.70) {\textbf{Thomson--Dirichlet Duality}\\
+      $\Fill_y^G(e_a)\,\norm{\delta_y(1)} = 1$\\
+      $\Fill_y^G(e_a)^2 = \frac{Z_a(y)}{Z(y)} \ge \frac{1}{(2\pi)^2 Q_{\min}(y)}$};
+
+    \draw[->, line width=0.85pt, draw=itCrimson, dashed] (torus) -- (dual);
+  \end{scope}
+
+  % Right panel: PGFPlots verification of (2pi)^2 Q_min(y) Fill^2 >= 1 (no |V|^2 factor)
+  \begin{axis}[
+    at={(7.5cm, -0.85cm)},
+    width=7.8cm,
+    height=6.3cm,
+    xmode=log,
+    xmin=0.002, xmax=0.48,
+    ymin=0.0, ymax=2.8,
+    xlabel={Ray scale $t$ along direction $\xi$},
+    ylabel={$(2\pi)^2 Q_{\min}(t\xi)\,\Fill_{t\xi}^G(e_a)^2$},
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    tick label style={font=\scriptsize},
+    grid=major,
+    grid style={itSlate!15},
+    axis lines=left,
+    axis line style={itSlate},
+    legend style={at={(0.03,0.97)}, anchor=north west, font=\scriptsize, draw=itSlate!40, fill=white},
+    every axis plot/.append style={line width=1.1pt}
+  ]
+    \addplot[color=itNavy, mark=o, mark size=1.5pt] coordinates {
+      (0.002, 1.0000) (0.005, 1.0001) (0.010, 1.0003) (0.020, 1.0013)
+      (0.040, 1.0053) (0.070, 1.0163) (0.100, 1.0336) (0.150, 1.0774)
+      (0.200, 1.1427) (0.250, 1.2337) (0.300, 1.3571) (0.350, 1.5229)
+      (0.400, 1.7459) (0.450, 2.0487)
+    };
+    \addlegendentry{Cycle $C_3$ ($|V|{=}3$)}
+
+    \addplot[color=itTeal, mark=square*, mark size=1.4pt] coordinates {
+      (0.002, 1.0001) (0.005, 1.0004) (0.010, 1.0018) (0.020, 1.0072)
+      (0.040, 1.0283) (0.070, 1.0844) (0.100, 1.1653) (0.150, 1.3400)
+      (0.200, 1.5429) (0.250, 1.7566) (0.300, 1.9733) (0.350, 2.1920)
+      (0.400, 2.4157) (0.450, 2.6500)
+    };
+    \addlegendentry{Barbell ($|V|{=}2$)}
+
+    \addplot[color=itAmber, mark=triangle*, mark size=1.6pt] coordinates {
+      (0.002, 1.0000) (0.005, 1.0000) (0.010, 1.0002) (0.020, 1.0007)
+      (0.040, 1.0027) (0.070, 1.0084) (0.100, 1.0173) (0.150, 1.0393)
+      (0.200, 1.0711) (0.250, 1.1136) (0.300, 1.1681) (0.350, 1.2365)
+      (0.400, 1.3209) (0.450, 1.4244)
+    };
+    \addlegendentry{Theta $\Theta$ ($|V|{=}2$)}
+
+    \addplot[color=itCrimson, dashed, domain=0.002:0.48, samples=2] {1.0};
+    \addlegendentry{Exact bound $=1$}
+
+    \addplot[color=itSlate, dotted, domain=0.002:0.48, samples=2] {0.25};
+    \node[font=\scriptsize, text=itSlate, anchor=south west] at (axis cs:0.0024,0.26) {$1/|V|^2 = 1/4$ (refuted)};
+
+    \addplot[color=itSlate, dotted, domain=0.002:0.48, samples=2] {0.1111};
+    \node[font=\scriptsize, text=itSlate, anchor=south west] at (axis cs:0.0024,0.12) {$1/9$ (refuted)};
+  \end{axis}
+\end{tikzpicture}

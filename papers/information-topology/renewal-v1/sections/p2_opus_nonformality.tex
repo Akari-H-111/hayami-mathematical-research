@@ -1,0 +1,708 @@
+% Paper II sections: higher-degree filling constants, ray exponents and non-formality,
+% and the Heisenberg 2-complex. Section body only; it uses renewal_preamble.tex and
+% the notation of sec:p2-intro (sections/p2_sol_core.tex).
+% Exact and numerical checks: scripts/verify_paper2_opus.py.
+
+\section{Higher-degree filling constants, rank-drop loci, and the Koszul torus}
+\label{sec:p2-higher}
+
+We keep the setting of \cref{sec:p2-intro}.
+Thus \(X\) is a connected finite CW complex with a surjective marking \(\vartheta\colon\pi_1(X)\to\Z^d\).
+Its specialized cellular complex at \(y\in\T^d\) has differentials \(D_j(y)\colon C_j\to C_{j-1}\), and the cell bases are orthonormal.
+We write \(n_j=\dim C_j\) for the number of \(j\)-cells and \(\beta_j(y)\) for the dimension of the homology in degree \(j\) at \(y\).
+We use the letter \(\beta\) for these twisted Betti numbers, because \(b_1(y)\) has another meaning below.
+Each entry of \(D_j(y)\) is a trigonometric polynomial in \(y\).
+Since the entries have integer coefficients, \(D_j(-y)\) is the entrywise complex conjugate of \(D_j(y)\), and so \(\beta_j(-y)=\beta_j(y)\).
+
+\subsection{Filling constants and rank-drop loci}
+
+\begin{definition}\label{def:p2-filling}
+Let \(\rho_j=\max_{y\in\T^d}\rank D_j(y)\) be the \emph{generic rank} of \(D_j\).
+\begin{enumerate}
+\item The \emph{rank-drop locus} in degree \(k\) is \(\mathcal D_k=\{y\in\T^d:\rank D_{k+1}(y)<\rho_{k+1}\}\).
+\item The \emph{filling constant} in degree \(k\) is \(F_k(y)=1/\sigma_{\rho_{k+1}}(D_{k+1}(y))\in(0,+\infty]\).
+Here \(\sigma_1\ge\sigma_2\ge\cdots\) are the singular values, and \(1/0=+\infty\).
+If \(\rho_{k+1}=0\), then we set \(F_k\equiv0\).
+\end{enumerate}
+\end{definition}
+
+The worst-case cost \(M_{X,k}(y)=\norm{D_{k+1}(y)^\dagger}\) of \cref{sec:p2-intro} is always finite.
+The two quantities agree off the rank-drop locus.
+On \(\mathcal D_k\) we have \(F_k=+\infty\), while \(M_{X,k}\) is finite there.
+We use \(F_k\) when we count large values along orbits, because it records the blow-up.
+We use \(M_{X,k}\) for finite covers in \cref{sec:p2-heisenberg}, because there the value at a rank-drop point is a real filling cost.
+
+\begin{lemma}\label{lem:p2-rankdrop}
+Fix a degree \(k\) with \(\rho_{k+1}>0\).
+\begin{enumerate}
+\item The set \(\mathcal D_k\) is closed and nowhere dense in \(\T^d\).
+\item For \(y\notin\mathcal D_k\), we have \(F_k(y)=M_{X,k}(y)=\sup\{\Fill_y^X(z)/\norm{z}\}\), where the supremum runs over the nonzero boundaries \(z\) in degree \(k\).
+The supremum is attained.
+\item The map \(F_k\colon\T^d\to(0,+\infty]\) is continuous, and \(F_k(y)\to+\infty\) as \(y\) tends to a point of \(\mathcal D_k\).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Let \(P(y)\) be the sum of the squared moduli of all \(\rho_{k+1}\times\rho_{k+1}\) minors of \(D_{k+1}(y)\).
+Then \(\mathcal D_k\) is the zero set of \(P\), so it is closed.
+The function \(P\) is a real trigonometric polynomial that is not identically zero.
+A real-analytic function on the connected manifold \(\T^d\) that vanishes on an open set vanishes everywhere.
+Hence \(\mathcal D_k\) has empty interior.
+
+(2) Off \(\mathcal D_k\), the matrix \(D_{k+1}(y)\) has exactly \(\rho_{k+1}\) positive singular values.
+So \(\sigma_{\rho_{k+1}}\) is the smallest positive one, and \(F_k=M_{X,k}\).
+The minimum-norm filler of a boundary \(z\) is \(D_{k+1}(y)^\dagger z\).
+Its norm is at most \(\norm{D_{k+1}(y)^\dagger}\norm{z}\), with equality for a left singular vector of the smallest positive singular value.
+
+(3) Singular values depend continuously on the matrix, and \(D_{k+1}(y)\) depends continuously on \(y\).
+So \(\sigma_{\rho_{k+1}}(D_{k+1}(y))\) is continuous, and it vanishes exactly on \(\mathcal D_k\).
+\end{proof}
+
+The twisted Betti number in degree \(k\) depends on two differentials.
+Its generic value is \(\beta_k^{\rm gen}=n_k-\rho_k-\rho_{k+1}\).
+The \emph{jump locus} in degree \(k\) is \(\Sigma_k=\{y:\beta_k(y)>\beta_k^{\rm gen}\}\).
+
+\begin{proposition}\label{prop:p2-jump}
+For every \(k\), we have \(\Sigma_k=\mathcal D_{k-1}\cup\mathcal D_k\) and \(\mathcal D_k\subseteq\Sigma_k\cap\Sigma_{k+1}\).
+\end{proposition}
+
+\begin{proof}
+By rank--nullity, \(\beta_k(y)=n_k-\rank D_k(y)-\rank D_{k+1}(y)\).
+Hence
+\[
+\beta_k(y)-\beta_k^{\rm gen}=\bigl(\rho_k-\rank D_k(y)\bigr)+\bigl(\rho_{k+1}-\rank D_{k+1}(y)\bigr).
+\]
+Both brackets are nonnegative.
+The first is positive exactly on \(\mathcal D_{k-1}\), and the second is positive exactly on \(\mathcal D_k\).
+This proves the first identity.
+The inclusion follows, because \(\mathcal D_k\) appears in both \(\Sigma_k\) and \(\Sigma_{k+1}=\mathcal D_k\cup\mathcal D_{k+1}\).
+\end{proof}
+
+So the filling constant in degree \(k\) does not see the whole jump locus in degree \(k\).
+A jump that comes only from \(\mathcal D_{k-1}\) leaves \(F_k\) bounded.
+For example, the \(d\)-torus has \(\Sigma_d=\{0\}\) in its top degree, but \(\mathcal D_d=\varnothing\) and \(F_d\equiv0\).
+
+\begin{definition}\label{def:p2-hodge-gap}
+Let \(\Delta_k(y)=D_k(y)^*D_k(y)+D_{k+1}(y)D_{k+1}(y)^*\) be the twisted Laplacian in degree \(k\).
+The \emph{Hodge gap} \(g_k(y)\) is the square root of the smallest positive eigenvalue of \(\Delta_k(y)\).
+\end{definition}
+
+\begin{lemma}\label{lem:p2-hodge-gap}
+For every \(y\), the Hodge gap \(g_k(y)\) is the smaller of \(\sigma^+_{\min}(D_k(y))\) and \(\sigma^+_{\min}(D_{k+1}(y))\).
+A matrix with no positive singular value is left out of this minimum.
+If \(\beta_k(y)=0\), then \(g_k(y)^2\) is the smallest eigenvalue of \(\Delta_k(y)\).
+Off \(\mathcal D_{k-1}\cup\mathcal D_k\), we have \(g_k=\min\{1/F_{k-1},1/F_k\}\), with \(1/0=+\infty\).
+\end{lemma}
+
+\begin{proof}
+The space \(C_k\) is the orthogonal sum of \(\im D_k^*\), \(\ker\Delta_k\) and \(\im D_{k+1}\).
+The operator \(\Delta_k\) preserves each summand.
+It acts as \(D_k^*D_k\) on the first, as \(0\) on the second, and as \(D_{k+1}D_{k+1}^*\) on the third.
+The positive eigenvalues of \(D_k^*D_k\) are the squares of the positive singular values of \(D_k\), and the same holds for \(D_{k+1}D_{k+1}^*\).
+The kernel of \(\Delta_k\) has dimension \(\beta_k(y)\), which gives the second claim.
+The last claim follows from \cref{lem:p2-rankdrop}(2).
+\end{proof}
+
+\subsection{The Koszul torus}
+
+Let \(K_d=(S^1)^d\) carry the product cell structure, and let \(\vartheta\) be the identity of \(\Z^d=\pi_1(K_d)\).
+The cells are \(e_I\), one for each subset \(I\subseteq\{1,\ldots,d\}\), and \(\dim e_I=\abs{I}\).
+Throughout, we use the chord norm of the character,
+\[
+b_1(y)=\Bigl(\sum_{j=1}^d\abs{e^{2\pi i y_j}-1}^2\Bigr)^{1/2}=d_{\rm ch}(y,0).
+\]
+By \cref{sec:p2-recurrence}, it satisfies \(4d_\T(y,0)\le b_1(y)\le 2\pi d_\T(y,0)\).
+
+\begin{theorem}[Koszul torus]\label{thm:p2-koszul}
+For every \(y\in\T^d\) and every \(0\le k\le d\), the twisted Laplacian of \(K_d\) is
+\[
+\Delta_k(y)=b_1(y)^2\,\mathrm{Id}_{C_k}.
+\]
+Consequently, for \(y\neq0\) the twisted complex is acyclic.
+Every positive singular value of \(D_{k+1}(y)\) equals \(b_1(y)\), and \(\rank D_{k+1}(y)=\binom{d-1}{k}\).
+Hence \(\mathcal D_k=\{0\}\) and
+\[
+F_k(y)=M_{K_d,k}(y)=\frac{1}{b_1(y)}\quad(0\le k<d,\ y\neq0),
+\qquad g_k(y)=b_1(y)\quad(0\le k\le d,\ y\neq0).
+\]
+\end{theorem}
+
+\begin{proof}
+Lift \(e_I\) to the unit cube \([0,1]^I\) at the origin of \(\R^d\).
+Write \(I=\{j_1<\cdots<j_k\}\).
+The two faces of the cube orthogonal to \(e_{j_p}\) are the face at \(x_{j_p}=0\) and its translate by \(e_{j_p}\).
+Hence the specialized boundary is
+\[
+D_k(y)e_I=\sum_{p=1}^k(-1)^{p-1}w_{j_p}\,e_{I\setminus\{j_p\}},\qquad w_j=e^{2\pi i y_j}-1 .
+\]
+Identify \(C_\bullet\) with the exterior algebra \(\Lambda^\bullet\C^d\), with \(e_I=e_{j_1}\wedge\cdots\wedge e_{j_k}\).
+Then \(D(y)\) is the interior product \(\iota_w\) with the vector \(w=(w_1,\ldots,w_d)\), so this is the Koszul complex of \(w\).
+For the Hermitian inner product in which the \(e_I\) are orthonormal, the adjoint of \(\iota_w\) is the exterior product \(\varepsilon_{\bar w}\) with \(\bar w\).
+For any two vectors \(v,w\), one has the anticommutator identity \(\iota_w\varepsilon_v+\varepsilon_v\iota_w=(\sum_jw_jv_j)\,\mathrm{Id}\).
+With \(v=\bar w\), this gives \(\Delta=\iota_w\varepsilon_{\bar w}+\varepsilon_{\bar w}\iota_w=\abs{w}^2\mathrm{Id}=b_1(y)^2\mathrm{Id}\).
+
+For \(y\neq0\), the Laplacian is invertible in every degree, so the homology vanishes.
+On \(\im D_{k+1}\), the Laplacian \(\Delta_k\) equals \(D_{k+1}D_{k+1}^*\), so every positive singular value of \(D_{k+1}\) is \(b_1(y)\).
+In the acyclic complex, the ranks satisfy \(\rank D_{k+1}=\sum_{i\le k}(-1)^{k-i}\binom di=\binom{d-1}{k}\), which is positive for \(k<d\).
+At \(y=0\) all differentials vanish, so \(\mathcal D_k=\{0\}\) for \(0\le k<d\).
+The formula for \(g_k\) follows from \cref{lem:p2-hodge-gap}.
+\end{proof}
+
+The case \(k=0\) is the cost \(1/b_1(y)\) of filling the vertex of the wedge of circles, which is the starting point of Paper~I.
+The verifier checks the exact identity \(\Delta_k=\abs{w}^2\mathrm{Id}\) in all degrees for \(d=2,3,4\) with symbolic \(w\) and \(\bar w\).
+
+\begin{figure}[htbp]
+\centering
+\input{figures/p2_rank_drop_architecture.tex}
+\caption{How the results of \cref{sec:p2-higher,sec:p2-ray} fit together.
+The jump locus in degree \(k\) is the union of two rank-drop loci (\cref{prop:p2-jump}), but the filling constant \(F_k\) blows up only on \(\mathcal D_k\).
+Along a ray, \(F_k\) grows like an integer power \(\abs t^{-r_k(\xi)}\) (\cref{thm:p2-ray}), and this exponent survives chain homotopy equivalence (\cref{cor:p2-ray-invariance}).
+At the trivial character, the first-order term is the cap product with \(\vartheta^*\xi\) (\cref{thm:p2-aomoto,thm:p2-schur}).
+An exponent of at least \(2\) then rules out \(1\)-formality (\cref{thm:p2-nonformal}).}
+\label{fig:p2-architecture}
+\end{figure}
+
+\section{Ray elementary-divisor exponents, Aomoto expansion, and non-formality}
+\label{sec:p2-ray}
+
+\subsection{The ray theorem}
+
+Fix a base point \(y_0\in\T^d\), a direction \(\xi\in\R^d\setminus\{0\}\) and a degree \(k\).
+Put \(A(t)=D_{k+1}(y_0+t\xi)\).
+Its entries are finite sums of exponentials \(e^{2\pi i\langle g,y_0+t\xi\rangle}\), so they are entire functions of \(t\).
+Let \(\C\{t\}\) be the ring of convergent power series.
+It is a discrete valuation ring, and \(t\) generates its maximal ideal.
+Let \(\rho_\xi\) be the rank of \(A\) over the fraction field of \(\C\{t\}\).
+This rank equals \(\rank A(t)\) for all small \(t\neq0\), and \(\rho_\xi\le\rho_{k+1}\).
+
+\begin{theorem}[Ray theorem]\label{thm:p2-ray}
+There are integers \(0\le e_1\le\cdots\le e_{\rho_\xi}\), constants \(0<c\le C\) and \(t_0>0\) with the following property.
+For \(0<\abs t<t_0\), the positive singular values of \(A(t)\) satisfy
+\[
+c\abs t^{e_j}\le\sigma_j(A(t))\le C\abs t^{e_j}\qquad(1\le j\le\rho_\xi).
+\]
+In particular, if \(\rho_\xi>0\), then \(M_{X,k}(y_0+t\xi)\) is comparable to \(\abs t^{-r_k(\xi;y_0)}\), where \(r_k(\xi;y_0)=e_{\rho_\xi}\).
+If the ray is not contained in \(\mathcal D_k\), so that \(\rho_\xi=\rho_{k+1}\), then the same holds for \(F_k\).
+The exponents \(e_j\) are the elementary-divisor exponents of \(A\) over \(\C\{t\}\).
+So \(r_k(\xi;y_0)\) is the order in \(t\) of the gcd of the \(\rho_\xi\times\rho_\xi\) minors, minus the order of the gcd of the \((\rho_\xi-1)\times(\rho_\xi-1)\) minors.
+These integers do not change if one changes the lifts or orientations of cells, or applies a gauge that depends analytically on \(t\).
+\end{theorem}
+
+\begin{proof}
+Every matrix over a principal ideal domain has a Smith normal form.
+So there are matrices \(U,V\), invertible over \(\C\{t\}\), with \(UAV=\operatorname{diag}(t^{e_1}u_1,\ldots,t^{e_{\rho_\xi}}u_{\rho_\xi},0,\ldots,0)\).
+Each \(u_j\) is a unit, so \(u_j(0)\neq0\).
+The series for \(U,V,U^{-1},V^{-1}\) and the \(u_j\) converge on a common disk \(\abs t<t_0\).
+After shrinking \(t_0\), their operator norms are bounded and each \(\abs{u_j}\) stays between two positive constants.
+
+For invertible \(P\) and \(R\), singular values satisfy \(\sigma_j(PYR)\le\norm P\norm R\sigma_j(Y)\).
+Applying this to \(A=U^{-1}(UAV)V^{-1}\) and to \(UAV\) shows that \(\sigma_j(A(t))\) is comparable to \(\sigma_j(UAV)\).
+The singular values of the diagonal matrix are the numbers \(\abs t^{e_i}\abs{u_i(t)}\).
+For small \(t\), the \(j\)-th largest of them is comparable to \(\abs t^{e_j}\).
+The minimum-norm statement follows from \(M_{X,k}=1/\sigma_{\rho_\xi}\).
+
+The \(j\)-th determinantal divisor, the gcd of all \(j\times j\) minors, equals \(t^{e_1+\cdots+e_j}\) up to a unit.
+This gives the formula for \(r_k\) and shows that the \(e_j\) are invariants of \(A\) up to multiplication by invertible matrices over \(\C\{t\}\).
+A change of lifts multiplies basis vectors by \(\pm e^{2\pi i\langle g,y_0+t\xi\rangle}\), and a gauge is unitary.
+Both are invertible over \(\C\{t\}\), so the exponents do not change.
+\end{proof}
+
+\begin{corollary}\label{cor:p2-ray-invariance}
+Let \(X\) and \(X'\) have marked Laurent cellular chain complexes that are chain homotopy equivalent over \(\Lambda\).
+Then \(r_k(\xi;y_0)\) is the same for \(X\) and \(X'\), for every \(y_0\), \(\xi\) and \(k\).
+Here we set \(r_k=0\) when \(\rho_\xi=0\).
+\end{corollary}
+
+\begin{proof}
+By \cref{thm:p2-ray}, the function \(1+M_{X,k}(y_0+t\xi)\) is comparable to \(\abs t^{-r}\) if \(r>0\), and it is bounded if \(r=0\).
+\Cref{thm:p2-homotopy} says that \(1+M_{X,k}\) and \(1+M_{X',k}\) are comparable.
+So either both functions are bounded near \(t=0\), or both grow like the same power of \(\abs t\).
+\end{proof}
+
+\Cref{tab:p2-exponents} lists exponents that the verifier computes.
+It computes the Smith form by exact elimination over the power series ring \(\Q[[\epsilon]]\), with \(1+\epsilon=e^{2\pi i t}\) and integer directions \(\xi\).
+It then compares the result with the slope of \(\log\sigma^+_{\min}\) against \(\log t\).
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}llccl@{}}
+\toprule
+Complex (degree \(k\)) & Base point and rays & \(e_1,\ldots,e_{\rho_\xi}\) & \(r_k\) & Twisted \(\beta_1\) on the ray\\
+\midrule
+2-torus, \(k=1\) & \(0\), every ray & \(1\) & \(1\) & \(0\)\\
+Heisenberg complex, \(k=1\) & \(0\), every ray & \(0,2\) & \(2\) & \(0\)\\
+Genus-2 surface, \(k=1\) & \(0\), three test rays & \(1\) & \(1\) & \(2\)\\
+5-dimensional Heisenberg, \(k=1\) & \(0\), three test rays & \(0,1,1,1\) & \(1\) & \(0\)\\
+Borromean rings, \(k=1\) & \(0\), three test rays & \(2,2\) & \(2\) & \(0\)\\
+Curved family \(X_m\), top block & \((1/3,0)\), transverse rays & \(m\) & \(m\) & --\\
+Curved family \(X_m\), top block & \((1/3,0)\), tangent ray & \(2m\) & \(2m\) & --\\
+\bottomrule
+\end{tabular}
+\caption{Ray exponents computed exactly by \texttt{scripts/verify\_paper2\_opus.py}.
+The torus and Heisenberg rows hold for every ray; this is \cref{thm:p2-koszul,thm:p2-heisenberg}.
+The other rows are computations for the listed integer rays.
+The Borromean complex is the presentation complex of the Artin presentation of the closure of the braid \((\sigma_1\sigma_2^{-1})^3\).
+The verifier checks that its \(2\times2\) minors equal \((t_j-1)(t_1-1)(t_2-1)(t_3-1)\) up to units.
+This matches the Alexander polynomial \((t_1-1)(t_2-1)(t_3-1)\) of the Borromean rings.
+The curved family is that of \cref{thm:p2-xm} with the single attached cell \(F^m\), where \(F=t_1+t_1^{-1}+t_2+t_2^{-1}-1\).}
+\label{tab:p2-exponents}
+\end{table}
+
+\subsection{The first-order term is a cap product}
+
+From now on the base point is the trivial character \(y_0=0\).
+Write \(D_j(t)=D_j(t\xi)\) and \(D_j'=\frac{d}{dt}D_j(t)\big|_{t=0}\).
+Since \(D_j(0)\) is the untwisted cellular differential, the homology at \(t=0\) is \(H_\bullet(X;\C)\).
+Differentiating \(D_j(t)D_{j+1}(t)=0\) at \(t=0\) gives
+\begin{equation}\label{eq:p2-derivative}
+D_j'D_{j+1}(0)+D_j(0)D_{j+1}'=0 .
+\end{equation}
+So \(D'\) maps cycles to cycles and boundaries to boundaries.
+It therefore induces a map \(c_\xi\colon H_j(X;\C)\to H_{j-1}(X;\C)\).
+Differentiating twice shows that \(D_j'D_{j+1}'z\) is a boundary for every cycle \(z\), so \(c_\xi\circ c_\xi=0\).
+
+\begin{theorem}[First-order term]\label{thm:p2-aomoto}
+Put \(u=\vartheta^*\xi\in H^1(X;\R)\), the class of \(\gamma\mapsto\langle\xi,\vartheta(\gamma)\rangle\).
+\begin{enumerate}
+\item The map \(c_\xi\) is the connecting homomorphism of the coefficient sequence \(0\to\C\to\C[\epsilon]/(\epsilon^2)\to\C\to0\) described in the proof.
+In particular, it does not depend on the choice of lifts, and it is natural for cellular maps that respect the markings.
+\item There is a sign \(\varepsilon_0\in\{\pm1\}\), fixed by the conventions and independent of \(X\), \(\xi\) and the degree, such that
+\[
+c_\xi=\varepsilon_0\,2\pi i\,(\,\cdot\frown\vartheta^*\xi)\colon H_j(X;\C)\to H_{j-1}(X;\C).
+\]
+\item The complex \((H_\bullet(X;\C),c_\xi)\) is dual to the Aomoto complex \((H^\bullet(X;\C),u\cup\cdot)\).
+Hence \(\dim H_j(H_\bullet,c_\xi)=\dim H^j(H^\bullet,u\cup\cdot)\) for every \(j\).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: dual numbers.}
+Let \(R=\C[\epsilon]/(\epsilon^2)\) and \(s=2\pi i\).
+The map \(g\mapsto1+\epsilon s\langle\xi,\vartheta(g)\rangle\) is a homomorphism from \(\pi_1(X)\) to the units of \(R\), because \((1+\epsilon a)(1+\epsilon b)=1+\epsilon(a+b)\).
+It is the first-order truncation of the characters \(g\mapsto e^{st\langle\xi,\vartheta(g)\rangle}\).
+An entry \(\sum_gn_gt^g\) of a differential therefore specializes over \(R\) to \(\sum_gn_g(1+\epsilon s\langle\xi,g\rangle)\).
+This is the value at \(t=0\) plus \(\epsilon\) times the derivative at \(t=0\).
+So the cellular complex with coefficients in \(R\) has the differential \(D_j(0)+\epsilon D_j'\).
+The ideal \(\epsilon R\) and the quotient \(R/\epsilon R\) are both copies of \(\C\) with trivial action, because \(\epsilon(1+\epsilon a)=\epsilon\).
+The cellular chain modules are free over \(\Lambda\), so the sequence of chain complexes
+\[
+0\to C_\bullet(X;\C)\xrightarrow{\ \epsilon\ }C_\bullet(X;R)\to C_\bullet(X;\C)\to0
+\]
+is exact.
+Lift a cycle \(z\) of \(C_\bullet(X;\C)\) to the same vector with coefficients in \(R\).
+Its boundary is \(D(0)z+\epsilon D'z=\epsilon D'z\).
+So the connecting homomorphism sends \([z]\) to \([D'z]=c_\xi[z]\).
+A cellular map \(h\colon Y\to X\) with \(\vartheta_Y=\vartheta\circ h_*\) lifts to an equivariant chain map.
+It therefore maps the coefficient sequence of \(Y\) to that of \(X\), and connecting homomorphisms are natural.
+A change of lifts is the case \(h=\mathrm{id}\), and this proves~(1).
+
+\emph{Step 2: ordered simplicial complexes.}
+Suppose first that \(X\) is an ordered simplicial complex, so that its cellular chains are its simplicial chains.
+Lift each vertex once.
+Lift each simplex \(\sigma=[v_0,\ldots,v_j]\) so that its vertex \(v_0\) lies on the chosen lift of \(v_0\).
+Then its vertex \(v_1\) lies on \(t^{g(\sigma)}\) times the chosen lift of \(v_1\), where \(g(\sigma)=\vartheta(\sigma|[v_0,v_1])\) is the marking of the front edge.
+The faces \(d_i\sigma\) with \(i\ge1\) keep the vertex \(v_0\), so their lifts are the chosen ones.
+The face \(d_0\sigma=\sigma|[v_1,\ldots,v_j]\) is the translate by \(t^{g(\sigma)}\) of its chosen lift.
+Hence, with coefficients in \(R\),
+\[
+(D(0)+\epsilon D')\sigma=\bigl(1+\epsilon s\,\varphi(\sigma|[v_0,v_1])\bigr)\,\sigma|[v_1,\ldots,v_j]+\sum_{i\ge1}(-1)^id_i\sigma ,
+\]
+where \(\varphi\) is the simplicial \(1\)-cochain \(\varphi(e)=\langle\xi,\vartheta(e)\rangle\).
+This cochain is a cocycle, and its value on each loop \(\gamma\) is \(\langle\xi,\vartheta(\gamma)\rangle\), so it represents \(u\).
+The coefficient of \(\epsilon\) is \(D'\sigma=s\,\varphi(\sigma|[v_0,v_1])\,\sigma|[v_1,\ldots,v_j]\).
+This is \(s\,(\sigma\frown\varphi)\), by the Alexander--Whitney formula for the cap product with a \(1\)-cochain \cite[\S3.3]{hatcher}.
+So \(D'=s(\,\cdot\frown\varphi)\) holds already on chains, and \(c_\xi=s(\,\cdot\frown u)\) on homology.
+
+\emph{Step 3: all finite CW complexes.}
+A finite CW complex is homotopy equivalent to a finite simplicial complex \(Y\) \cite[\S2.C]{hatcher}.
+By cellular approximation, we may take a cellular homotopy equivalence \(h\colon Y\to X\).
+Give \(Y\) a vertex order and the marking \(\vartheta\circ h_*\).
+By Step~1, \(h_*c_\xi^Y=c_\xi^Xh_*\).
+The cap product is natural, \(h_*(z\frown h^*u)=h_*z\frown u\), and \(h^*\vartheta^*\xi=(\vartheta\circ h_*)^*\xi\).
+Since \(h_*\) is an isomorphism, Step~2 for \(Y\) gives~(2) for \(X\).
+Other conventions, such as the dual character in the specialization or the other order in the cap product, change \(s\) to \(-s\).
+This is the global sign \(\varepsilon_0\).
+
+\emph{Step 4: duality.}
+For a \(1\)-cocycle \(u\) and a \((j-1)\)-cocycle \(\psi\), one has \(\psi(z\frown u)=(u\cup\psi)(z)\) \cite[\S3.3]{hatcher}.
+Under the Kronecker pairing, the transpose of \(\cdot\frown u\colon H_j\to H_{j-1}\) is therefore \(u\cup\cdot\colon H^{j-1}\to H^j\).
+Over a field, the homology of the dual complex is the dual of the homology, which proves~(3).
+\end{proof}
+
+Steps~1 and~2 together are the dual-number form of the Alexander--Whitney computation.
+Step~2 works on simplicial chains, so the proof needs no comparison between cellular and singular chains with local coefficients.
+The verifier checks the chain-level identity \(D'=2\pi i(\,\cdot\frown\varphi)\) on an ordered simplicial torus.
+
+\subsection{The corrected Hodge expansion}
+
+Fix a degree \(k\).
+Write \(\widehat D(t)=\bigl(D_k(t\xi),\,D_{k+1}(t\xi)^*\bigr)\colon C_k\to C_{k-1}\oplus C_{k+1}\), so that \(\Delta_k(t\xi)=\widehat D(t)^*\widehat D(t)\).
+Put \(H=\ker\widehat D(0)\).
+This is the space \(\mathcal H_k\) of untwisted harmonic chains, and \(\dim H=\dim H_k(X;\C)=:h_k\).
+Let \(\Pi\) be the orthogonal projection onto \(\im\widehat D(0)\), and define the form
+\[
+Q_\xi=\bigl[\widehat D'(0)|_H\bigr]^*(I-\Pi)\bigl[\widehat D'(0)|_H\bigr]\quad\text{on }H .
+\]
+Use the harmonic representatives to view \(c_\xi\) as maps \(\mathcal H_{k+1}\to\mathcal H_k\to\mathcal H_{k-1}\).
+
+\begin{theorem}[Hodge Schur complement]\label{thm:p2-schur}
+Let \(q_1\le\cdots\le q_{h_k}\) be the eigenvalues of \(Q_\xi\).
+\begin{enumerate}
+\item There are \(C,c,t_0>0\) such that, for \(\abs t<t_0\) and all unit vectors \(\xi\),
+\[
+\bigl|\lambda_j(\Delta_k(t\xi))-t^2q_j\bigr|\le C\abs t^3\quad(1\le j\le h_k),
+\qquad \lambda_j(\Delta_k(t\xi))\ge c\quad(j>h_k).
+\]
+Here \(\lambda_1\le\lambda_2\le\cdots\) are the eigenvalues of \(\Delta_k(t\xi)\).
+\item On \(\mathcal H_k\), one has \(Q_\xi=c_\xi^*c_\xi+c_\xi c_\xi^*\).
+Hence \(\ker Q_\xi\cong H_k(H_\bullet,c_\xi)\), and \(\dim\ker Q_\xi=\dim H^k(H^\bullet(X;\C),\vartheta^*\xi\cup\cdot)\).
+\item The projection \(I-\Pi\) cannot be omitted.
+For the Heisenberg complex in degree \(1\), the form \([\widehat D'(0)|_H]^*[\widehat D'(0)|_H]\) is \((2\pi)^2\abs\xi^2\mathrm{Id}\), while \(Q_\xi\) has a kernel.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Split the domain as \(H^\perp\oplus H\), and split the target as \(\mathcal R\oplus\mathcal R^\perp\) with \(\mathcal R=\im\widehat D(0)\).
+In these blocks,
+\[
+\widehat D(t)=\begin{pmatrix}A(t)&B(t)\\ E(t)&S(t)\end{pmatrix},
+\]
+where \(A(0)\colon H^\perp\to\mathcal R\) is invertible, \(B\) and \(E\) are \(O(\abs t)\), and \(S(t)=t(I-\Pi)\widehat D'(0)|_H+O(t^2)\).
+Block elimination gives
+\[
+\widehat D(t)=\begin{pmatrix}I&0\\ EA^{-1}&I\end{pmatrix}
+\begin{pmatrix}A&0\\0&S-EA^{-1}B\end{pmatrix}
+\begin{pmatrix}I&A^{-1}B\\0&I\end{pmatrix}.
+\]
+The outer factors are \(I+O(\abs t)\), and so are their inverses.
+The Schur complement is \(S-EA^{-1}B=t(I-\Pi)\widehat D'(0)|_H+O(t^2)\).
+By the product inequality for singular values used in \cref{thm:p2-ray}, each singular value of \(\widehat D(t)\) is \((1+O(\abs t))\) times the corresponding singular value of the block-diagonal middle factor.
+The singular values of \(A(t)\) stay above a positive constant.
+By Weyl's inequality, the singular values of the Schur complement are \(\abs t\sqrt{q_j}+O(t^2)\).
+Squaring gives~(1).
+All constants are uniform, because \(\widehat D(t\xi)\) is analytic in \((t,\xi)\) and the unit sphere is compact.
+
+(2) By the Hodge decomposition, \(\mathcal R=\im D_k(0)\oplus\im D_{k+1}(0)^*\).
+So \(I-\Pi\) is the pair of projections onto \(\ker D_k(0)^*\) and onto \(\ker D_{k+1}(0)\).
+Let \(h\in\mathcal H_k\).
+By \eqref{eq:p2-derivative}, the chain \(D_k'h\) is a cycle.
+On cycles, the projection onto \(\ker D_k(0)^*=(\im D_k(0))^\perp\) is the harmonic projection, so the first component is \(c_\xi h\).
+For the second component, let \(w\in C_{k+1}\) and use \(\langle(D_{k+1}')^*h,w\rangle=\langle h,D_{k+1}'w\rangle\).
+If \(w=D_{k+2}(0)v\), then \(D_{k+1}'w\) is a boundary by \eqref{eq:p2-derivative}, and \(h\) is orthogonal to it.
+If \(w\) is harmonic, then \(\langle h,D_{k+1}'w\rangle=\langle h,c_\xi w\rangle\).
+So the second component is \(c_\xi^*h\), and \(Q_\xi h=c_\xi^*c_\xi h+c_\xi c_\xi^*h\).
+Finite-dimensional Hodge theory for the complex \((\mathcal H_\bullet,c_\xi)\) gives \(\ker Q_\xi\cong H_k(\mathcal H_\bullet,c_\xi)\).
+The last identity is \cref{thm:p2-aomoto}(3).
+
+(3) This is a direct computation, done in \cref{sec:p2-heisenberg} and in the verifier.
+The derivative \(\widehat D'(0)\) has a component in \(\im D_2(0)^*\).
+The raw form keeps this component, and only \(Q_\xi\) gives the correct order \(t^4\) of the second eigenvalue.
+\end{proof}
+
+An expansion that uses the raw derivative \(\widehat D'(0)|_H\) without the projection is wrong in general, as part~(3) shows.
+The projection removes the part of the derivative that is already a boundary or a coboundary at \(t=0\).
+
+\begin{corollary}\label{cor:p2-resonance}
+Assume that \(h_k>0\), and let \(\mu_k(\xi)=q_1\) be the smallest eigenvalue of \(Q_\xi\).
+Then \(\mu_k(\xi)=0\) if and only if \(\vartheta^*\xi\) lies in the resonance variety \(\{u:H^k(H^\bullet(X;\C),u\cup\cdot)\neq0\}\).
+If \(\mu_k\ge m>0\) on the unit sphere, then there is a constant \(C>0\) such that the \(h_k\) smallest eigenvalues of \(\Delta_k(y)\) are at least \(m\abs y^2-C\abs y^3\) for all small \(y\), where \(\abs y\) is the norm of the shortest lift of \(y\).
+\end{corollary}
+
+\begin{proof}
+Because \(Q_\xi\) is positive semidefinite with kernel \(\ker c_{\xi,k}\cap\ker c_{\xi,k+1}^*\) by \cref{thm:p2-schur}(2), we have \(\mu_k(\xi)=0\) precisely when the Aomoto complex \((H_\bullet(X;\C),c_\xi)\) has nonzero degree-\(k\) homology; dualizing via \cref{thm:p2-aomoto} gives the resonance criterion.
+In the proof of \cref{thm:p2-schur}(1), the analytic Schur-complement error \(\norm{S(y)-\abs y^2 Q_{\xi}}\) is bounded by \(C\abs y^3\) uniformly over \(\abs\xi=1\) on a small ball around \(0\), so Weyl's inequality yields \(\lambda_j(\Delta_k(y))\ge m\abs y^2-C\abs y^3\) for \(1\le j\le h_k\).
+\end{proof}
+
+\subsection{Non-formality}
+
+Let \(G\) be a finitely presented group.
+For \(j\ge1\), Dimca, Papadima and Suciu write \(\mathcal R_j(G)\) for the set of \(u\in H^1(G;\C)\) with \(\dim H^1(H^\bullet(G;\C),u\cup\cdot)\ge j\).
+They write \(\mathcal V_j(G)\) for the set of characters \(\chi\colon G\to\C^*\) with \(\dim H^1(G;\C_\chi)\ge j\).
+Their Theorem~A states the following for a \(1\)-formal group \(G\) and every \(j\ge1\) \cite[Theorem~A]{dimca-papadima-suciu-2009}.
+The exponential map \(\operatorname{Hom}(G,\C)\to\operatorname{Hom}(G,\C^*)\) restricts to an isomorphism of analytic germs from \((\mathcal R_j(G),0)\) onto \((\mathcal V_j(G),1)\).
+
+\begin{theorem}[Non-formality from a ray exponent]\label{thm:p2-nonformal}
+Let \(X\) be a connected finite CW complex with a surjective marking \(\vartheta\colon\pi_1(X)\to\Z^d\), and put \(G=\pi_1(X)\).
+Let \(\xi\in\R^d\) satisfy \(\vartheta^*\xi\neq0\) in \(H^1(X;\R)\).
+Let \(b\) be the value of \(\beta_1(t\xi)\) on a small punctured ray \(0<\abs t<t_0\); this value is constant by analyticity.
+Assume that \(r_1(\xi;0)\ge2\).
+Then \(\vartheta^*\xi\in\mathcal R_{b+1}(G)\), and \(G\) is not \(1\)-formal.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: \(b+1\) small eigenvalues.}
+For \(0<\abs t<t_0\), let \(w\) be a unit left singular vector of \(D_2(t\xi)\) for its smallest positive singular value.
+Then \(w\in\im D_2\), so \(D_1w=0\) and \(\norm{D_2^*w}=\sigma^+_{\min}(D_2)\).
+The kernel of \(\Delta_1(t\xi)\) is \(\ker D_1\cap\ker D_2^*\), which is orthogonal to \(\im D_2\) and has dimension \(b\).
+On the \((b+1)\)-dimensional space spanned by this kernel and \(w\), the quadratic form of \(\Delta_1\) is at most \(\sigma^+_{\min}(D_2)^2\).
+By the ray theorem, this is at most \(C t^4\), because \(r_1(\xi;0)\ge2\).
+By the min--max principle, \(\lambda_{b+1}(\Delta_1(t\xi))\le Ct^4\).
+
+\emph{Step 2: Aomoto depth.}
+By \cref{thm:p2-schur}(1), the eigenvalues \(\lambda_j\) with \(j>h_1\) stay above a constant, so \(h_1\ge b+1\).
+The same part gives \(t^2q_{b+1}\le Ct^4+C\abs t^3\), so \(q_{b+1}=0\).
+Thus \(\dim\ker Q_\xi\ge b+1\).
+By \cref{thm:p2-schur}(2), \(\dim H^1(H^\bullet(X;\C),\vartheta^*\xi\cup\cdot)\ge b+1\).
+
+\emph{Step 3: passage to the group.}
+A classifying map \(X\to K(G,1)\) can be built by attaching cells of dimension at least \(3\).
+So it induces isomorphisms on \(H^1\) with any local coefficients and an injection on \(H^2(\,\cdot\,;\C)\).
+The kernel of \(u\cup\cdot\colon H^1\to H^2\) is therefore the same for \(X\) and for \(G\).
+Hence \(\vartheta^*\xi\in\mathcal R_{b+1}(G)\).
+
+\emph{Step 4: contradiction with \(1\)-formality.}
+Suppose that \(G\) is \(1\)-formal.
+The set \(\mathcal R_{b+1}(G)\) is a cone, so \(z_\tau=2\pi i\tau\,\vartheta^*\xi\) lies in it for every real \(\tau\).
+For small \(\tau\), Theorem~A puts \(\exp(z_\tau)\) in \(\mathcal V_{b+1}(G)\).
+This character is \(g\mapsto e^{2\pi i\tau\langle\xi,\vartheta(g)\rangle}\), the unitary character at \(y=\tau\xi\).
+By Step~3, \(\dim H^1(X;\C_\chi)\ge b+1\) for \(\chi=\exp(z_\tau)\).
+For a rank-one unitary local system, the cohomology in degree \(1\) is dual to the twisted homology at \(y\) or at \(-y\), depending on the convention.
+Since \(\beta_1(-y)=\beta_1(y)\), we get \(\beta_1(\tau\xi)\ge b+1\) for all small \(\tau\neq0\).
+This contradicts the definition of \(b\).
+\end{proof}
+
+We make four remarks on the scope of this theorem.
+\begin{itemize}
+\item The hypothesis \(\vartheta^*\xi\neq0\) holds for every \(\xi\neq0\), because \(\vartheta\) is surjective.
+We still state it, so that the hypothesis on the direction is visible.
+\item The tangent-cone formula of Dimca, Papadima and Suciu alone does not suffice for Step~4.
+A complex component of \(\mathcal V_{b+1}\) can meet the unitary torus only at \(1\).
+The proof needs the germ isomorphism, and it needs it at depth \(b+1\) rather than at depth~\(1\).
+\item The test detects non-formality, and we do not claim a converse.
+An exponent equal to \(1\) in every direction does not show that \(G\) is \(1\)-formal.
+\item In \cref{tab:p2-exponents}, the theorem applies to the Heisenberg complex and to the Borromean complex, both with \(b=0\).
+It shows that the two presented groups are not \(1\)-formal, using only the exact exponents and Steps~1--2 of the proof.
+For the genus-2 surface, \(b=2\) and the exponent is~\(1\), so the theorem says nothing.
+The same holds for the 5-dimensional Heisenberg complex, where the verifier finds exponent~\(1\) and \(\mu_1>0\) on random rays.
+\end{itemize}
+
+The rate at which the bottom of the twisted spectrum vanishes, averaged over the torus, is related to the Novikov--Shubin invariants of the abelian cover.
+Lott studied these invariants with heat kernels \cite{lott-1992}.
+Our exponents are pointwise and direction-dependent, and \cref{sec:p2-heisenberg} turns one of them into a change of Hausdorff dimension.
+Farber described higher Massey products of a closed one-form as differentials in a spectral sequence that starts at the cohomology of~\(X\) \cite{farber-2001}.
+We expect that the higher exponents \(r_k(\xi;0)\ge2\) record the page of that spectral sequence on which a class dies.
+This matching is \textbf{open}; we do not use it.
+
+\section{The Heisenberg 2-complex and finite congruence covers}
+\label{sec:p2-heisenberg}
+
+Let \(X_{\rm Heis}\) be the presentation complex of
+\[
+\langle a,b,c\mid [a,b]c^{-1},\ [a,c],\ [b,c]\rangle ,\qquad [x,y]=xyx^{-1}y^{-1}.
+\]
+It has one vertex, three edges and three faces.
+Its fundamental group is the integral Heisenberg group, and we mark it by \(\vartheta(a)=e_1\), \(\vartheta(b)=e_2\) and \(\vartheta(c)=0\).
+Put \(u=e^{2\pi iy_1}\), \(v=e^{2\pi iy_2}\) and \(s=b_1(y)\), so that \(s^2=\abs{u-1}^2+\abs{v-1}^2\).
+The differentials of a presentation complex are given by Fox derivatives, pushed to \(\Lambda\) along the marking.
+For the relator \(R_1=aba^{-1}b^{-1}c^{-1}\), the Fox derivatives are
+\[
+\frac{\partial R_1}{\partial a}=1-aba^{-1},\qquad
+\frac{\partial R_1}{\partial b}=a-aba^{-1}b^{-1},\qquad
+\frac{\partial R_1}{\partial c}=-aba^{-1}b^{-1}c^{-1}.
+\]
+Under \(a\mapsto u\), \(b\mapsto v\) and \(c\mapsto1\), they become \(1-v\), \(u-1\) and \(-1\).
+For \(R_2=aca^{-1}c^{-1}\), the derivatives in \(a\), \(b\) and \(c\) are \(1-aca^{-1}\), \(0\) and \(a-aca^{-1}c^{-1}\), which become \(0\), \(0\) and \(u-1\).
+In the same way, \(R_3=[b,c]\) gives \(0\), \(0\) and \(v-1\).
+The edge of a generator \(x\) has boundary \(x-1\).
+The opposite convention for Fox derivatives replaces \(y\) by \(-y\), and this changes no singular value.
+Let \(f_1,f_2,f_3\) be the faces of \(R_1,R_2,R_3\).
+In the bases \((a,b,c)\) and \((f_1,f_2,f_3)\), the differentials are
+\[
+D_1(y)=\begin{pmatrix}u-1&v-1&0\end{pmatrix},\qquad
+D_2(y)=\begin{pmatrix}1-v&0&0\\ u-1&0&0\\ -1&u-1&v-1\end{pmatrix}.
+\]
+The verifier recomputes these matrices from the relator words and checks that \(D_1D_2=0\) over \(\Lambda\).
+We write
+\[
+\lambda_\pm(s)=\frac{(1+2s^2)\pm\sqrt{1+4s^2}}{2}.
+\]
+
+\begin{theorem}[Heisenberg 2-complex]\label{thm:p2-heisenberg}
+For every \(y\neq0\) in \(\T^2\), the following hold.
+\begin{enumerate}
+\item The matrix \(D_2(y)\) has rank \(2\), and the nonzero eigenvalues of \(D_2(y)^*D_2(y)\) are \(\lambda_+(s)\) and \(\lambda_-(s)=s^4/\lambda_+(s)\).
+\item The filling constant is \(F_1(y)=\sqrt{\lambda_+(s)}/s^2\), and
+\[
+\frac{1}{b_1(y)^2}<\frac{\sqrt{1+s^2}}{b_1(y)^2}\le F_1^{X_{\rm Heis}}(y)\le\frac{\sqrt{(17+\sqrt{33})/2}}{b_1(y)^2}<\frac{\sqrt{17}}{b_1(y)^2}.
+\]
+The upper constant \(\sqrt{(17+\sqrt{33})/2}\approx3.372\) is attained at \(y=(1/2,1/2)\).
+\item The rank-drop locus is \(\mathcal D_1=\{0\}\).
+For every \(\xi\neq0\), the ray exponent is \(r_1(\xi;0)=2\).
+For the 2-torus, by contrast, \(F_1=1/b_1\) and \(r_1(\xi;0)=1\).
+\item For \(\alpha,C>0\), let \(\mathcal R^{(1)}_{\alpha,C}(X)\) be the set of \(x\in\T^2\) with \(F_1^X(qx)\ge Cq^\alpha\) for infinitely many \(q\ge1\).
+Then
+\[
+\dim_{\rm H}\mathcal R^{(1)}_{\alpha,C}(X_{\rm Heis})=\min\Bigl\{2,\frac{3}{1+\alpha/2}\Bigr\},
+\qquad
+\dim_{\rm H}\mathcal R^{(1)}_{\alpha,C}(\T^2)=\min\Bigl\{2,\frac{3}{1+\alpha}\Bigr\}.
+\]
+So for \(\alpha>1\), the Heisenberg complex has the larger dimension \(3/(1+\alpha/2)\), where the torus has \(3/(1+\alpha)\).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Put \(p=u-1\) and \(q=v-1\).
+The columns of \(D_2\) are \((-q,p,-1)\), \((0,0,p)\) and \((0,0,q)\).
+Their Gram matrix \(G=D_2^*D_2\) is
+\[
+G=\begin{pmatrix}1+s^2&-p&-q\\ -\bar p&\abs p^2&\bar pq\\ -\bar q&p\bar q&\abs q^2\end{pmatrix}.
+\]
+Its trace is \(1+2s^2\).
+Its three principal \(2\times2\) minors are \(s^2\abs p^2\), \(s^2\abs q^2\) and \(0\), so their sum is \(s^4\).
+Its determinant is \(0\), because the last two columns of \(D_2\) are proportional.
+So the characteristic polynomial is \(\lambda(\lambda^2-(1+2s^2)\lambda+s^4)\), and its roots are \(0\) and \(\lambda_\pm(s)\).
+For \(y\neq0\) we have \(s>0\), so \(\lambda_-(s)=s^4/\lambda_+(s)>0\) and the rank is \(2\).
+
+(2) By~(1), \(\sigma^+_{\min}(D_2)^2=\lambda_-\).
+Since the rank is \(2\) off \(0\), we get \(F_1=1/\sqrt{\lambda_-}=\sqrt{\lambda_+}/s^2\).
+The function \(\lambda_+\) is increasing in \(s^2\), with derivative \(1+(1+4s^2)^{-1/2}\).
+Also \(\lambda_+(s)-(1+s^2)=(\sqrt{1+4s^2}-1)/2\ge0\).
+On the unit torus \(s^2=4-2\cos2\pi y_1-2\cos2\pi y_2\le8\), with equality only at \((1/2,1/2)\).
+Hence \(1+s^2\le\lambda_+\le\lambda_+(\sqrt8)=(17+\sqrt{33})/2<17\).
+
+(3) At \(y=0\) the matrix \(D_2(0)\) has the single nonzero entry \(-1\), so its rank is \(1\).
+Therefore \(\mathcal D_1=\{0\}\).
+Along a ray, \(s\) is comparable to \(\abs t\), so~(2) gives \(F_1\asymp\abs t^{-2}\) and \(r_1=2\).
+The torus statement is \cref{thm:p2-koszul} with \(d=2\).
+
+(4) Write \(W_\tau(A)\) for the set of \(x\) with \(d_\T(qx,0)<Aq^{-\tau}\) for infinitely many \(q\).
+\Cref{thm:p2-semialg} with the target \(S=\{0\}\) gives \(\dim_{\rm H}W_\tau(A)=\min\{2,3/(1+\tau)\}\) for every \(A,\tau>0\).
+This is also the classical Jarn\'ik--Besicovitch theorem for simultaneous approximation \cite{bovey-dodson,beresnevich-velani-mtp}.
+Exact hits \(qx=0\) belong to both sides below, since \(F_1(0)=+\infty\).
+By~(2) and \(4d_\T\le b_1\le2\pi d_\T\),
+\[
+W_{\alpha/2}\bigl((2\pi)^{-1}C^{-1/2}\bigr)\subseteq\mathcal R^{(1)}_{\alpha,C}(X_{\rm Heis})\subseteq W_{\alpha/2}\bigl(17^{1/4}C^{-1/2}\bigr).
+\]
+For the first inclusion, the bound \(d_\T(qx,0)<(2\pi)^{-1}C^{-1/2}q^{-\alpha/2}\) gives \(b_1(qx)^{-2}>Cq^\alpha\), and \(F_1\ge b_1^{-2}\).
+For the second inclusion, \(F_1(qx)\ge Cq^\alpha\) gives \(16\,d_\T(qx,0)^2\le b_1(qx)^2\le\sqrt{17}\,C^{-1}q^{-\alpha}\).
+Both outer sets have the same dimension, and this proves the Heisenberg formula.
+For the torus, \(F_1=1/b_1\), and the same argument with \(\tau=\alpha\) gives \(\min\{2,3/(1+\alpha)\}\).
+\end{proof}
+
+In the language of \cref{sec:p2-ray}, the Heisenberg complex is resonant in every direction.
+For \(u\neq0\) in \(H^1(X_{\rm Heis};\C)=\C^2\), the cup product \(u\cup\cdot\) from \(H^1\) to \(H^2\) is zero, so the Aomoto cohomology in degree~\(1\) is one-dimensional.
+Concretely, the harmonic space in degree \(1\) is spanned by \(a\) and \(b\).
+The derivative \(\widehat D'(0)\) sends \(a\) to \((2\pi i\xi_1,\,2\pi i\xi_2\,f_1)\) and \(b\) to \((2\pi i\xi_2,\,-2\pi i\xi_1\,f_1)\), where \(f_1\) is the face of \(R_1\).
+The face \(f_1\) spans \(\im D_2(0)^*\), so \(I-\Pi\) removes the second components.
+What remains is \(Q_\xi=(2\pi)^2\xi\xi^{\mathsf T}\), which has the kernel spanned by \(\xi_2a-\xi_1b\).
+The raw form is \((2\pi)^2\abs\xi^2\mathrm{Id}\), which would wrongly predict two eigenvalues of order \(t^2\).
+This is \cref{thm:p2-schur}(3).
+
+\begin{figure}[htbp]
+\centering
+\input{figures/p2_heisenberg_vs_torus.tex}
+\caption{The Heisenberg 2-complex against the 2-torus.
+(a)~The filling constant \(F_1\) along the ray \(y=(t,0)\), in log--log scale.
+The torus follows \(1/b_1\), with slope \(-1\).
+The Heisenberg complex follows \(\sqrt{\lambda_+(s)}/s^2\), with slope \(-2\), inside the band from \(b_1^{-2}\) to \(\sqrt{17}\,b_1^{-2}\) of \cref{thm:p2-heisenberg}.
+(b)~The normalized constant \(F_1b_1^2=\sqrt{\lambda_+(s)}\) as a function of \(s^2\in(0,8]\).
+Its square \(\lambda_+\) stays between \(1\) and \((17+\sqrt{33})/2\), so \(F_1b_1^2\) stays below \(\sqrt{17}\).
+(c)~The filling constants of the finite covers from \cref{thm:p2-covers}, for \(N=2,\ldots,20\).
+They grow like \(N^2\) for the Heisenberg complex and like \(N\) for the torus.}
+\label{fig:p2-heisenberg}
+\end{figure}
+
+\subsection{Finite congruence covers}
+
+For a finite CW complex \(Y\) with orthonormal cell bases over \(\C\), put
+\[
+\Fill_k(Y)=\sup\Bigl\{\frac{\min\{\norm c:\partial c=z\}}{\norm z}:z\neq0\text{ a boundary in degree }k\Bigr\}=\norm{\partial_{k+1}^\dagger},
+\]
+with \(\Fill_k(Y)=0\) if there are no nonzero boundaries.
+This number involves no characters.
+For \(N\ge2\), let \(X_N\) and \(T_N\) be the covers of \(X_{\rm Heis}\) and of the presentation complex of \(\langle a,b\mid[a,b]\rangle\) for the composite of \(\vartheta\) with \(\Z^2\to(\Z/N)^2\).
+
+\begin{lemma}\label{lem:p2-fourier}
+Let \(Y_N\) be the cover of a marked complex \(X\) for \(\Z^d\to(\Z/N)^d\).
+A unitary discrete Fourier transform splits \(C_\bullet(Y_N;\C)\) into an orthogonal sum of the specialized complexes of \(X\) at the points of \(\T^d[N]=(N^{-1}\Z/\Z)^d\).
+Hence \(\Fill_k(Y_N)=\max_{y\in\T^d[N]}M_{X,k}(y)\) and \(\dim H_k(Y_N;\C)=\sum_{y\in\T^d[N]}\beta_k(y)\).
+\end{lemma}
+
+\begin{proof}
+The cells of \(Y_N\) are the translates \(g\tilde e\) of lifted cells, for \(g\in(\Z/N)^d\).
+So \(C_j(Y_N;\C)=\C[(\Z/N)^d]^{n_j}\), and the differential is the matrix \(D_j\) with \(t^g\) acting by translation.
+The characters of \((\Z/N)^d\) are indexed by \(\T^d[N]\), and they form an orthonormal basis after normalization.
+In this basis, translation by \(g\) acts on the line of the character \(y\) by \(e^{\pm2\pi i\langle g,y\rangle}\).
+So the differential becomes block diagonal, with the blocks \(D_j(\pm y)\).
+The set \(\T^d[N]\) is symmetric, and \(M_{X,k}(-y)=M_{X,k}(y)\) by complex conjugation.
+The Moore--Penrose inverse of an orthogonal block sum is the block sum of the inverses, and its norm is the largest block norm.
+\end{proof}
+
+\begin{theorem}[Congruence covers]\label{thm:p2-covers}
+Let \(s_N=2\sin(\pi/N)\).
+For every \(N\ge2\),
+\[
+\Fill_1(T_N)=\frac{1}{2\sin(\pi/N)},\qquad
+\Fill_1(X_N)=\max\Bigl\{1,\frac{\sqrt{\lambda_+(s_N)}}{s_N^2}\Bigr\}.
+\]
+The maximum equals the second entry for \(N\ge4\).
+Consequently,
+\[
+\frac{N}{2\pi}\le\Fill_1(T_N)\le\frac N4\quad(N\ge2),\qquad
+\frac{N^2}{4\pi^2}\le\Fill_1(X_N)\le\frac{\sqrt{17}\,N^2}{16}\quad(N\ge4).
+\]
+Moreover, \(\dim H_1(X_N;\C)=\dim H_1(T_N;\C)=2\) for every \(N\).
+\end{theorem}
+
+\begin{proof}
+We apply \cref{lem:p2-fourier}.
+For the torus, \(M_{\T^2,1}(0)=0\), because \(D_2(0)=0\).
+For \(y\neq0\), \(M_{\T^2,1}(y)=1/b_1(y)\) by \cref{thm:p2-koszul}.
+For the Heisenberg complex, \(M_{X,1}(0)=1\), because \(D_2(0)\) has the single nonzero entry \(-1\).
+For \(y\neq0\), \(M_{X,1}(y)=1/\sqrt{\lambda_-(b_1(y))}\) by \cref{thm:p2-heisenberg}.
+The function \(\lambda_-=s^4/\lambda_+\) is increasing in \(s^2\), with derivative \(1-(1+4s^2)^{-1/2}>0\).
+So both maxima over \(\T^2[N]\setminus\{0\}\) are taken where \(b_1\) is smallest.
+That happens at \(y=(1/N,0)\), where \(b_1=s_N\).
+For \(N\ge4\) we have \(s_N^2\le2\) and \(\lambda_-(\sqrt2)=1\), so the Heisenberg value is at least \(1\).
+
+The bounds use \(4/N\le s_N\le2\pi/N\), which follows from \(2x/\pi\le\sin x\le x\) on \([0,\pi/2]\).
+For the Heisenberg complex, we also use \(1\le\sqrt{\lambda_+}\le\sqrt{17}\) from \cref{thm:p2-heisenberg}.
+Finally, \(\beta_1(y)=0\) for \(y\neq0\) and \(\beta_1(0)=2\) for both complexes, so the homology count of \cref{lem:p2-fourier} gives~\(2\).
+\end{proof}
+
+The two towers have the same first Betti number at every level.
+Yet the worst filling cost of a \(1\)-boundary grows like \(N^2\) in one tower and like \(N\) in the other.
+The towers differ in degree \(2\), since \(\dim H_2(X_N;\C)=N^2+1\) while \(\dim H_2(T_N;\C)=1\).
+The verifier builds the integer boundary matrices of \(X_N\) and \(T_N\) for \(N=2,\ldots,20\).
+It confirms the closed forms to relative error below \(10^{-9}\), without using characters.
+It also checks that a minimum-norm filler of the worst unit boundary has norm \(\Fill_1\).
+
+\subsection{Scope and open problems}
+
+We list what the results above do not cover.
+
+\begin{enumerate}
+\item \emph{Anisotropic sublevel sets.}
+The ray exponent can depend on the direction even when the filling constant is a clean power of the distance.
+For the curved family \(X_m\) of \cref{thm:p2-xm}, the filling cost is comparable to \(\dist(y,S)^{-m}\).
+At the point \((1/3,0)\) of the curve, the exponent is \(m\) on transverse rays and \(2m\) on the tangent ray (\cref{tab:p2-exponents}).
+The tangent ray stays within distance \(O(t^2)\) of the curve, which explains the doubling.
+For a general complex, different singular values can vanish at different orders, so the sets \(\{M_{X,k}\ge\lambda\}\) can be thin in different ways in different directions.
+An exact dimension theory for such anisotropic sublevel sets is \textbf{open}.
+\Cref{fig:p2-curved} shows the isotropic case that \cref{thm:p2-semialg,thm:p2-xm} settle.
+\item \emph{Farber's spectral sequence.}
+Whether \(r_k(\xi;0)\) equals the page on which a class dies in Farber's spectral sequence \cite{farber-2001} is \textbf{open}.
+The Borromean computation in \cref{tab:p2-exponents}, with exponents \(2,2\), is a natural first test case.
+\item \emph{Multivariable uniformity.}
+We do not know when \(M_{X,k}(y)\) is comparable to \(\dist(y,\mathcal D_k)^{-\rho}\) on a whole neighborhood of \(\mathcal D_k\) for a single exponent \(\rho\).
+This holds for the Koszul torus, the Heisenberg complex and the family \(X_m\).
+In general it is \textbf{open}, and a Łojasiewicz inequality gives only a one-sided bound \cite{kurdyka-spodzieja-szlachcinska}.
+\item \begin{sloppypar}\emph{Formal verification.}
+The Lean~4.34.0 companion in \nolinkurl{companions/lean/information-topology/} passes \nolinkurl{verify_lean.py} with zero \texttt{sorry} and only the three standard axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}), verifying 89 public theorems across nine modules.
+Of these, 19 theorems in \nolinkurl{InfoTop/HigherDegreeCore.lean} machine-check finite-dimensional algebraic cores of Paper~II, including \leanid{InfoTop.fillsWith_of_homotopy}, \leanid{InfoTop.koszul_torus}, \leanid{InfoTop.heisGram_trace}, \leanid{InfoTop.heisGram_minor_sum}, \leanid{InfoTop.heisGram_det}, \leanid{InfoTop.heisGram_charDet_eq_zero_iff}, and \leanid{InfoTop.lamMinus_bounds}.
+\emph{Negative scope:} the homotopy inequality is proved at one character in one direction (uniformity over $\T^d$ stays on paper); the Koszul theorem is the algebraic anticommutator without the Hermitian adjointness step or the identification of the cellular complex of $\T^d$ with the Koszul complex; and the Heisenberg module defines $\partial_2$ directly and proves the polynomial Gram identities and $\lambda_-$ bounds without Fox calculus or $\sigma_{\min}^+(\partial_2)^2 = \lambda_-$.
+No Hausdorff dimension, Smith normal form, ray exponent, perturbation, Aomoto, knot, or Mahler statement is claimed in Lean; see \nolinkurl{companions/lean/information-topology/LEAN_COVERAGE.md} for the exact declaration map.\end{sloppypar}
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\input{figures/p2_curved_locus.tex}
+\caption{The curved family of \cref{thm:p2-xm}.
+(a)~The zero set of \(F(y)=2\cos2\pi y_1+2\cos2\pi y_2-1\) on \(\T^2=[-\tfrac12,\tfrac12)^2\).
+It is a closed curve through \((\pm1/3,0)\) and \((0,\pm1/3)\) with nonzero curvature, so it is not a union of subtori.
+Rays from \((1/3,0)\) have exponent \(m\) transversally and \(2m\) along the tangent.
+(b)~The exact dimensions \(\min\{2,\,1+2m/(m+\alpha)\}\) of the large-filling sets of \(X_m\) for \(m=1,2,3\).
+All three complexes have the same twisted Betti numbers at every character, yet the curves separate for \(\alpha>1\).}
+\label{fig:p2-curved}
+\end{figure}

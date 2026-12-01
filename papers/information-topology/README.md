@@ -1,9 +1,20 @@
 # Information Topology / Information Exclusion
 
 [All series](../README.md) · [Repository home](../../README.md) ·
-[Research board](../../RESEARCH_BOARD.md)
+[Research board](../../RESEARCH_BOARD.md) ·
+[Renewal v1 (current flagship papers)](renewal-v1/README.md)
 
-Three current research manuscripts by Akari Hayami. Read Foundations, then
+> **Status update (2026-12-01):** The three September 2026 drafts listed below
+> (*Foundations*, *Arithmetic*, and *Minimal Response*) are **archived as
+> historical precursors** and preserved byte-identical (`SOURCE_SHA256SUMS.txt`).
+> They are superseded by the two-paper renewal suite in
+> [renewal-v1/](renewal-v1/README.md) — Paper I
+> (*Twisted Filling on Graphs*, 25 pp.) and Paper II
+> (*Higher-Degree Twisted Filling Spectra*, 25 pp.) — together with the
+> 89-theorem Lean 4.34.0 companion in
+> [companions/lean/information-topology/](../../companions/lean/information-topology/LEAN_COVERAGE.md).
+
+Three archived legacy research manuscripts by Akari Hayami. Read Foundations, then
 Arithmetic, then Minimal Response. These sources restructure an earlier
 four-manuscript project after retention review, restoration and corrections;
 they are not a paragraph-for-paragraph lossless merge. This repository makes

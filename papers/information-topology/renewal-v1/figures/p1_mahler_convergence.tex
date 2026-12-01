@@ -1,0 +1,53 @@
+\begin{tikzpicture}
+  \begin{axis}[
+    width=14.6cm,
+    height=6.2cm,
+    xmin=1.9, xmax=5.6,
+    ymin=-0.12, ymax=1.42,
+    xtick={2, 3, 4, 5},
+    xticklabels={$10^2$, $10^3$, $10^4$, $10^5$},
+    xlabel={Sample horizon $N$ (logarithmic scale)},
+    ylabel={Ces\`aro average $\dfrac{1}{N}\sum_{q=1}^N \log \Fill_{q,x}^G(e_a)^{-2}$},
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    tick label style={font=\scriptsize},
+    grid=major,
+    grid style={itSlate!15},
+    axis lines=left,
+    axis line style={itSlate},
+    legend style={at={(0.98,0.68)}, anchor=east, font=\scriptsize, draw=itSlate!40, fill=white, align=left},
+    every axis plot/.append style={line width=1.15pt}
+  ]
+    % R_2 convergence to 4G/pi = 1.16624
+    \addplot[color=itNavy, mark=o, mark size=1.6pt] coordinates {
+      (2.000, 1.1896) (2.301, 1.1763) (2.699, 1.1671) (3.000, 1.1695)
+      (3.301, 1.1675) (3.699, 1.1666) (4.000, 1.1663) (4.301, 1.1662)
+      (4.699, 1.1664) (5.000, 1.1663) (5.301, 1.1662) (5.477, 1.1663)
+    };
+    \addlegendentry{Bouquet $R_2$ ($\dim_{\mathrm{H}} = \frac{3}{1+\alpha}$)}
+
+    \addplot[color=itNavy, dashed, domain=1.9:5.55, samples=2] {1.16624};
+    \addlegendentry{$4\mathbf{G}/\pi \approx 1.16624$}
+
+    % Theta graph convergence to m(P_Theta) - log 3 = 0.51672
+    \addplot[color=itTeal, mark=square*, mark size=1.4pt] coordinates {
+      (2.000, 0.5507) (2.301, 0.5234) (2.699, 0.5167) (3.000, 0.5210)
+      (3.301, 0.5174) (3.699, 0.5172) (4.000, 0.5169) (4.301, 0.5166)
+      (4.699, 0.5169) (5.000, 0.5168) (5.301, 0.5167) (5.477, 0.5167)
+    };
+    \addlegendentry{Theta $\Theta$ ($\dim_{\mathrm{H}} = \frac{3}{1+\alpha}$)}
+
+    \addplot[color=itTeal, dashed, domain=1.9:5.55, samples=2] {0.51672};
+    \addlegendentry{$m(P_\Theta) - \log 3 \approx 0.51672$}
+
+    % R_1 Sudler convergence to 0
+    \addplot[color=itCrimson, mark=triangle*, mark size=1.6pt] coordinates {
+      (2.000, 0.0516) (2.301, 0.0251) (2.699, 0.0102) (3.000, 0.0035)
+      (3.301, 0.0031) (3.699, 0.0020) (4.000, 0.0011) (4.301, 0.0006)
+      (4.699, 0.0002) (5.000, 0.0001) (5.301, 0.0000) (5.477, 0.0001)
+    };
+    \addlegendentry{Circle $R_1$ (Sudler, limit $0$)}
+
+    \addplot[color=itCrimson, dashed, domain=1.9:5.55, samples=2] {0.0};
+  \end{axis}
+\end{tikzpicture}

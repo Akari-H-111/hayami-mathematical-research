@@ -1,0 +1,1091 @@
+\documentclass[11pt,a4paper]{article}
+\input{renewal_preamble.tex}
+\hypersetup{
+  pdftitle={Twisted Filling on Graphs: Intrinsic Gauge Metrics, Rigidity, Deck Responses, and Mahler Averages}
+}
+
+\title{\textbf{Twisted Filling on Graphs}\\
+\large Intrinsic Gauge Metrics, Rigidity, Deck Responses, and Mahler Averages}
+\author{Akari Hayami}
+\date{Renewal Series, Paper I --- 1 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We develop the degree-zero theory of twisted cellular filling on finite connected graphs equipped with integral cohomology markings into $\Z^d$.
+The minimum Euclidean filling cost of a vertex $0$-chain is given by the twisted Green function.
+At the marked base vertex, this cost equals the exact reciprocal of the quotient norm of the relative connecting class.
+Using spanning-tree fundamental cycles, we prove explicit two-sided bounds between the marked filling cost and the flat torus distance.
+On labelled loopless multigraphs, the operator metric between gauge classes of twisted boundary matrices is bi-Lipschitz to the character torus, with explicit constants and a computable inverse.
+As a consequence, the filling cost is comparable to the reciprocal of that operator distance to the untwisted complex, without referring to the torus.
+
+We also correct three natural claims about asymptotics and symmetry.
+First, the pole of the squared filling cost at the trivial character has no $|V|^2$ denominator factor, and for complex $0$-chains it exhibits a subleading $O(\norm{y}^{-1})$ term.
+Second, fixed-coordinate dipoles converge along rays to a limit that depends on both the ray direction and the voltage gauge, rather than to the untwisted effective resistance.
+Third, no nonzero continuous $\GL_d(\Z)$-invariant pseudometric exists on $\T^d$ for $d \ge 2$.
+In addition, the finite Albanese isometry group preserves only the leading quadratic form rather than exact finite-scale values.
+We establish finite-scale scalar-profile rigidity on bouquets via Chebyshev--Newton elimination and on general graphs via Kirchhoff determinant ratios, while exhibiting torsion isospectral pairs in distinct lattice orbits.
+After proving a three-part obstruction against unweighted inclusion filtrations, we give two positive realizations and an additive interleaving metric.
+We also show that the discrete Fourier transform of the Hermitian Gram function on a finite abelian cover equals the inverse-square filling profile at nonzero torsion characters.
+Finally, we prove a logarithmic ergodic filling law that separates graphs with identical Hausdorff dimension via spanning-tree entropy and Mahler measures.
+\end{abstract}
+
+\tableofcontents
+\clearpage
+
+%=============================================================================
+\section{Introduction}
+\label{sec:intro}
+%=============================================================================
+
+This paper studies how local-system homology detects Diophantine recurrence and lattice geometry on finite graphs.
+Let $G = (V, E)$ be a finite connected multigraph with a marked base vertex $a \in V$ and a homomorphism $\vartheta_G \colon \pi_1(G, a) \to \Z^d$.
+Each character $y \in \T^d = \R^d / \Z^d$ twists the cellular chain and cochain complexes of $G$ by a flat unitary line bundle $\mathcal{L}_y^\vee$.
+At every integer scale $q \ge 1$, the minimum Euclidean norm of a $1$-chain that fills the marked vertex $e_a$ gives a scalar filling cost $\Fill_{q,x}^G(e_a)$.
+Our goal is to turn this construction into a complete, theorem-driven theory with explicit metric constants, inverse theorems, and graph-sensitive arithmetic invariants.
+
+\subsection{Superseding the legacy drafts}
+
+This manuscript explicitly supersedes three earlier archived drafts in the Information Exclusion series: \emph{Foundations of Information Exclusion and Relative Obstruction}, \emph{Arithmetic Local-System Filling Spectra}, and \emph{Minimal Marked Response Modules for Relative Obstruction Data}.
+Those three files remain frozen as historical checkpoints without modification.
+Each legacy draft captured one slice of a single twisted cellular construction.
+The \emph{Foundations} draft recorded finite-field boundary counts, persistence thresholds for support weights, relative connecting tests~\cite{hatcher}, sub-reach retractions~\cite{federer}, and a conditional bridge definition that assumed the character map and bi-Lipschitz equivalence it aimed to build.
+The \emph{Arithmetic} draft supplied the one-vertex bouquet calculation, where $\Fill_{q,x}(e_a) = b_q(x)^{-1}$ transfers simultaneous Diophantine approximation~\cite{bovey-dodson} to Hausdorff dimension $(d+1)/(1+\alpha)$.
+The \emph{Minimal Response} draft studied finite-dimensional Krylov closures under externally supplied endomorphisms, while proving that on the product torus the relative seed already spans the quotient and produces zero growth.
+
+Rather than patching three separate drafts, the renewal reorganizes the programme into two linked papers and one Lean~4.34.0 companion.
+The present Paper~I resolves the entire degree-zero layer on general graphs.
+Paper~II treats higher-degree filling spectra ($k \ge 1$), curved characteristic loci, non-formality exponents, and chain-homotopy invariance.
+Splitting the series by homological degree keeps every degree-zero theorem self-contained and cleanly separated from higher-dimensional analytic arguments.
+
+\subsection{Overview of main results}
+
+We summarize the main contributions of this paper by section.
+\begin{enumerate}
+\item \textbf{Duality and invertibility (\Cref{sec:complexes}).}
+  For any finite connected multigraph $(G, a, \vartheta)$, the relative cohomology $H^1(G, \{a\}; \mathcal{L}_y^\vee)$ has constant rank $b_1(G) = |E| - |V| + 1$ for all $y \in \T^d$.
+  The twisted $0$-Laplacian $\Delta_0^y$ is invertible on all of $\T^d \setminus \{0\}$ if and only if $\vartheta_G$ is surjective onto $\Z^d$ (\Cref{prop:invertibility-locus}).
+  When $\Delta_0^y$ is invertible, Green's formula $\Fill_y^G(z)^2 = \inner{z}{(\Delta_0^y)^{-1} z}$ holds for every $0$-chain $z$, and Thomson--Dirichlet duality yields $\Fill_y^G(e_a)\,\norm{\delta_y(1)} = 1$ (\Cref{thm:green-duality}).
+  This identity unifies the filling and nonextension branches of the legacy \emph{Arithmetic} draft.
+  We also express $\Fill_y^G(e_a)^2 = Z_a(y)/Z(y)$ as a ratio of Forman--Kenyon cycle-rooted spanning-forest sums~\cite{forman-1993,kenyon-2011}.
+
+\item \textbf{Intrinsic gauge metrics and corrected asymptotics (\Cref{sec:metric}).}
+  We establish a global Albanese lower bound $\Fill_y^G(e_a)^2 \ge ((2\pi)^2 Q_{\min}(y))^{-1}$ and explicit two-sided spanning-tree bounds (\Cref{thm:a1-bounds}).
+  On any labelled loopless multigraph, the gauge-quotient operator distance $d_{\mathrm{op}}([y], [y'])$ between twisted boundary matrices is bi-Lipschitz to the flat torus metric with explicit constants and a computable inverse (\Cref{thm:dop-bilip}).
+  This yields a torus-free comparison $\Fill_y^G(e_a) \asymp d_{\mathrm{op}}([y], [0])^{-1}$ (\Cref{cor:torus-free-fill}) and closes the degree-zero metric bridge problem.
+  We show how self-loops obstruct the full two-point operator metric and how one-step edge subdivision restores it.
+  We also correct the small-character pole by removing an erroneous $|V|^2$ factor, prove an $O(\norm{y}^{-1})$ subleading pole for complex $0$-chains, and derive the direction- and gauge-dependent dipole limit $\Reff(z) + |\inner{z, \varphi_\xi}|^2 / Q_{G,\vartheta}(\xi)$ (\Cref{thm:small-char,prop:dipole-limit}).
+
+\item \textbf{Quotients, rigidity, and filtrations (\Cref{sec:rigidity}).}
+  For $d \ge 2$, we prove by both Fourier analysis and hyperbolic toral splitting that no nonzero continuous $\GL_d(\Z)$-invariant pseudometric exists on $\T^d$ (\Cref{thm:gldz-nogo}).
+  The integral isometry group $W_{G,\vartheta} = \Aut(\Z^d, Q_{G,\vartheta})$ is finite, so $\T^d / W_{G,\vartheta}$ is a compact flat metric orbifold, but exact filling symmetry satisfies $\Aut_{\mathrm{Fill}}(G,a,\vartheta) \subsetneq W_{G,\vartheta}$ in general (\Cref{prop:w-orbifold,ex:w-separation}).
+  We prove exact $B_d$-rigidity from $d$ scales on bouquets via Chebyshev--Newton elimination (noting that the map is not bi-Lipschitz), finite-scale termination and Kronecker-generic rigidity on general graphs via Kirchhoff ratios, and torsion isospectrality between distinct orbits on the $(1,2)$-bouquet (\Cref{thm:chebyshev-newton,thm:kirchhoff-rigidity}).
+  After proving a three-part no-go theorem against unweighted inclusion filtrations (\Cref{thm:nogo-inclusion}), we provide a finite spanning-tree cellular filtration, an exact $\ell^2$ mapping-cylinder realization, and an additive interleaving distance (\Cref{thm:positive-filtrations}).
+
+\item \textbf{Deck responses and Mahler averages (\Cref{sec:deck,sec:mahler}).}
+  We prove that any mark intertwining the connecting map yields zero response growth in the fixed-seed or full-seed cases, and that natural Laplacian marks either fail admissibility or collapse to the seed line (\Cref{thm:equivariant-collapse,prop:laplacian-nogo}).
+  On a finite abelian cover $\widehat{G}_N \to G$, the discrete Fourier transform of the Hermitian Gram function of the deck response equals $\Fill_\omega^G(e_a)^{-2}$ at every nonzero $N$-torsion character (\Cref{thm:deck-fourier}).
+  Finally, while the degree-zero Hausdorff dimension $(d+1)/(1+\alpha)$ is blind to $G$, we prove that for every Kronecker-generic Diophantine point $x \in \T^d$, the Ces\`aro average of $\log \Fill_{q,x}^G(e_a)^{-2}$ converges to $m(P_G) - m(D_{G,a}) = h_{\mathrm{tree}}(\widetilde{G}) - m(D_{G,a})$ (\Cref{thm:mahler-law}).
+  This invariant distinguishes graphs such as $R_2$ and the theta graph that share the same Hausdorff dimension.
+\end{enumerate}
+
+\Cref{sec:repro} records the exact verification scope and separates written proofs, cited classical theorems, finite Python checks, and the Lean~4.34.0 boundary.
+
+%=============================================================================
+\section{Twisted Graph Complexes, Variational Duality, and Invertibility}
+\label{sec:complexes}
+%=============================================================================
+
+\subsection{Twisted cellular boundary and coboundary operators}
+
+Let $G = (V, E)$ be a finite connected multigraph with vertex set $V$ and edge set $E$.
+Self-loops and parallel edges are allowed unless we explicitly restrict to loopless multigraphs.
+Fix an orientation $e \colon s(e) \to t(e)$ for each edge $e \in E$, a marked vertex $a \in V$, and an integer voltage map $\alpha \colon E \to \Z^d$.
+The voltage induces a homomorphism $\vartheta_G \colon \pi_1(G, a) \to \Z^d$ by summing $\alpha(e)$ with signs along based loops, and it factors through $H_1(G; \Z) \to \Z^d$.
+
+\begin{remark}[Independence of higher cells in degree zero]
+\label{rem:two-cells}
+Suppose that $G$ is the $1$-skeleton of a finite connected CW complex $K$ with homomorphism $\vartheta \colon \pi_1(K, a) \to \Z^d$ pulling back to $\vartheta_G$.
+Once a character $y \in \T^d$ is chosen, both the $0$-chain filling problem and the relative cohomology group $H^1(G, \{a\}; \mathcal{L}_y^\vee)$ depend only on $(G, a, \vartheta_G)$.
+Two-cells restrict which characters extend from $\pi_1(G, a)$ to $\pi_1(K, a)$, but they do not alter the operator $\partial_1^y$.
+\end{remark}
+
+Identify $\T^d = \R^d / \Z^d$ with the character group $\operatorname{Hom}(\Z^d, U(1))$ via $y \mapsto (m \mapsto e^{2\pi i \inner{m}{y}})$.
+We endow $\C^V$ and $\C^E$ with standard orthonormal cell bases $\{e_v\}_{v \in V}$ and $\{e_e\}_{e \in E}$ and the standard Hermitian inner product $\inner{u}{w} = \sum_i \overline{u_i} w_i$, conjugate-linear in the first argument.
+For each $y \in \T^d$ and edge $e \colon s(e) \to t(e)$, define the edge holonomy by
+\[
+h_e(y) := e^{2\pi i \inner{\alpha(e)}{y}}.
+\]
+The twisted $1$-boundary operator $\partial_1^y \colon C_1(G; \mathcal{L}_y^\vee) \to C_0(G; \mathcal{L}_y^\vee)$ sends each edge $e$ to
+\begin{equation}\label{eq:partial1}
+\partial_1^y(e) := e_{t(e)} - h_e(y)\,e_{s(e)}.
+\end{equation}
+Notice that for $y = 0$, $\partial_1^0$ is the ordinary cellular boundary map of $G$.
+On the one-vertex bouquet $R_d$ with loops $e_1, \dots, e_d$ of voltages $\mathbf{e}_1, \dots, \mathbf{e}_d$, we obtain $\partial_1^y(e_j) = (1 - e^{2\pi i y_j}) e_a$, whose Euclidean norm squared is
+\[
+b_1(y)^2 := \sum_{j=1}^d \abs{e^{2\pi i y_j} - 1}^2, \qquad b_q(x) := b_1(qx).
+\]
+Define the twisted $0$-coboundary $d_y^0 := (\partial_1^y)^* \colon \C^V \to \C^E$ as the Hermitian adjoint of $\partial_1^y$, so that
+\begin{equation}\label{eq:cobound0}
+(d_y^0 f)(e) = f(t(e)) - \overline{h_e(y)}\,f(s(e)), \qquad f \in \C^V.
+\end{equation}
+The twisted $0$-Laplacian (also called the magnetic or connection Laplacian) on $\C^V$ is
+\[
+\Delta_0^y := \partial_1^y (\partial_1^y)^* = (d_y^0)^* d_y^0.
+\]
+Clearly $\Delta_0^y$ is Hermitian positive semidefinite for all $y \in \T^d$.
+Moreover, because $\alpha(e) \in \Z^d$, complex conjugation gives $\overline{\Delta_0^y} = \Delta_0^{-y}$.
+
+\begin{definition}[Twisted filling cost and relative seed]
+\label{def:fill-cost}
+For $y \in \T^d$ and $z \in \C^V$, the \emph{degree-zero twisted filling cost} of $z$ is
+\[
+\Fill_y^G(z) := \inf\bigl\{ \norm{c}_2 : c \in \C^E,\ \partial_1^y c = z \bigr\},
+\]
+with the convention $\Fill_y^G(z) := +\infty$ when $z \notin \im(\partial_1^y)$.
+At integer scale $q \ge 1$ and parameter $x \in \T^d$, we write $\Fill_{q,x}^G(z) := \Fill_{qx}^G(z)$.
+Let $C^0(G, \{a\}; \mathcal{L}_y^\vee) = \{f \in \C^V : f(a) = 0\}$ denote the relative $0$-cochains, and let $B^1_{\mathrm{rel}}(y) := d_y^0(C^0(G, \{a\}; \mathcal{L}_y^\vee))$.
+In the relative cohomology group
+\[
+H^1(G, \{a\}; \mathcal{L}_y^\vee) = \C^E / B^1_{\mathrm{rel}}(y),
+\]
+the \emph{relative connecting seed} is the coset $\delta_y(1) := [d_y^0 \mathbf{1}_a]$, endowed with the Hermitian quotient norm $\norm{\delta_y(1)} := \min\{\norm{d_y^0 f}_2 : f \in \C^V,\ f(a) = 1\}$.
+\end{definition}
+
+\begin{proposition}[Constant relative rank and tree collapse]
+\label{prop:tree-collapse}
+Let $G = (V, E)$ be connected.
+For every $y \in \T^d$, including $y = 0$, the relative cohomology group satisfies
+\[
+\dim_{\C} H^1(G, \{a\}; \mathcal{L}_y^\vee) = b_1(G) = |E| - |V| + 1.
+\]
+Furthermore, if $T \subseteq E$ is a spanning tree rooted at $a$, then after a vertex gauge transformation making $\alpha|_T = 0$, restriction to $E \setminus T$ identifies $H^1(G, \{a\}; \mathcal{L}_y^\vee)$ with $\C^{E \setminus T}$ and sends $\delta_y(1)$ to the vector $(1 - e^{-2\pi i \inner{\beta_T(e)}{y}})_{e \in E \setminus T}$, where $\beta_T(e) \in \Z^d$ is the voltage of the fundamental cycle of $e$.
+\end{proposition}
+
+\begin{proof}
+Suppose $f \in C^0(G, \{a\}; \mathcal{L}_y^\vee)$ satisfies $d_y^0 f = 0$.
+Then $f(a) = 0$, and on every edge $e \colon s \to t$ we have $f(t) = \overline{h_e(y)} f(s)$, so $|f(t)| = |f(s)|$.
+Because $G$ is connected, $f$ vanishes identically on $V$.
+Thus $d_y^0$ is injective on the $(|V| - 1)$-dimensional space $C^0(G, \{a\}; \mathcal{L}_y^\vee)$, which gives $\dim H^1(G, \{a\}; \mathcal{L}_y^\vee) = |E| - |V| + 1$.
+When $\alpha|_T = 0$, every $f$ with $d_y^0 f$ supported in $E \setminus T$ is constant on $T$, so $f = f(a)\mathbf{1}_V$.
+This shows that $\C^T \subseteq B^1_{\mathrm{rel}}(y) + \C \cdot d_y^0 \mathbf{1}_a$ with $B^1_{\mathrm{rel}}(y)$ complementing $\C^{E \setminus T}$, and evaluating $d_y^0 \mathbf{1}_V$ on $e \in E \setminus T$ yields $(1 - \overline{h_e(y)})$.
+\end{proof}
+
+\subsection{Exact invertibility locus}
+
+Let $\Lambda_\vartheta := \im(\vartheta_G) \le \Z^d$ be the image subgroup of the marking, and let
+\[
+\Lambda_\vartheta^\# := \{ \xi \in \R^d : \inner{\xi}{m} \in \Z \text{ for all } m \in \Lambda_\vartheta \}
+\]
+be its dual lattice.
+Because $\Z^d \subseteq \Lambda_\vartheta^\#$, the quotient $\Lambda_\vartheta^\# / \Z^d$ is a closed subgroup of $\T^d$.
+
+\begin{proposition}[Exact invertibility locus]
+\label{prop:invertibility-locus}
+Let $G = (V, E)$ be connected.
+For $y \in \T^d$, $\ker(\Delta_0^y) \neq \{0\}$ if and only if $y \in \Lambda_\vartheta^\# / \Z^d$.
+Consequently, $\Delta_0^y$ is invertible for all $y \in \T^d \setminus \{0\}$ if and only if $\vartheta_G \colon \pi_1(G, a) \to \Z^d$ is surjective.
+\end{proposition}
+
+\begin{proof}
+Because $\Delta_0^y = (d_y^0)^* d_y^0$, we have $\ker(\Delta_0^y) = \ker(d_y^0)$.
+A vector $f \in \C^V$ lies in $\ker(d_y^0)$ if and only if $f(t(e)) = \overline{h_e(y)} f(s(e))$ for every edge $e$.
+Fixing a spanning tree $T$ and a gauge with $\alpha|_T = 0$, any parallel section $f$ is constant on $V$, say $f = c \mathbf{1}_V$.
+Then $d_y^0 f = 0$ on $E \setminus T$ holds for nonzero $c$ if and only if $h_e(y) = 1$ for every $e \in E \setminus T$.
+Since the fundamental cycle voltages generate $\Lambda_\vartheta$, this condition is equivalent to $\inner{y}{m} \in \Z$ for all $m \in \Lambda_\vartheta$, namely $y \in \Lambda_\vartheta^\# / \Z^d$.
+Finally, $\Lambda_\vartheta^\# / \Z^d = \{0\}$ holds if and only if $\Lambda_\vartheta = \Z^d$ by Pontryagin duality for finite abelian quotients $\Z^d / \Lambda_\vartheta$.
+\end{proof}
+
+If $\Lambda_\vartheta$ has finite index $m > 1$ in $\Z^d$, then the Albanese quadratic form defined in \Cref{sec:metric} is still positive definite, yet $\Delta_0^y$ becomes singular at all $m$ points of $\Lambda_\vartheta^\# / \Z^d$.
+For example, a two-vertex graph with three parallel edges of voltages $(0,0)$, $(2,0)$, and $(0,3)$ has index $6$ and six singular characters $(a/2, b/3) \in \T^2$.
+Surjectivity of $\vartheta_G$ is therefore both necessary and sufficient for $\Fill_y^G(e_a) < \infty$ across $\T^d \setminus \{0\}$.
+
+\subsection{Green formula, Thomson--Dirichlet duality, and gauge behavior}
+
+\begin{theorem}[Green formula and Thomson--Dirichlet duality]
+\label{thm:green-duality}
+Assume that $\Delta_0^y$ is invertible at $y \in \T^d$ (which holds for all $y \neq 0$ whenever $\vartheta_G$ is surjective).
+\begin{enumerate}
+\item For every $0$-chain $z \in \C^V$, the unique minimum-norm chain satisfying $\partial_1^y c = z$ is $c_0 = (\partial_1^y)^* (\Delta_0^y)^{-1} z$, and its squared norm is given by the twisted Green formula
+  \[
+  \Fill_y^G(z)^2 = \inner{z}{(\Delta_0^y)^{-1} z}.
+  \]
+\item At the marked vertex $a$, the filling cost and the relative connecting norm satisfy the exact reciprocal duality
+  \[
+  \Fill_y^G(e_a) \cdot \norm{\delta_y(1)} = 1.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For part~(1), set $c_0 := (\partial_1^y)^* (\Delta_0^y)^{-1} z$.
+Then $\partial_1^y c_0 = \Delta_0^y (\Delta_0^y)^{-1} z = z$, and any other chain $c$ with $\partial_1^y c = z$ satisfies $c - c_0 \in \ker(\partial_1^y)$.
+Since $c_0 \in \im((\partial_1^y)^*) = \ker(\partial_1^y)^\perp$, Pythagoras gives $\norm{c}_2^2 = \norm{c_0}_2^2 + \norm{c - c_0}_2^2 \ge \norm{c_0}_2^2$.
+Hence $\Fill_y^G(z)^2 = \norm{c_0}_2^2 = \inner{(\partial_1^y)^*(\Delta_0^y)^{-1}z}{(\partial_1^y)^*(\Delta_0^y)^{-1}z} = \inner{z}{(\Delta_0^y)^{-1}z}$.
+
+For part~(2), rewrite $\norm{\delta_y(1)}^2 = \min\{\inner{f}{\Delta_0^y f} : f(a) = 1\}$.
+For any $f \in \C^V$ with $f(a) = 1$, Cauchy--Schwarz in the $\Delta_0^y$-inner product gives
+\[
+1 = \abs{\inner{e_a}{f}}^2 = \abs{\inner{(\Delta_0^y)^{-1} e_a}{\Delta_0^y f}}^2 \le \inner{e_a}{(\Delta_0^y)^{-1} e_a}\,\inner{f}{\Delta_0^y f}.
+\]
+Equality holds at $f_0 = (\Delta_0^y)^{-1} e_a / ((\Delta_0^y)^{-1})_{aa}$, which satisfies $f_0(a) = 1$.
+Thus $\norm{\delta_y(1)}^2 = \Fill_y^G(e_a)^{-2}$, and taking positive square roots yields the identity.
+\end{proof}
+
+\begin{lemma}[Gauge invariance at $e_a$ versus cocycle dependence on dipoles]
+\label{lem:gauge-vs-dipole}
+Let $\phi \colon V \to \Z^d$ be a vertex potential, and define the gauge-equivalent voltage $\alpha'(e) := \alpha(e) + \phi(s(e)) - \phi(t(e))$.
+With $U_\phi(y) := \operatorname{diag}(e^{2\pi i \inner{\phi(v)}{y}})_{v \in V}$, the twisted Laplacians are unitarily conjugate:
+\[
+\Delta_0^{\prime\,y} = U_\phi(y)\,\Delta_0^y\,U_\phi(y)^*.
+\]
+Consequently, $\Fill_y^G(e_a)$ is strictly gauge-invariant and depends only on $(G, a, \vartheta_G)$.
+By contrast, for a multi-vertex $0$-chain $z$ such as a dipole $e_a - e_b$ ($a \neq b$), $\Fill_y^{\prime\,G}(z)^2 = \inner{U_\phi(y)^* z}{(\Delta_0^y)^{-1} U_\phi(y)^* z}$ depends on $\phi(b) - \phi(a)$ and requires fixing either the voltage cocycle $\alpha$ or explicit vertex trivializations.
+\end{lemma}
+
+\begin{proof}
+Direct substitution into~\eqref{eq:partial1} gives $(U_\phi(y) \partial_1^y)(e) = e^{2\pi i \inner{\phi(t(e))}{y}} (e_{t(e)} - e^{2\pi i \inner{\alpha'(e)}{y}} e_{s(e)})$, which equals $\partial_1^{\prime\,y}$ multiplied on the right by the unitary edge matrix $\operatorname{diag}(e^{2\pi i \inner{\phi(t(e))}{y}})_{e \in E}$.
+Therefore $\Delta_0^{\prime\,y} = \partial_1^{\prime\,y}(\partial_1^{\prime\,y})^* = U_\phi(y) \Delta_0^y U_\phi(y)^*$.
+Because $U_\phi(y)^* e_a$ is a unit scalar multiple of $e_a$, $\Fill_y^G(e_a)$ is unchanged.
+For $z = e_a - e_b$, the relative phase $e^{2\pi i \inner{\phi(a)-\phi(b)}{y}}$ varies with $\phi(b) - \phi(a)$ whenever $y \neq 0$.
+\end{proof}
+
+\subsection{Forman--Kenyon spanning-forest ratio}
+
+Define the trigonometric polynomials
+\[
+P_G(e^{2\pi i y}) := \det \Delta_0^y, \qquad D_{G,a}(e^{2\pi i y}) := \det \Delta_0^{(a)}(y),
+\]
+where $\Delta_0^{(a)}(y)$ is the $(|V|-1) \times (|V|-1)$ principal minor obtained by deleting row and column $a$, with $D_{G,a} \equiv 1$ when $|V| = 1$.
+By Cramer's rule and \Cref{thm:green-duality}, whenever $\Delta_0^y$ is invertible we have
+\[
+\Fill_y^G(e_a)^2 = \frac{D_{G,a}(e^{2\pi i y})}{P_G(e^{2\pi i y})}.
+\]
+By the matrix-tree theorem for line bundles of Forman~\cite{forman-1993} and Kenyon~\cite{kenyon-2011}, these determinants admit explicit combinatorial expansions in terms of \emph{cycle-rooted spanning forests} (CRSFs): spanning subgraphs of $G$ whose connected components are each unicyclic (a tree plus one extra edge).
+Specifically,
+\begin{align}\label{eq:crsf}
+Z(y) := P_G(e^{2\pi i y}) &= \sum_{F \in \mathrm{CRSF}(G)} \prod_{\gamma \subset F} \abs{\operatorname{hol}_y(\gamma) - 1}^2, \nonumber\\
+Z_a(y) := D_{G,a}(e^{2\pi i y}) &= \sum_{F \in \mathrm{CRSF}_a(G)} \prod_{\gamma \subset F} \abs{\operatorname{hol}_y(\gamma) - 1}^2,
+\end{align}
+where $\mathrm{CRSF}_a(G)$ consists of spanning forests in which the component containing $a$ is a tree (carrying factor $1$) and every other component is unicyclic, and $\operatorname{hol}_y(\gamma) = e^{2\pi i \inner{\vartheta(\gamma)}{y}}$ is the cycle holonomy.
+Thus $\Fill_y^G(e_a)^2 = Z_a(y)/Z(y)$.
+For the bouquet $R_d$, $Z(y) = b_1(y)^2$ and $Z_a(y) = 1$.
+
+%=============================================================================
+\section{Global Bounds, Intrinsic Gauge Metrics, and Asymptotics}
+\label{sec:metric}
+%=============================================================================
+
+Throughout this section, assume that $G = (V, E)$ is connected and $\vartheta_G \colon \pi_1(G, a) \to \Z^d$ is surjective.
+Let $d_{\T}(y, y') := \bigl(\sum_{j=1}^d \dist(y_j - y'_j, \Z)^2\bigr)^{1/2}$ be the flat Euclidean quotient metric on $\T^d$.
+
+\subsection{Albanese lower bound and explicit spanning-tree bounds}
+
+For $\xi \in \R^d$, define the \emph{Albanese quadratic form} of $(G, \vartheta)$ by
+\begin{equation}\label{eq:albanese-form}
+Q_{G,\vartheta}(\xi) := \inf_{f \colon V \to \R} \sum_{e \in E} \bigl(f(t(e)) - f(s(e)) - \inner{\alpha(e)}{\xi}\bigr)^2.
+\end{equation}
+Because shifting $\alpha$ by a vertex gauge $\phi \colon V \to \Z^d$ shifts the optimal potential $f$ by $\inner{\phi}{\xi}$, the form $Q_{G,\vartheta}$ depends only on $G$ and the homology map $\vartheta_G$.
+Expanding $\Delta_0^y$ near $y = 0$ connects $Q_{G,\vartheta}$ to the Albanese map of Kotani--Sunada~\cite{kotani-sunada-2000-albanese,kotani-sunada-2000-standard}.
+Notice also that $Q_{G,\vartheta}$ is positive definite on $\R^d$ because $\rank(\im \vartheta_G) = d$: if $Q_{G,\vartheta}(\xi) = 0$, then $f(t(e)) - f(s(e)) = \inner{\alpha(e)}{\xi}$ on every edge, so summing around fundamental cycles forces $\inner{\gamma}{\xi} = 0$ for all $\gamma \in \Z^d$, hence $\xi = 0$.
+Define the periodic minimum
+\[
+Q_{\min}(y) := \min_{\xi \in y + \Z^d} Q_{G,\vartheta}(\xi).
+\]
+
+\begin{proposition}[Global Albanese lower bound]
+\label{prop:albanese-lower}
+For every $y \in \T^d \setminus \{0\}$,
+\[
+\Fill_y^G(e_a)^2 \ge \frac{1}{(2\pi)^2 Q_{\min}(y)}.
+\]
+\end{proposition}
+
+\begin{proof}
+Choose any lift $\xi \in y + \Z^d$ attaining $Q_{\min}(y)$ and let $\varphi_\xi \colon V \to \R$ be a minimizer of~\eqref{eq:albanese-form} normalized by $\varphi_\xi(a) = 0$.
+Test $f(v) := e^{-2\pi i \varphi_\xi(v)}$ in the variational characterization of \Cref{thm:green-duality}(2), which satisfies $f(a) = 1$.
+For each edge $e \colon s \to t$,
+\[
+\abs{(d_y^0 f)(e)} = \abs{e^{-2\pi i \varphi_\xi(t)} - e^{-2\pi i \inner{\alpha(e)}{\xi}} e^{-2\pi i \varphi_\xi(s)}} = \abs{e^{-2\pi i (\varphi_\xi(t) - \varphi_\xi(s) - \inner{\alpha(e)}{\xi})} - 1}.
+\]
+Applying $\abs{e^{i\theta} - 1} \le \abs{\theta}$ gives
+\[
+\Fill_y^G(e_a)^{-2} = \norm{\delta_y(1)}^2 \le \norm{d_y^0 f}_2^2 \le (2\pi)^2 \sum_{e \in E} \bigl(\varphi_\xi(t(e)) - \varphi_\xi(s(e)) - \inner{\alpha(e)}{\xi}\bigr)^2 = (2\pi)^2 Q_{\min}(y).
+\]
+Inverting yields the global lower bound.
+\end{proof}
+
+We next establish explicit two-sided bounds in terms of the bouquet norm $b_q(x) = \norm{(e^{2\pi i q x_j} - 1)_{j=1}^d}_2$.
+Fix a spanning tree $T \subseteq E$ rooted at $a$ and apply a gauge so that $\alpha|_T = 0$.
+Let $B_T \in \Z^{(E \setminus T) \times d}$ have rows $\beta_T(e) \in \Z^d$ equal to the fundamental-cycle voltages.
+Because $\vartheta_G$ is surjective, $B_T^T \colon \Z^{E \setminus T} \to \Z^d$ is surjective and admits an integer right inverse $\Gamma \in \Z^{(E \setminus T) \times d}$ with $B_T^T \Gamma = I_d$.
+For each $j \in \{1, \dots, d\}$, lift column $j$ of $\Gamma$ to a closed walk $\gamma_j$ based at $a$ by concatenating fundamental cycles $a \to s(e) \xrightarrow{e} t(e) \to a$ (for $e \in E \setminus T$, traversed $\Gamma_{e,j}$ times with orientation).
+Let $\widetilde{\Gamma} \in \Z_{\ge 0}^{E \times d}$ be the matrix whose $(e, j)$ entry records the \emph{total unsigned number of traversals} of edge $e$ (in either orientation) along $\gamma_j$.
+Note that using unsigned traversal counts is essential because opposite traversals of an edge along a walk can cancel in homology without cancelling their twisted $1$-chain norms.
+For any matrix $A$, write $|A|$ for its entrywise absolute value and $\norm{\,|A|\,}_{\mathrm{op}}$ for its Euclidean operator norm.
+
+\begin{theorem}[Explicit global spanning-tree bounds]
+\label{thm:a1-bounds}
+Assume $G$ is connected and $\vartheta_G$ is surjective.
+With $B_T$ and $\widetilde{\Gamma}$ as above, for every $x \in \T^d$ and $q \ge 1$ with $qx \neq 0$,
+\[
+\frac{1}{\norm{\,|B_T|\,}_{\mathrm{op}}\,b_q(x)} \;\le\; \Fill_{q,x}^G(e_a) \;\le\; \frac{\norm{\,|\widetilde{\Gamma}|\,}_{\mathrm{op}}}{b_q(x)}.
+\]
+When $G = R_d$ with $\vartheta = \id_{\Z^d}$, both constants $\norm{\,|B_T|\,}_{\mathrm{op}}$ and $\norm{\,|\widetilde{\Gamma}|\,}_{\mathrm{op}}$ equal $1$.
+\end{theorem}
+
+\begin{proof}
+Put $y = qx \neq 0$ and keep the spanning-tree gauge $\alpha|_T = 0$.
+For the lower bound, test the constant function $f \equiv \mathbf{1}_V$ in $\Fill_y^G(e_a)^{-2} = \min_{f(a)=1} \norm{d_y^0 f}_2^2$.
+Every edge $e \in T$ has $(d_y^0 \mathbf{1}_V)(e) = 0$, while each $e \in E \setminus T$ satisfies
+\[
+\abs{(d_y^0 \mathbf{1}_V)(e)} = \abs{1 - e^{-2\pi i \inner{\beta_T(e)}{y}}} \le \sum_{j=1}^d \abs{(B_T)_{e,j}}\,\abs{e^{2\pi i y_j} - 1},
+\]
+by the unimodular telescoping bound $\abs{\prod_j z_j^{m_j} - 1} \le \sum_j |m_j|\,|z_j - 1|$ for $|z_j| = 1$.
+Taking the $\ell^2$ norm over $e \in E \setminus T$ gives $\norm{d_y^0 \mathbf{1}_V}_2 \le \norm{\,|B_T|\, v_{\mathrm{abs}}(y)}_2 \le \norm{\,|B_T|\,}_{\mathrm{op}} b_1(y)$, where $v_{\mathrm{abs}}(y)_j = \abs{e^{2\pi i y_j} - 1}$.
+
+For the upper bound, parallel transport along any closed walk $\gamma = (e_1^{\epsilon_1}, \dots, e_L^{\epsilon_L})$ based at $a$ ($\epsilon_r \in \{\pm 1\}$) defines a twisted $1$-chain $c_\gamma \in \C^E$ whose intermediate vertex terms telescope and yield
+\[
+\partial_1^y c_\gamma = \bigl(1 - e^{2\pi i \inner{[\gamma]}{y}}\bigr) e_a.
+\]
+Indeed, on a single edge $e \colon s \to t$, we have $\partial_1^y(e) = e_t - h_e(y) e_s$ and $\partial_1^y(-h_e(y)^{-1} e) = e_s - h_e(y)^{-1} e_t$, so weighting step $r$ by the cumulative inverse holonomy of steps $1, \dots, r-1$ telescopes the boundary to $e_a - \operatorname{hol}_y(\gamma)^{-1} e_a$; multiplying by $-\operatorname{hol}_y(\gamma)$ yields $\partial_1^y c_\gamma = (1 - \operatorname{hol}_y(\gamma)) e_a$.
+Along $\gamma_j$ (which represents $[\gamma_j] = \mathbf{e}_j$), each traversal of an edge contributes a scalar of modulus $1$ to that edge coordinate, so $|c_{\gamma_j}(e)| \le \widetilde{\Gamma}_{e,j}$.
+Setting
+\[
+c := \sum_{j=1}^d \frac{\overline{1 - e^{2\pi i y_j}}}{b_1(y)^2} \, c_{\gamma_j}
+\]
+gives $\partial_1^y c = e_a$.
+By the triangle inequality on each edge, $|c| \le \widetilde{\Gamma} w$, where $w_j = |1 - e^{2\pi i y_j}| / b_1(y)^2$ has $\norm{w}_2 = b_1(y)^{-1}$.
+Hence $\Fill_y^G(e_a) \le \norm{c}_2 \le \norm{\widetilde{\Gamma}}_{\mathrm{op}} b_1(y)^{-1}$.
+On $R_d$, $T = \emptyset$ and $B_T = \widetilde{\Gamma} = I_d$.
+\end{proof}
+
+\begin{corollary}[Degree-zero Hausdorff dimension is blind to the graph]
+\label{cor:dim-blind}
+For $\alpha > 0$ and $C > 0$, define the degree-zero recurrence locus
+\[
+\mathcal{R}_{\alpha, C}^G := \bigl\{ x \in \T^d : \Fill_{q,x}^G(e_a) > C^{-1} q^\alpha \text{ for infinitely many } q \ge 1 \bigr\}.
+\]
+For every connected $(G, a, \vartheta)$ with $\vartheta_G$ surjective, every $\alpha > 1/d$, and every $C > 0$, we have $\dim_{\mathrm{H}} \mathcal{R}_{\alpha, C}^G = \frac{d+1}{1+\alpha}$.
+\end{corollary}
+
+\begin{proof}
+By \Cref{thm:a1-bounds}, we have the inclusions
+\[
+\mathcal{R}_{\alpha,\, C / \norm{\,|B_T|\,}_{\mathrm{op}}}^{R_d} \;\subseteq\; \mathcal{R}_{\alpha, C}^{G} \;\subseteq\; \mathcal{R}_{\alpha,\, C \norm{\widetilde{\Gamma}}_{\mathrm{op}}}^{R_d}.
+\]
+Using the chord comparison $4\norm{u}_{\R/\Z} \le |e^{2\pi i u} - 1| \le 2\pi \norm{u}_{\R/\Z}$, both sandwich sets have Hausdorff dimension $(d+1)/(1+\alpha)$ for $\alpha > 1/d$ by the classical simultaneous approximation theorem of Bovey--Dodson~\cite{bovey-dodson}.
+\end{proof}
+
+\subsection{Intrinsic gauge-quotient operator metric}
+
+We now construct the intrinsic degree-zero bridge metric between twisted complexes without pulling back a metric from $\T^d$.
+Assume that $G = (V, E)$ is a finite connected \emph{loopless} multigraph ($s(e) \neq t(e)$ for all $e \in E$) with individually labelled edges (so parallel edges occupy distinct columns of $\partial_1^y$) and surjective $\vartheta_G$.
+
+Let $\mathcal{G} := U(1)^{|V|} \times U(1)^{|E|}$ act on boundary matrices $B \in \C^{|V| \times |E|}$ by $(U_0, U_1) \cdot B := U_0 B U_1^*$, where $U_0 = \operatorname{diag}(\phi_v)_{v \in V}$ and $U_1 = \operatorname{diag}(\psi_e)_{e \in E}$.
+Let $[y] := \mathcal{G} \cdot \partial_1^y$ be the gauge equivalence class of $\partial_1^y$.
+Define the \emph{intrinsic operator gauge distance}
+\begin{equation}\label{eq:dop}
+d_{\mathrm{op}}([y], [y']) := \min_{(U_0, U_1) \in \mathcal{G}} \norm{\partial_1^y - U_0 \partial_1^{y'} U_1^*}_{\mathrm{op}}.
+\end{equation}
+Because $\mathcal{G}$ is compact and the operator norm is unitarily invariant on both sides, the minimum in~\eqref{eq:dop} is attained and $d_{\mathrm{op}}$ is a genuine metric on the set of gauge classes $\{[y] : y \in \T^d\}$.
+Notice that if one also requires $U_0 e_a = e_a$ at the base vertex, multiplying both $U_0$ and $U_1$ by the scalar $\overline{\phi_a}$ leaves $U_0 \partial_1^{y'} U_1^*$ unchanged.
+
+Fix a spanning tree $T$ with $\alpha|_T = 0$, let $\gamma_1, \dots, \gamma_b \in \Z^d$ ($b = |E| - |V| + 1$) be the non-tree edge voltages, and choose an integer matrix $m \in \Z^{d \times b}$ satisfying $\mathbf{e}_j = \sum_{i=1}^b m_{ji} \gamma_i$.
+Put
+\[
+A := \left(\sum_{i=1}^b \abs{\gamma_i}^2\right)^{1/2}, \qquad M := \left(\sum_{j=1}^d \norm{m_j}_1^2\right)^{1/2}.
+\]
+
+\begin{theorem}[Intrinsic bi-Lipschitz bridge and computable inverse]
+\label{thm:dop-bilip}
+Let $(G, a, \vartheta)$ be a finite connected loopless multigraph with labelled edges and surjective $\vartheta_G$.
+\begin{enumerate}
+\item For all $y, y' \in \T^d$,
+  \[
+  \frac{2}{M |V|}\,d_{\T}(y, y') \;\le\; d_{\mathrm{op}}([y], [y']) \;\le\; 2\pi A\,d_{\T}(y, y').
+  \]
+\item The inverse map $[y] \mapsto y \in \T^d$ is explicitly computable from any representative $B = U_0 \partial_1^y U_1^*$: for each labelled edge $e \colon s \to t$, the column ratio $-B_{s,e} / B_{t,e}$ cancels the edge phase $\psi_e$; multiplying these ratios around the fundamental cycle of each non-tree edge $e_i$ cancels the vertex phases $\phi_v$ and yields $e^{2\pi i \inner{\gamma_i}{y}}$, from which $y_j \equiv \sum_{i=1}^b m_{ji} \inner{\gamma_i}{y} \pmod{1}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For the upper bound, take $(U_0, U_1) = (I, I)$ in the spanning-tree gauge.
+Tree columns of $\partial_1^y - \partial_1^{y'}$ vanish, while each non-tree column $e_i$ has a single nonzero entry $h_{e_i}(y') - h_{e_i}(y)$ at row $s(e_i)$.
+Choosing a shortest lift of $y - y'$ in $\R^d$, we get
+\[
+d_{\mathrm{op}}([y], [y']) \le \norm{\partial_1^y - \partial_1^{y'}}_{\mathrm{op}} \le \norm{\partial_1^y - \partial_1^{y'}}_F = \left(\sum_{i=1}^b \abs{e^{2\pi i \inner{\gamma_i}{y-y'}} - 1}^2\right)^{1/2} \le 2\pi A\,d_{\T}(y, y').
+\]
+
+For the lower bound, let $U_0 = \operatorname{diag}(\phi_v)$ and $U_1 = \operatorname{diag}(\psi_e)$ achieve $\delta := d_{\mathrm{op}}([y], [y'])$.
+Because $G$ is loopless, $s(e) \neq t(e)$ for every $e \in E$, and each labelled edge indexes a distinct column $e$ of $\partial_1^y$ whose only nonzero entries are $+1$ in row $t(e)$ and $-h_e(y)$ in row $s(e)$.
+Since every entry of a matrix has modulus at most its operator norm, column $e$ gives
+\[
+\abs{1 - \phi_{t(e)} \overline{\psi_e}} \le \delta, \qquad \abs{h_e(y) - \phi_{s(e)} \overline{\psi_e} h_e(y')} \le \delta.
+\]
+Using $|\phi_{t(e)}| = |\phi_{s(e)}| = |h_e(y')| = 1$, the first inequality implies $\abs{\overline{\psi_e} - \overline{\phi_{t(e)}}} = \abs{\phi_{t(e)}\overline{\psi_e} - 1} \le \delta$.
+Combining both inequalities gives the gauge-corrected entrywise bound
+\[
+\abs{h_e(y) - \overline{\phi_{t(e)}}\phi_{s(e)} h_e(y')} \le \abs{h_e(y) - \phi_{s(e)}\overline{\psi_e} h_e(y')} + \abs{\phi_{s(e)} h_e(y')}\,\abs{\overline{\psi_e} - \overline{\phi_{t(e)}}} \le 2\delta.
+\]
+On a backward traversal of $e$, conjugation preserves the same bound $2\delta$.
+Now take the product around the fundamental cycle of a non-tree edge $e_i$, which has length at most $|V|$.
+The vertex phases telescope to $1$, and the unimodular product inequality $\abs{\prod_{r=1}^L a_r - \prod_{r=1}^L b_r} \le \sum_{r=1}^L \abs{a_r - b_r}$ yields
+\[
+\abs{e^{2\pi i \inner{\gamma_i}{y}} - e^{2\pi i \inner{\gamma_i}{y'}}} \le 2|V|\delta.
+\]
+Since $4\norm{u}_{\R/\Z} \le \abs{e^{2\pi i u} - 1}$ by concavity of $\sin(\pi u)$ on $[0, 1/2]$, we obtain $\dist(\inner{\gamma_i}{y - y'}, \Z) \le |V|\delta / 2$.
+Finally, $\mathbf{e}_j = \sum_i m_{ji} \gamma_i$ gives $\dist(y_j - y'_j, \Z) \le \norm{m_j}_1 |V|\delta / 2$, and summing squares over $j$ proves $d_{\T}(y, y') \le \frac{1}{2} M |V| \delta$.
+
+Part~(2) follows directly from $-B_{s(e),e} / B_{t(e),e} = \phi_{s(e)} \overline{\phi_{t(e)}} h_e(y)$ because $s(e) \neq t(e)$.
+\end{proof}
+
+\begin{corollary}[Spectral gap and torus-free filling comparison]
+\label{cor:torus-free-fill}
+Let $(G, a, \vartheta)$ be connected with surjective $\vartheta_G$.
+\begin{enumerate}
+\item For all $y \in \T^d$ (with or without loops),
+  \[
+  \frac{4\,d_{\T}(y, 0)^2}{|V|^2 M^2} \;\le\; \lambda_{\min}(\Delta_0^y) \;\le\; \frac{(2\pi)^2 Q_{\min}(y)}{|V|} \;\le\; \frac{(2\pi)^2 \norm{Q_{G,\vartheta}}_{\mathrm{op}}\, d_{\T}(y, 0)^2}{|V|},
+  \]
+  and consequently, for all $y \neq 0$,
+  \[
+  \frac{1}{2\pi \sqrt{\norm{Q_{G,\vartheta}}_{\mathrm{op}}}\,d_{\T}(y, 0)} \;\le\; \Fill_y^G(e_a) \;\le\; \frac{M|V|}{2\,d_{\T}(y, 0)}.
+  \]
+\item For all $y \in \T^d \setminus \{0\}$ (including with loops when comparing against $y' = 0$), the filling cost satisfies the torus-free comparison
+  \[
+  \frac{1}{\pi \sqrt{\norm{Q_{G,\vartheta}}_{\mathrm{op}}}\, M |V|\, d_{\mathrm{op}}([y], [0])} \;\le\; \Fill_y^G(e_a) \;\le\; \frac{\pi A M |V|}{d_{\mathrm{op}}([y], [0])}.
+  \]
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+For the upper bound on $\lambda_{\min}(\Delta_0^y)$ in~(1), the normalized test vector $|V|^{-1/2} e^{-2\pi i \varphi_\xi}$ from the proof of \Cref{prop:albanese-lower} has Rayleigh quotient at most $(2\pi)^2 Q_{\min}(y) / |V|$.
+For the lower bound, let $\psi \in \C^V$ be a unit eigenvector for $\lambda_{\min}(\Delta_0^y)$, and pick a vertex $v$ with $|\psi_v|^2 \ge 1/|V|$.
+For each non-tree edge $e_i$, form the closed walk from $v$ along $T$ to $s(e_i)$, across $e_i$, and back along $T$ to $v$.
+This walk has length $L_i \le 2|V| - 1$ and traverses each edge at most twice.
+Telescoping twisted differences along the walk and applying Cauchy--Schwarz gives $|1 - h_i(y)|^2 |\psi_v|^2 \le 2L_i \inner{\psi}{\Delta_0^y \psi} \le 4|V| \lambda_{\min}(\Delta_0^y)$.
+Thus $\lambda_{\min}(\Delta_0^y) \ge \max_i |1 - h_i(y)|^2 / (4|V|^2)$.
+Applying $4\norm{u}_{\R/\Z} \le |e^{2\pi i u} - 1|$ and $e_j = \sum_i m_{ji} \gamma_i$ proves $\lambda_{\min}(\Delta_0^y) \ge 4 d_{\T}(y,0)^2 / (|V|^2 M^2)$.
+The filling bounds in~(1) then follow from $\Fill_y^G(e_a) \le \lambda_{\min}(\Delta_0^y)^{-1/2}$ and \Cref{prop:albanese-lower}.
+
+For~(2), even if $G$ has loops, a loop column of $\partial_1^0$ is zero, so $d_{\mathrm{op}}([y],[0]) \ge |1 - h_e(y)|$ on every loop $e$ and the lower bound of \Cref{thm:dop-bilip}(1) still holds at $y' = 0$.
+Combining $2 d_{\T}(y,0)/(M|V|) \le d_{\mathrm{op}}([y],[0]) \le 2\pi A d_{\T}(y,0)$ with~(1) yields~(2).
+\end{proof}
+
+\begin{remark}[Novelty scope, loop no-go, and subdivision]
+Lower bounds on magnetic Laplacian eigenvalues in terms of cycle frustration appear in Lange--Liu--Peyerimhoff--Post~\cite{lange-liu-peyerimhoff-post}, and second-order band-bottom asymptotics in terms of the Albanese metric are classical~\cite{kotani-sunada-2000-albanese}.
+Our narrower contribution in \Cref{thm:dop-bilip,cor:torus-free-fill} is the explicit global bi-Lipschitz equivalence between $d_{\mathrm{op}}$ and $d_{\T}$, the computable inverse map, and the torus-free bound on $\Fill_y^G(e_a)$.
+
+Notice that the loopless assumption in \Cref{thm:dop-bilip} is sharp for two-point comparisons.
+On the bouquet $R_d$, each loop $e_j$ has a single nonzero entry $1 - e^{2\pi i y_j}$.
+Because $1 - e^{-2\pi i y_j} = -e^{-2\pi i y_j}(1 - e^{2\pi i y_j})$, choosing the edge phase $\psi_j = -e^{-2\pi i y_j}$ gives $d_{\mathrm{op}}([y], [y']) = 0$ whenever $y'_j = \pm y_j$ coordinatewise.
+Subdividing each loop of $R_d$ once adds $d$ vertices, yields a loopless graph with identical homology and Albanese form up to scaling, and immediately restores \Cref{thm:dop-bilip}.
+Similarly, edge labelling is essential: on two parallel edges of voltages $0$ and $1$, allowing column permutations identifies $y$ with $-y$.
+\end{remark}
+
+\subsection{Corrected small-character asymptotics and dipole limits}
+
+We now determine the exact small-character behavior of $\Fill_y^G(z)^2$ as $y \to 0$, resolving two discrepancies in earlier notes.
+
+\begin{theorem}[Small-character augmentation dichotomy]
+\label{thm:small-char}
+Assume $G = (V, E)$ is connected and $\vartheta_G$ is surjective, and fix a voltage cocycle $\alpha$.
+Let $\varepsilon(z) := \sum_{v \in V} z_v$ be the augmentation of $z \in \C^V$.
+For small lifts $\xi \in \R^d \setminus \{0\}$ near $0$:
+\begin{enumerate}
+\item The lowest eigenvalue of $\Delta_0^\xi$ satisfies
+  \[
+  \lambda_1(\Delta_0^\xi) = \frac{(2\pi)^2}{|V|}\,Q_{G,\vartheta}(\xi) + O(\abs{\xi}^4),
+  \]
+  and its unit eigenvector has the expansion $\psi_1(\xi) = |V|^{-1/2} e^{-2\pi i \varphi_\xi} + O(\abs{\xi}^2)$ up to phase, where $\varphi_\xi \colon V \to \R$ minimizes~\eqref{eq:albanese-form} with $\sum_v \varphi_\xi(v) = 0$.
+\item Consequently, there is \emph{no} $|V|^{-2}$ factor in the leading pole:
+  \[
+  \Fill_\xi^G(z)^2 = \frac{\abs{\varepsilon(z)}^2}{(2\pi)^2 Q_{G,\vartheta}(\xi)} + E(z, \xi),
+  \]
+  where the remainder satisfies $E(z, \xi) = O(\abs{\xi}^{-1})$ for general $z \in \C^V$, and improves to $E(z, \xi) = O(1)$ whenever $\overline{\varepsilon(z)} z \in \R^V$ (in particular, for every real $0$-chain $z \in \R^V$).
+  Unsquared, $\Fill_\xi^G(z) = \frac{\abs{\varepsilon(z)}}{2\pi \sqrt{Q_{G,\vartheta}(\xi)}} + O(1)$ holds for all $z \in \C^V$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+At $\xi = 0$, the untwisted Laplacian $\Delta_0^0$ has simple ground eigenvalue $0$ with unit eigenvector $|V|^{-1/2}\mathbf{1}_V$ and spectral gap $\lambda_2(\Delta_0^0) > 0$.
+Pass temporarily to the smooth real gauge $U_\xi = \operatorname{diag}(e^{-2\pi i \varphi_\xi(v)})$, which replaces each edge twist by $e^{2\pi i (\inner{\alpha(e)}{\xi} - \varphi_\xi(t(e)) + \varphi_\xi(s(e)))}$.
+Because $\varphi_\xi$ minimizes~\eqref{eq:albanese-form}, the first-order divergence of these harmonic edge differences vanishes at every vertex, so the first derivative of $U_\xi^* \Delta_0^\xi U_\xi$ at $\xi = 0$ annihilates $\mathbf{1}_V$.
+Second-order perturbation of the simple bottom eigenvalue gives $\lambda_1(\Delta_0^\xi) = \frac{(2\pi)^2}{|V|} Q_{G,\vartheta}(\xi) + O(\abs{\xi}^3)$, and evenness under $\xi \mapsto -\xi$ ($\Delta_0^{-\xi} = \overline{\Delta_0^\xi}$) removes the cubic term, leaving $O(\abs{\xi}^4)$.
+Likewise, the transformed ground eigenvector is $|V|^{-1/2}\mathbf{1}_V + O(\abs{\xi}^2)$, so $\psi_1(\xi) = |V|^{-1/2} e^{-2\pi i \varphi_\xi} + O(\abs{\xi}^2)$.
+
+Now expand the overlap $\inner{\psi_1(\xi)}{z}$:
+\[
+\inner{\psi_1(\xi)}{z} = \frac{1}{\sqrt{|V|}} \sum_{v \in V} \bigl(1 + 2\pi i \varphi_\xi(v) + O(\abs{\xi}^2)\bigr) z_v = \frac{\varepsilon(z) + 2\pi i \inner{\varphi_\xi}{z}}{\sqrt{|V|}} + O(\abs{\xi}^2 \norm{z}_2).
+\]
+Taking the squared modulus yields
+\[
+\abs{\inner{\psi_1(\xi)}{z}}^2 = \frac{\abs{\varepsilon(z)}^2}{|V|} - \frac{4\pi}{|V|} \operatorname{Im}\!\bigl(\overline{\varepsilon(z)} \inner{\varphi_\xi}{z}\bigr) + O(\abs{\xi}^2 \norm{z}_2^2).
+\]
+Because the remaining eigenvalues $\lambda_2(\Delta_0^\xi), \dots, \lambda_{|V|}(\Delta_0^\xi)$ remain bounded below by $\lambda_2(\Delta_0^0)/2$ near $\xi = 0$, the spectral decomposition of $(\Delta_0^\xi)^{-1}$ gives
+\[
+\Fill_\xi^G(z)^2 = \frac{\abs{\inner{\psi_1(\xi)}{z}}^2}{\lambda_1(\Delta_0^\xi)} + O(\norm{z}_2^2).
+\]
+Dividing numerator and denominator by $|V|^{-1}$ cancels $|V|$ completely.
+If $\overline{\varepsilon(z)} z \in \R^V$, then $\operatorname{Im}(\overline{\varepsilon(z)} \inner{\varphi_\xi}{z}) = 0$ because $\varphi_\xi$ is real-valued, so the $O(\abs{\xi}^{-1})$ cross-term vanishes and $E(z, \xi) = O(1)$.
+\end{proof}
+
+\begin{example}[Absence of $|V|^2$ and complex $O(\norm{y}^{-1})$ pole]
+\label{ex:asymp-counter}
+On the $n$-cycle $C_n$ with one edge of voltage $1$, $Q_{C_n, \vartheta}(\xi) = \xi^2 / n$, while direct computation gives $\Fill_\xi^{C_n}(e_a)^2 \sim n / ((2\pi)^2 \xi^2) = ((2\pi)^2 Q_{C_n,\vartheta}(\xi))^{-1}$.
+Similarly, on the two-vertex barbell (loops of voltages $\mathbf{e}_1, \mathbf{e}_2$ at $a, b$ joined by a voltage-$0$ bridge), $\Fill_y(e_a)^2 = (1 + \beta_2)/(\beta_1 + \beta_2 + \beta_1\beta_2) \to ((2\pi)^2 \abs{y}^2)^{-1}$, four times larger than a formula carrying $|V|^2$ in the denominator; see \Cref{fig:duality-albanese}.
+For the complex pole, on $C_2$ ($0 \to 1$ voltage $0$, $1 \to 0$ voltage $1$) with $z = e_0 + i e_1$ ($\varepsilon(z) = 1 + i$), we have $\Fill_\xi^{C_2}(z)^2 = \frac{1}{\pi^2\xi^2} + \frac{1}{\pi\xi} + O(1)$.
+\end{example}
+
+\begin{figure}[htbp]
+\centering
+\input{figures/p1_duality_albanese.tex}
+\caption{Left: Thomson--Dirichlet duality and the bi-Lipschitz operator gauge bridge of \Cref{thm:green-duality,thm:dop-bilip}. Right: Numerical verification of the global Albanese bound $(2\pi)^2 Q_{\min}(t\xi)\Fill_{t\xi}^G(e_a)^2 \ge 1$ on $C_3$, the two-vertex barbell, and the theta graph, confirming cancellation of $|V|$.}
+\label{fig:duality-albanese}
+\end{figure}
+
+When $\varepsilon(z) = 0$, the leading pole vanishes and $\Fill_{t\xi}^G(z)$ stays bounded as $t \to 0$, yet it generally fails to converge to the untwisted effective resistance $\Reff(z) := \inner{z}{(\Delta_0^0)^+ z}$.
+
+\begin{proposition}[Raywise dipole limit]
+\label{prop:dipole-limit}
+Let $\varepsilon(z) = 0$ and fix a unit direction $\xi \in \R^d \setminus \{0\}$.
+As $t \to 0^+$,
+\[
+\lim_{t \to 0^+} \Fill_{t\xi}^G(z)^2 = \Reff(z) + \frac{\abs{\inner{z}{\varphi_\xi}}^2}{Q_{G,\vartheta}(\xi)},
+\]
+where $\varphi_\xi$ minimizes~\eqref{eq:albanese-form}.
+In general, this limit can depend on both the direction $\xi$ (for $d \ge 2$) and the chosen voltage cocycle $\alpha$; the extra term vanishes for every $\xi$ only when $\inner{z}{\varphi_\xi} = 0$ identically (for instance, in a harmonic voltage gauge where $\varphi_\xi = 0$).
+\end{proposition}
+
+\begin{proof}
+Because $\varepsilon(z) = 0$, the proof of \Cref{thm:small-char} gives $\abs{\inner{\psi_1(t\xi)}{z}}^2 = t^2 \frac{(2\pi)^2 \abs{\inner{\varphi_\xi}{z}}^2}{|V|} + O(t^3)$.
+Dividing by $\lambda_1(t\xi) = t^2 \frac{(2\pi)^2 Q_{G,\vartheta}(\xi)}{|V|} + O(t^4)$ gives $\abs{\inner{\varphi_\xi}{z}}^2 / Q_{G,\vartheta}(\xi)$.
+Meanwhile, the orthogonal projection $z - \inner{\psi_1(t\xi)}{z}\psi_1(t\xi)$ converges to $z$, and $(\Delta_0^{t\xi})|_{(\psi_1)^\perp}^{-1}$ converges to $(\Delta_0^0)^+$.
+Adding the two orthogonal parts proves the limit.
+\end{proof}
+
+\begin{example}[Gauge and direction dependence of dipoles]
+\label{ex:dipole}
+On the two-vertex, two-edge graph $a \to b$ with voltages $0, 1$ ($d = 1$), $\Reff(e_a - e_b) = 1/2$, yet $\Fill_y(e_a - e_b)^2 = 1$ for every $y \neq 0$.
+Shifting the gauge by $\phi(a) = 0$, $\phi(b) = -1$ changes the voltages to $(1, 2)$ and shifts the limit from $1$ to $5$, while $\Fill_y(e_a)$ stays invariant.
+For $d = 2$, on the wedge $C_3 \vee C_4$ at vertex $0$ with dipole $z = e_1 - e_4$, $\Reff(z) = 5/3 \approx 1.6667$, whereas along rays $\xi = (\cos\theta, \sin\theta)$ with $\theta \in \{0, 0.7, 1.3\}$ the limits are $2.0000$, $1.6818$, and $2.2689$ (\Cref{fig:dipole-symmetry}).
+\end{example}
+
+\begin{figure}[htbp]
+\centering
+\input{figures/p1_dipole_symmetry.tex}
+\caption{Left: Raywise dipole limits of $\Fill_{t\xi}^G(e_1 - e_4)^2$ on $C_3 \vee C_4$ along three directions $\theta \in \{0, 0.7, 1.3\}$, each strictly exceeding $\Reff = 5/3$. Right: Separation $\Aut_{\mathrm{Fill}} \subsetneq W_{G,\vartheta}$ on the $7$-edge bouquet, where $Q$ is $B_2$-symmetric yet $(1/2, 0)$ and $(0, 1/2)$ have distinct exact filling costs.}
+\label{fig:dipole-symmetry}
+\end{figure}
+
+%=============================================================================
+\section{Marking Quotients, Inverse Rigidity, and Inclusion Filtrations}
+\label{sec:rigidity}
+%=============================================================================
+
+\subsection{Impossibility of continuous \texorpdfstring{$\GL_d(\Z)$}{GL\_d(Z)}-invariant pseudometrics}
+
+When changing a basis of $\Z^d$ by a matrix $A \in \GL_d(\Z)$, the character torus transforms via $y \mapsto A^{-T} y$.
+One might ask whether a continuous metric on $\T^d$ can remain invariant under all of $\GL_d(\Z)$.
+For $d = 1$, $\GL_1(\Z) = \{\pm 1\}$ is finite and preserves $d_{\T}$.
+For $d \ge 2$, this is impossible.
+
+\begin{theorem}[$\GL_d(\Z)$ continuous pseudometric no-go]
+\label{thm:gldz-nogo}
+For every $d \ge 2$, there is no nonzero continuous $\SL_d(\Z)$-invariant (hence no $\GL_d(\Z)$-invariant) pseudometric $\rho$ on $\T^d$.
+\end{theorem}
+
+\begin{proof}[First proof (Fourier analysis)]
+Let $\rho$ be a continuous $\SL_d(\Z)$-invariant pseudometric on $\T^d$, and put $u(x) := \rho(x, 0)$.
+Because $\SL_d(\Z)$ fixes $0$, $u$ is continuous and invariant under $x \mapsto A^{-T} x$ for all $A \in \SL_d(\Z)$.
+Consequently, for every Fourier index $k \in \Z^d$, the Fourier coefficient $\widehat{u}(k) = \int_{\T^d} u(x) e^{-2\pi i \inner{k}{x}}\,dx$ is constant on the $\SL_d(\Z)$-orbit $\{A k : A \in \SL_d(\Z)\}$.
+Every nonzero $k \in \Z^d$ has an infinite $\SL_d(\Z)$-orbit for $d \ge 2$ (take transvections $k + m k_j \mathbf{e}_i$ with $i \neq j$ and $k_j \neq 0$).
+Since $u \in L^2(\T^d)$, Bessel's inequality forces $\widehat{u}(k) = 0$ for every $k \neq 0$.
+Because $u$ is continuous, $u$ is constant, so $u(x) = u(0) = 0$ for all $x \in \T^d$.
+By the triangle inequality, $0 \le \rho(x, y) \le \rho(x, 0) + \rho(0, y) = 0$ for all $x, y \in \T^d$.
+\end{proof}
+
+\begin{proof}[Second proof (hyperbolic toral splitting)]
+Let $A_d \in \GL_d(\Z)$ be the companion matrix of $P_d(t) = t^d - t - 1$.
+No root of $P_d$ lies on the unit circle: if $|z| = 1$ and $z^d = z + 1$, then $|z + 1| = 1$ forces $z = e^{\pm 2\pi i/3}$, which yields $e^{\pm 2\pi i d/3} = e^{\pm i\pi/3}$, or $2d \equiv 1 \pmod 6$, impossible for $d \in \Z$.
+Set $B := (A_d^{-T})^2 \in \SL_d(\Z)$.
+Then $\R^d = E^s \oplus E^u$ splits into contracting and expanding subspaces of $B$, so $B^n v_s \to 0$ and $B^{-n} v_u \to 0$ as $n \to \infty$ for $v_s \in E^s$ and $v_u \in E^u$.
+Given $x, y \in \T^d$, lift $y - x$ to $v = v_s + v_u \in \R^d$.
+By compactness of $\T^d$, $\rho$ is uniformly continuous, so $\sup_{w \in \T^d} \rho(w, w + \delta) \to 0$ as $\delta \to 0$.
+Using $B$-invariance, $\rho(x, x + v_s) = \lim_{n\to\infty} \rho(B^n x, B^n x + B^n v_s) = 0$, and similarly $\rho(x + v_s, y) = \lim_{n\to\infty} \rho(B^{-n}(x + v_s), B^{-n}(x + v_s) + B^{-n} v_u) = 0$.
+Thus $\rho(x, y) = 0$.
+\end{proof}
+
+Notice that continuity is strictly needed: the discrete metric $\mathbf{1}_{x \neq y}$ is $\GL_d(\Z)$-invariant.
+
+\subsection{The finite Albanese orbifold and exact symmetry separation}
+
+Let $W_{G,\vartheta} := \{ A \in \GL_d(\Z) : Q_{G,\vartheta}(A^T \xi) = Q_{G,\vartheta}(\xi) \text{ for all } \xi \in \R^d \}$ be the integral isometry group of $Q_{G,\vartheta}$ (acting on $\T^d$ by $y \mapsto A^{-T} y$, equivalently $A \in \Aut(\Z^d, Q_{G,\vartheta})$ in dual coordinates).
+Let $\Aut_{\mathrm{Fill}}(G, a, \vartheta) := \{ A \in \GL_d(\Z) : \Fill_{A^{-T} y}^G(e_a) = \Fill_y^G(e_a) \text{ for all } y \in \T^d \}$ be the exact filling symmetry group.
+
+\begin{proposition}[Finite Albanese orbifold and symmetry hierarchy]
+\label{prop:w-orbifold}
+Assume $G$ is connected and $\vartheta_G$ is surjective.
+\begin{enumerate}
+\item The group $W_{G,\vartheta}$ is finite, and the quotient $(\T^d / W_{G,\vartheta}, \bar{d}_{Q_{G,\vartheta}})$, where $d_{Q_{G,\vartheta}}$ is the flat metric induced by $Q_{G,\vartheta}$ on $\T^d$ and $\bar{d}_{Q_{G,\vartheta}}([y],[y']) := \min_{A \in W_{G,\vartheta}} d_{Q_{G,\vartheta}}(y, A^{-T} y')$, is a compact flat metric orbifold.
+\item We have the subgroup chain
+  \[
+  \im\bigl(\Aut(G, a, \vartheta) \to \GL_d(\Z)\bigr) \;\le\; \Aut_{\mathrm{Fill}}(G, a, \vartheta) \;\le\; W_{G,\vartheta},
+  \]
+  where $\Aut(G, a, \vartheta)$ consists of graph automorphisms fixing $a$ that induce a $\GL_d(\Z)$-automorphism on $\Z^d$ via $\vartheta_G$.
+  In addition, $-I_d \in \Aut_{\mathrm{Fill}}(G, a, \vartheta)$ always holds.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Because $Q_{G,\vartheta}$ is positive definite, the orthogonal group $O(Q_{G,\vartheta})$ is compact, and $W_{G,\vartheta} = \GL_d(\Z) \cap O(Q_{G,\vartheta})$ is discrete and closed in $O(Q_{G,\vartheta})$, hence finite.
+Thus $\bar{d}_{Q_{G,\vartheta}}$ is a compact metric on $\T^d / W_{G,\vartheta}$.
+For~(2), any graph automorphism fixing $a$ permutes the orthonormal edge and vertex bases while preserving $a$, so it preserves $\Fill_y^G(e_a)$ after transporting characters via $\vartheta_G$.
+If $A \in \Aut_{\mathrm{Fill}}(G, a, \vartheta)$, then by \Cref{thm:small-char} we have $(2\pi)^2 Q_{G,\vartheta}(A^{-T}\xi) = \lim_{t \to 0} t^{-2} \Fill_{t A^{-T}\xi}^G(e_a)^{-2} = \lim_{t \to 0} t^{-2} \Fill_{t\xi}^G(e_a)^{-2} = (2\pi)^2 Q_{G,\vartheta}(\xi)$, so $A^{-1} \in W_{G,\vartheta}$ and hence $A \in W_{G,\vartheta}$.
+Finally, $\Delta_0^{-y} = \overline{\Delta_0^y}$ gives $\Fill_{-y}^G(e_a) = \Fill_y^G(e_a)$ for real $e_a$.
+\end{proof}
+
+\begin{example}[Strict separation $\Aut_{\mathrm{Fill}} \subsetneq W_{G,\vartheta}$]
+\label{ex:w-separation}
+Let $d = 2$ and let $G$ be the $1$-vertex bouquet of $7$ loops with voltages $(1,0)$, $(2,0)$, and five copies of $(0,1)$.
+Then $\vartheta_G$ is surjective and $Q_{G,\vartheta}(\xi_1, \xi_2) = (1^2 + 2^2)\xi_1^2 + 5\xi_2^2 = 5(\xi_1^2 + \xi_2^2)$, so $W_{G,\vartheta} = B_2$ includes the coordinate swap $(x_1, x_2) \mapsto (x_2, x_1)$.
+However, at $y = (1/2, 0)$ and $y' = (0, 1/2)$,
+\[
+\Fill_y^G(e_a)^{-2} = |e^{\pi i} - 1|^2 + |e^{2\pi i} - 1|^2 = 4 \;\neq\; 20 = 5 |e^{\pi i} - 1|^2 = \Fill_{y'}^G(e_a)^{-2},
+\]
+so the swap does not lie in $\Aut_{\mathrm{Fill}}(G, a, \vartheta)$ (\Cref{fig:dipole-symmetry}).
+The same separation holds for loopless graphs: attach two $3$-cycles to $a$ with voltages $(1,0)$ and $(0,1)$, inserting a voltage-$0$ bridge between $a$ and the second triangle.
+Here $Q(\xi) = (\xi_1^2 + \xi_2^2)/3$ is swap-symmetric, yet $\Fill_{(0.21, 0.05)}^G(e_a)^2 \approx 1.8780$ while $\Fill_{(0.05, 0.21)}^G(e_a)^2 \approx 2.7296$.
+Thus $W_{G,\vartheta}$ preserves the leading Albanese form and the asymptotic recurrence locus $\bigcup_{C>0} \mathcal{R}_{\alpha,C}^G$, whereas exact finite-scale values are invariant only under $\Aut_{\mathrm{Fill}}(G, a, \vartheta)$.
+\end{example}
+
+\subsection{Scalar-profile rigidity and torsion isospectrality}
+
+We now ask when the infinite scalar profile $\bigl(\Fill_{q,x}^G(e_a)\bigr)_{q \ge 1}$ determines $x \in \T^d$.
+
+\begin{theorem}[Chebyshev--Newton exact $B_d$-rigidity on $R_d$]
+\label{thm:chebyshev-newton}
+On the bouquet $R_d$, the first $d$ filling values $\bigl(\Fill_{q,x}^{R_d}(e_a)\bigr)_{q=1}^d$ uniquely determine $x \in \T^d$ modulo the hyperoctahedral group $B_d = \{\pm 1\}^d \rtimes S_d$, and hence determine the entire infinite profile $\bigl(\Fill_{q,x}^{R_d}(e_a)\bigr)_{q \ge 1}$.
+Conversely, $d$ scales are necessary when $d \ge 2$, and the map $x \mapsto (b_1(x), \dots, b_d(x))$ is a topological embedding of $\T^d / B_d$ into $\R^d$ that is \emph{not} bi-Lipschitz.
+\end{theorem}
+
+\begin{proof}
+Put $c_j := \cos(2\pi x_j)$ for $j = 1, \dots, d$.
+Since $|e^{2\pi i q x_j} - 1|^2 = 2 - 2\cos(2\pi q x_j) = 2 - 2T_q(c_j)$, where $T_q$ is the Chebyshev polynomial of the first kind, the values $b_q(x)^2 = \Fill_{q,x}^{R_d}(e_a)^{-2}$ determine $S_q := \sum_{j=1}^d T_q(c_j) = d - \frac{1}{2}b_q(x)^2$ for $1 \le q \le d$.
+Because $T_q$ has degree $q$ and leading coefficient $2^{q-1} \neq 0$, knowing $S_0 = d$ and $S_1, \dots, S_d$ recovers the Newton power sums $p_q := \sum_{j=1}^d c_j^q$ for $1 \le q \le d$ by triangular substitution.
+Newton's identities over $\Q$ then recover the elementary symmetric polynomials $e_1, \dots, e_d$ of $\{c_1, \dots, c_d\}$, and hence the unordered multiset $\{c_1, \dots, c_d\}$ as roots of $\prod_{j=1}^d (X - c_j)$.
+Because $\cos(2\pi x_j) = \cos(2\pi x'_j)$ on $\T^1$ holds if and only if $x_j \equiv \pm x'_j \pmod 1$, the multiset $\{c_j\}$ determines $x$ modulo $B_d$, and every $b_q$ is $B_d$-invariant.
+
+For $d = 2$, $x = (0.1, 0.3)$ and $x' = (0.05, \arccos(\cos(0.2\pi) + \cos(0.6\pi) - \cos(0.1\pi))/(2\pi))$ have identical $b_1$ yet distinct $b_2$, so $d$ scales are necessary.
+To see that the embedding fails to be bi-Lipschitz, compare $x = (\varepsilon, \varepsilon)$ and $y = (\sqrt{2}\varepsilon, 0)$ as $\varepsilon \to 0^+$.
+Their $B_2$-orbit distance is $\asymp \varepsilon$, whereas $\cos(2\pi q \varepsilon)$ matches $\cos(2\pi q \sqrt{2}\varepsilon)$ up to order $\varepsilon^2$: specifically, $|b_q(x)^2 - b_q(y)^2| = O(\varepsilon^4)$ and $|b_q(x) - b_q(y)| = O(\varepsilon^3)$ for every fixed $q$.
+\end{proof}
+
+\begin{theorem}[General-graph Kirchhoff rigidity and torsion isospectrality]
+\label{thm:kirchhoff-rigidity}
+Assume $G = (V, E)$ is connected and $\vartheta_G$ is surjective.
+Write $t_j = e^{2\pi i x_j}$, and let $\mathcal{S}_P, \mathcal{S}_D \subset \Z^d$ be the Fourier supports of $P_G(t) = \det \Delta_0^x$ and $D_{G,a}(t) = \det \Delta_0^{(a)}(x)$.
+\begin{enumerate}
+\item \emph{(Finite-scale termination.)} Put $R := 2|\mathcal{S}_P|\,|\mathcal{S}_D|$.
+  For any $x, y \in \T^d$, if $\Fill_{q,x}^G(e_a) = \Fill_{q,y}^G(e_a)$ (including $+\infty$) for $1 \le q \le R - 1$, then $\Fill_{q,x}^G(e_a) = \Fill_{q,y}^G(e_a)$ for all $q \ge 1$.
+\item \emph{(Kronecker-generic Weyl rigidity.)} Suppose $x \in \T^d$ is Kronecker-generic ($1, x_1, \dots, x_d$ are $\Q$-linearly independent).
+  If $\Fill_{q,x}^G(e_a) = \Fill_{q,y}^G(e_a)$ for all $q \ge 1$, then there exists $A \in \Aut_{\mathrm{Fill}}(G, a, \vartheta) \le W_{G,\vartheta}$ such that $y = A^{-T} x$.
+\item \emph{(Torsion isospectrality counterexample.)} For non-generic $x$, points in distinct $\GL_d(\Z)$-orbits can share the exact infinite filling profile.
+  On the $1$-vertex, $2$-loop bouquet with $d = 1$ and voltages $\alpha = (1, 2)$, the points $x = 1/5$ and $y = 2/5$ lie in distinct $\{\pm 1\}$-orbits yet satisfy $\Fill_{q, 1/5}^G(e_a) = \Fill_{q, 2/5}^G(e_a)$ for every $q \ge 1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(1), by \Cref{thm:green-duality}, Cramer's rule, and \Cref{prop:invertibility-locus}, we have $D_{G,a}(t^q) > 0$ everywhere (see also \Cref{lem:grounded-pos} below) and $\Fill_{q,x}^G(e_a)^{-2} = P_G(t_x^q)/D_{G,a}(t_x^q)$ for every $q \ge 1$, where $0$ corresponds to $\Fill = +\infty$.
+Cross-multiplying the equality at scale $q$ yields
+\[
+\Delta(q) := P_G(t_x^q) D_{G,a}(t_y^q) - P_G(t_y^q) D_{G,a}(t_x^q) = \sum_{r=1}^{R'} c_r z_r^q,
+\]
+where $z_1, \dots, z_{R'}$ are the distinct unimodular frequencies appearing in the expansion, with $R' \le 2|\mathcal{S}_P|\,|\mathcal{S}_D| = R$.
+Because $P_G(1) = 0$, we automatically have $\Delta(0) = 0$.
+If $\Delta(q) = 0$ also holds for $q = 1, \dots, R - 1$, then $\Delta(q) = 0$ for $R' \le R$ consecutive integers $0, 1, \dots, R'-1$.
+Invertibility of the $R' \times R'$ Vandermonde matrix $(z_r^q)$ forces $c_r = 0$ for all $r$, so $\Delta(q) = 0$ for all $q \ge 1$.
+
+For~(2), let $H := \overline{\{(qx, qy) : q \in \Z\}} \le \T^d \times \T^d$ be the closed subgroup generated by $(x, y)$.
+Put $f_1(z) := \Fill_{1, z}^G(e_a)^{-2}$, which is continuous on $\T^d$ and vanishes solely at $z = 0$ by \Cref{prop:invertibility-locus}.
+By continuity and symmetry $f_1(-z) = f_1(z)$, $f_1(u) = f_1(v)$ holds for every $(u, v) \in H$.
+Because $x$ is Kronecker-generic, the projection $\pi_1(H) = \T^d$ is surjective.
+Moreover, if $(0, v) \in H$, then $f_1(v) = f_1(0) = 0$, forcing $v = 0$; similarly $(u, 0) \in H$ forces $u = 0$.
+Thus $H$ is the graph of a continuous group automorphism of $\T^d$, which by Pontryagin duality is given by $v = A^{-T} u$ for some $A \in \GL_d(\Z)$.
+Then $y = A^{-T} x$, and since $\pi_1(H) = \T^d$, $f_1(A^{-T} u) = f_1(u)$ holds for all $u \in \T^d$, proving $A \in \Aut_{\mathrm{Fill}}(G, a, \vartheta)$.
+
+For~(3), when $5 \mid q$, both $q/5$ and $2q/5$ vanish in $\T^1$ so both filling costs equal $+\infty$.
+When $5 \nmid q$, the unordered pair $\{q/5, 2q/5\} \pmod 1$ equals $\{\pm 1/5, \pm 2/5\} \pmod 1$ up to sign, so $|e^{2\pi i q/5} - 1|^2 + |e^{4\pi i q/5} - 1|^2 = |e^{2\pi i (2q)/5} - 1|^2 + |e^{4\pi i (2q)/5} - 1|^2$.
+Yet $2/5 \not\equiv \pm 1/5 \pmod 1$, so $1/5$ and $2/5$ lie in distinct $\GL_1(\Z)$-orbits.
+\end{proof}
+
+\subsection{Unweighted inclusion-filtration no-go and positive realizations}
+
+In the legacy \emph{Foundations} draft, filling thresholds were modelled by unweighted cellular inclusion filtrations $K_1 \subseteq K_2 \subseteq \cdots \subseteq K$.
+In the legacy \emph{Arithmetic} draft, scales were linked by reverse-divisibility chain maps $T_{q,k} \colon C_1(R_d; \mathcal{L}_{qx}^\vee) \to C_1(R_d; \mathcal{L}_{(q/k)x}^\vee)$ multiplying coordinate $j$ by $S_k(e^{2\pi i (q/k)x_j}) = \sum_{r=0}^{k-1} e^{2\pi i r (q/k) x_j}$.
+We now prove that unweighted inclusion filtrations cannot reproduce the arithmetic filling family, and we exhibit two exact alternatives.
+
+\begin{theorem}[Three-part unweighted inclusion-filtration no-go]
+\label{thm:nogo-inclusion}
+Let $(G, a, \vartheta)$ be connected with $\vartheta_G$ surjective.
+\begin{enumerate}
+\item \emph{(Finite-complex cardinality bound.)} Any family of subcomplexes $\{K_q \subseteq K\}_{q \ge 1}$ of a fixed finite CW complex $K$ with a fixed local system $\mathcal{L}$ takes at most $2^{|K|}$ distinct values of $\Fill^{K_q}(z)$.
+  By contrast, for every non-torsion $x \in \T^d$, Dirichlet's theorem implies $\sup_{q \ge 1} \Fill_{q,x}^G(e_a) = +\infty$ with infinitely many distinct finite values.
+\item \emph{(Monotonicity obstruction at torsion.)} Along the linear order $\N_{\le}$, any inclusion filtration $K_1 \subseteq K_2 \subseteq \cdots$ makes $\Fill^{K_q}(z)$ non-increasing in $q$.
+  Yet for every torsion parameter $x \neq 0$ of exact order $q_0 \ge 2$, $\Fill_{1,x}^G(e_a) < \infty$ whereas $\Fill_{q_0,x}^G(e_a) = +\infty$.
+\item \emph{(Non-injectivity of reverse divisibility.)} Along the reverse-divisibility preorder $\N_{\mid}^{\mathrm{op}}$ on $R_2$ at $x = (1/2, 1/3)$, the map $T_{2,1}$ is not injective on feasible fillers: $S_2(e^{\pi i}) = 0$ annihilates the first coordinate while the second coordinate fills $e_a$, mapping distinct scale-$2$ fillers to the same scale-$1$ filler.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(1) holds because $K$ has at most $2^{|K|}$ subsets, whereas if $qx$ is non-torsion, \Cref{cor:torus-free-fill}(1) gives $\Fill_{q,x}^G(e_a) \asymp d_{\T}(qx, 0)^{-1}$, which accumulates at $+\infty$ along infinitely many $q$ by Dirichlet's approximation theorem.
+Part~(2) holds because enlarging a subcomplex only enlarges the set of feasible fillers, making the minimum norm non-increasing; yet $\Delta_0^{q_0 x} = \Delta_0^0$ is singular at the torsion order $q_0$ while $\Delta_0^x$ is invertible by \Cref{prop:invertibility-locus}.
+For~(3), at $x = (1/2, 1/3)$, we have $v_2(x) = (0, e^{4\pi i/3} - 1)$ and $v_1(x) = (-2, e^{2\pi i/3} - 1)$, while $S_2(e^{\pi i}) = 1 + e^{\pi i} = 0$ and $S_2(e^{2\pi i/3}) \neq 0$.
+Thus $c_a = (1, (e^{4\pi i/3}-1)^{-1})$ and $c_b = (2, (e^{4\pi i/3}-1)^{-1})$ are distinct scale-$2$ fillers of $e_a$ with identical image $T_{2,1}(c_a) = T_{2,1}(c_b)$ filling $e_a$ at scale $1$.
+\end{proof}
+
+\begin{theorem}[Positive filtration realizations and additive interleaving]
+\label{thm:positive-filtrations}
+Let $(G, a, \vartheta)$ be connected with $\vartheta_G$ surjective.
+\begin{enumerate}
+\item \emph{(Spanning-tree cellular inclusion filtration.)} Fix a spanning tree $T \subseteq E$ in the gauge $\alpha|_T = 0$ and a parameter $y \in \T^d$.
+  Define an unweighted cellular filtration $\{G_\lambda\}_{\lambda \ge 0}$ by setting $G_0 := T$ and attaching each non-tree edge $e \in E \setminus T$ at threshold $\tau_y(e) := \abs{e^{2\pi i \inner{\beta_T(e)}{y}} - 1}^{-1} \in (0, +\infty]$.
+  Then $G_\lambda$ is connected for all $\lambda \ge 0$, and the homology class $[e_a] \in H_0(G_\lambda; \mathcal{L}_y^\vee)$ dies at the exact persistence death time
+  \[
+  d_y^T(e_a) = \left(\max_{e \in E \setminus T} \abs{e^{2\pi i \inner{\beta_T(e)}{y}} - 1}\right)^{-1}.
+  \]
+  Moreover, $d_y^T(e_a)$ is globally bi-Lipschitz equivalent to $\Fill_y^G(e_a)$ across $\T^d \setminus \{0\}$, and equals the exact $\ell^1$-filling cost on $R_d$.
+\item \emph{(Exact $\ell^2$ mapping-cylinder realization.)} For fixed $y \in \T^d$, filtering the normed mapping cone of $\partial_1^y \colon \C^E \to \C^V$ by Euclidean balls $B_\lambda = \{c \in \C^E : \norm{c}_2 \le \lambda\}$ yields a filtered vector space whose birth-to-death threshold of $[e_a]$ equals $\Fill_y^G(e_a)$ identically.
+\item \emph{(Additive interleaving of support diagrams.)} Over the product preorder $\mathcal{P} = \N_{\mid}^{\mathrm{op}} \times [0, \infty)$ with shift functor $S_\epsilon(q, \lambda) = (q, \lambda + \epsilon)$ (in the sense of generalized persistence~\cite{bubenik-desilva-scott}), define the $q$-weighted support diagram $\mathcal{S}_x(q, \lambda)$ to be $\C$ if $\{c \in \C^E : \partial_1^{qx} c = e_a,\, q\norm{c}_2 \le \lambda\}$ is nonempty, and $0$ otherwise.
+  Then the additive interleaving distance between $\mathcal{S}_x$ and $\mathcal{S}_{x'}$ is
+  \[
+  d_I(\mathcal{S}_x, \mathcal{S}_{x'}) = \sup_{q \ge 1} \abs{q\Fill_{q,x}^G(e_a) - q\Fill_{q,x'}^G(e_a)},
+  \]
+  taking $|\infty - \infty| = 0$ and $|\infty - r| = \infty$ for finite $r$.
+  This formula gives a lower bound on the interleaving distance of the full convex-set feasible diagrams.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+In~(1), because $T$ is connected and $\alpha|_T = 0$, every vertex in $G_\lambda$ is homologous in $H_0(G_\lambda; \mathcal{L}_y^\vee)$ to $e_a$, and $[e_a] = 0$ holds if and only if $G_\lambda$ contains at least one non-tree edge $e$ with $\operatorname{hol}_y(e) \neq 1$.
+That happens precisely for $\lambda \ge \min_{e \in E \setminus T} \tau_y(e) = d_y^T(e_a)$.
+Using $\max_i |1 - h_i| \le \bigl(\sum_i |1 - h_i|^2\bigr)^{1/2} \le \sqrt{b} \max_i |1 - h_i|$ and the proof of \Cref{thm:a1-bounds}, $d_y^T(e_a)$ is globally bi-Lipschitz to $\Fill_y^G(e_a)$.
+On $R_d$, H\"older duality gives $\min\{\norm{c}_1 : \partial_1^y c = e_a\} = (\max_j |e^{2\pi i y_j} - 1|)^{-1} = d_y^T(e_a)$.
+
+Part~(2) is immediate because $e_a \in \partial_1^y(B_\lambda)$ holds if and only if $\lambda \ge \Fill_y^G(e_a)$ (since the infimum is attained on the compact ball).
+For~(3), an $\epsilon$-interleaving between support diagrams $\mathcal{S}_x$ and $\mathcal{S}_{x'}$ over $\mathcal{P}$ exists if and only if $\mathcal{S}_x(q, \lambda) \le \mathcal{S}_{x'}(q, \lambda + \epsilon)$ and symmetrically for all $(q, \lambda)$, which holds if and only if $\epsilon \ge |q\Fill_{q,x}^G(e_a) - q\Fill_{q,x'}^G(e_a)|$ for every $q \ge 1$ (with torsion versus non-torsion parameters having infinite distance because one profile takes $+\infty$ while the other stays finite).
+Any interleaving of the full convex-set diagrams induces an interleaving of their support indicators, so $d_I(\mathcal{S}_x, \mathcal{S}_{x'})$ is a lower bound.
+\end{proof}
+
+%=============================================================================
+\section{Hermitian Deck-Response Unification}
+\label{sec:deck}
+%=============================================================================
+
+We now show how the response-module framework of the legacy \emph{Minimal Response} draft unifies with degree-zero twisted filling once the Hermitian cochain norm is retained.
+
+\subsection{Equivariant collapse and Laplacian no-go}
+
+Let $\Bbbk$ be any ring, let $H, T, S$ be $\Bbbk$-modules, let $\delta \colon T \to H$ and $\iota_0 \colon S \to T$ be $\Bbbk$-linear maps, and let $\{G_i\}_{i \in I} \subseteq \End_{\Bbbk}(H)$ be a family of endomorphisms.
+Following the \emph{Minimal Response} construction, let $\Nex(G, \sigma) := \bigcap \{ N \le H : \im(\sigma) \le N \text{ and } G_i(N) \le N \text{ for all } i \in I \}$ be the minimal $G$-invariant submodule containing $\im(\sigma)$.
+
+\begin{theorem}[Equivariant collapse]
+\label{thm:equivariant-collapse}
+Suppose that there exist endomorphisms $\{g_i\}_{i \in I} \subseteq \End_{\Bbbk}(T)$ satisfying $G_i \circ \delta = \delta \circ g_i$ for all $i \in I$.
+Then for every seed map $\iota_0 \colon S \to T$,
+\[
+\Nex(G, \delta \circ \iota_0) = \delta\bigl(\Nex(g, \iota_0)\bigr).
+\]
+In particular, if $S = T$ and $\iota_0 = \id_T$, then $\Nex(G, \delta) = \im(\delta)$; and if every $g_i$ fixes $\iota_0$ (so $G_i \circ \sigma = \sigma$ for $\sigma = \delta \circ \iota_0$), then $\Nex(G, \sigma) = \im(\sigma)$.
+\end{theorem}
+
+\begin{proof}
+Set $M := \delta(\Nex(g, \iota_0))$.
+Because $\im(\iota_0) \le \Nex(g, \iota_0)$, we have $\im(\delta \circ \iota_0) \le M$.
+For any $w \in \Nex(g, \iota_0)$, $G_i(\delta(w)) = \delta(g_i(w)) \in M$, so $M$ is $G$-invariant and $\Nex(G, \delta \circ \iota_0) \le M$.
+Conversely, $\delta^{-1}(\Nex(G, \delta \circ \iota_0))$ contains $\im(\iota_0)$ and is $g$-invariant because $G_i(\delta(w)) = \delta(g_i(w))$ forces $g_i(w) \in \delta^{-1}(\Nex(G, \delta \circ \iota_0))$ whenever $\delta(w) \in \Nex(G, \delta \circ \iota_0)$.
+Thus $\Nex(g, \iota_0) \le \delta^{-1}(\Nex(G, \delta \circ \iota_0))$, proving $M \le \Nex(G, \delta \circ \iota_0)$.
+The special cases follow from $\Nex(g, \id_T) = T$ and $\Nex(\{\id_T\}, \sigma) = \im(\sigma)$.
+\end{proof}
+
+This elementary theorem explains why natural based symmetries produce no growth.
+If $\sigma \colon (G, a) \to (G, a)$ is a based graph automorphism preserving $\mathcal{L}_y^\vee$ (which for generic $y$ forces $\sigma$ to act trivially on $\Z^d$), then $\sigma^*$ induces a morphism of the short exact sequence of twisted cochains, intertwining the connecting map $\delta_y \colon H^0(\{a\}; \mathcal{L}_y^\vee) \to H^1(G, \{a\}; \mathcal{L}_y^\vee)$ with $\sigma|_a^* = \id$.
+Hence $\sigma^* \delta_y(1) = \delta_y(1)$, and the response remains the $1$-dimensional seed line.
+The same collapse applies to based power maps $f_k$ (when $kx = x$) and to pullback-transfer composites.
+
+\begin{proposition}[Laplacian inadmissibility and collapse]
+\label{prop:laplacian-nogo}
+Let $G = (V, E)$ be connected and $y \in \T^d$.
+Write $d_{\mathrm{rel}} := d_y^0|_{C^0(G,\{a\};\mathcal{L}_y^\vee)}$ so that $B^1_{\mathrm{rel}}(y) = \im(d_{\mathrm{rel}})$, and let $P$ be the orthogonal projection onto $B^1_{\mathrm{rel}}(y)^\perp \subset \C^E$.
+\begin{enumerate}
+\item The full $1$-form Laplacian $M_1 := d_y^0 (d_y^0)^*$ does not preserve $B^1_{\mathrm{rel}}(y)$ in general (since $(d_y^0)^* d_{\mathrm{rel}} g$ is generally nonzero at $a$), so $M_1$ is not an admissible mark.
+\item Its orthogonal compression $P M_1 P$ onto $B^1_{\mathrm{rel}}(y)^\perp$ has image contained in the seed line $\C \cdot P d_y^0 \mathbf{1}_a$.
+\item The relative $1$-form Laplacian $M_{\mathrm{rel}} := d_{\mathrm{rel}} d_{\mathrm{rel}}^*$ preserves $B^1_{\mathrm{rel}}(y)$ and descends to the zero operator on $H^1(G, \{a\}; \mathcal{L}_y^\vee)$.
+\end{enumerate}
+In every admissible case, polynomials in these Laplacians generate at most the seed line.
+\end{proposition}
+
+\begin{proof}
+Because $Z^1 = C^1$ on a graph, every cochain is a cocycle.
+For~(1), if $g(a) = 0$ and $(d_y^0)^* d_{\mathrm{rel}} g$ is nonzero at $a$, then $d_y^0((d_y^0)^* d_{\mathrm{rel}} g)$ has a nonzero component along $d_y^0 \mathbf{1}_a \notin B^1_{\mathrm{rel}}(y)$.
+For~(2), $\im(M_1) = \im(d_y^0) = B^1_{\mathrm{rel}}(y) + \C \cdot d_y^0 \mathbf{1}_a$, so $\im(P M_1 P) \subseteq \C \cdot P d_y^0 \mathbf{1}_a$.
+For~(3), $\im(M_{\mathrm{rel}}) \subseteq \im(d_{\mathrm{rel}}) = B^1_{\mathrm{rel}}(y)$, so $P M_{\mathrm{rel}} = 0$.
+\end{proof}
+
+\subsection{Finite abelian covers and the Deck-Response Gram Fourier Theorem}
+
+Genuine response growth arises when we replace the single base vertex $a$ by the fibre $A = p^{-1}(a)$ in a finite abelian cover.
+Fix an integer $N \ge 1$ and put $\Gamma := (\Z/N\Z)^d$.
+Let $p \colon \widehat{G}_N \to G$ be the regular $\Gamma$-cover with vertex set $V \times \Gamma$, where each edge $e \colon s \to t$ lifts at $\gamma \in \Gamma$ to an edge $(s, \gamma) \to (t, \gamma + \alpha(e) \bmod N)$, equipped with \emph{trivial} $\C$-coefficients ($\widehat{y} = 0$).
+Let $A := \{a\} \times \Gamma = p^{-1}(a)$ and equip $C^1(\widehat{G}_N; \C)$ with its standard Euclidean cell norm, identifying $H^1(\widehat{G}_N, A; \C)$ with $B^1_{\mathrm{rel}}(\widehat{G}_N)^\perp$ via the orthogonal projection $P$.
+Take the single-lift seed $s := P d^0(e_{(a,0)}) \in H^1(\widehat{G}_N, A; \C)$ and supply the deck transformations $\Gamma$ as endomorphism marks.
+
+\begin{theorem}[Deck-response dimension and Gram Fourier transform]
+\label{thm:deck-fourier}
+Let $G = (V, E)$ be connected and assume $\vartheta_G$ is surjective.
+\begin{enumerate}
+\item The deck-response module $\Nex(\Gamma, s) = \C[\Gamma]\cdot s = \im(\delta)$ has dimension $N^d - 1$ (more generally, $N^d - |\coker(\vartheta_G \bmod N)|$).
+\item Define the Hermitian Gram function $\operatorname{Gr}(\gamma) := \inner{P(\gamma \cdot s)}{P s}$ for $\gamma \in \Gamma$.
+  Then for every $N$-torsion character $\omega \in \T^d[N] = (N^{-1}\Z/\Z)^d$,
+  \[
+  \sum_{\gamma \in \Gamma} \operatorname{Gr}(\gamma)\, e^{-2\pi i \inner{\omega}{\gamma}} =
+  \begin{cases}
+  \Fill_\omega^G(e_a)^{-2}, & \omega \neq 0, \\
+  0, & \omega = 0.
+  \end{cases}
+  \]
+\item In particular, $\norm{s}^2 = N^{-d} \sum_{\omega \in \T^d[N] \setminus \{0\}} \Fill_\omega^G(e_a)^{-2}$ equals the effective conductance in $\widehat{G}_N$ between $(a, 0)$ and $A \setminus \{(a, 0)\}$.
+\item \emph{(Cyclic specialization.)} If $x \in \T^d$ has exact torsion order $N \ge 2$, let $\widehat{G}_{N, x} \to G$ be the cyclic $(\Z/N\Z)$-cover induced by $\alpha_x(e) := N \inner{\alpha(e)}{x} \bmod N$.
+  Then the discrete Fourier transform of the cyclic deck Gram function at frequency $k \in \Z/N\Z$ equals $\Fill_{k,x}^G(e_a)^{-2}$ for $k \not\equiv 0 \pmod N$ (and $0$ for $k \equiv 0 \pmod N$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(1), because the deck group $\Gamma$ commutes with the connecting map $\delta \colon H^0(A; \C) \to H^1(\widehat{G}_N, A; \C)$ and the $\Gamma$-orbit of $e_{(a,0)}$ spans $H^0(A; \C) = \C^\Gamma$, \Cref{thm:equivariant-collapse} gives $\Nex(\Gamma, s) = \im(\delta) \cong H^0(A; \C) / \ker(\delta)$.
+By exactness, $\ker(\delta) = \im\bigl(\mathrm{res} \colon H^0(\widehat{G}_N; \C) \to H^0(A; \C)\bigr)$, whose dimension equals the number of connected components of $\widehat{G}_N$, namely $|\coker(\vartheta_G \bmod N)| = 1$ when $\vartheta_G$ is surjective.
+
+For~(2) and~(3), decompose $C^\bullet(\widehat{G}_N; \C)$ into orthogonal $\Gamma$-isotypic subspaces using the discrete Fourier transform on $\Gamma$:
+\[
+f(v, \gamma) = N^{-d/2} \sum_{\omega \in \T^d[N]} \widehat{f}_\omega(v)\, e^{2\pi i \inner{\omega}{\gamma}}, \qquad \widehat{f}_\omega(v) := N^{-d/2} \sum_{\gamma \in \Gamma} f(v, \gamma)\,e^{-2\pi i \inner{\omega}{\gamma}}.
+\]
+On each lifted edge $e \colon (s, \gamma) \to (t, \gamma + \alpha(e))$, the coboundary acts by
+\[
+f(t, \gamma + \alpha(e)) - f(s, \gamma) = N^{-d/2} \sum_{\omega \in \T^d[N]} e^{2\pi i \inner{\omega}{\gamma}} \bigl(e^{2\pi i \inner{\omega}{\alpha(e)}} \widehat{f}_\omega(t) - \widehat{f}_\omega(s)\bigr).
+\]
+After multiplying edge $e$ in the $\omega$-block by the unitary factor $e^{-2\pi i \inner{\omega}{\alpha(e)}}$, the $\omega$-isotypic block of $(C^\bullet(\widehat{G}_N; \C), d^0)$ is unitarily isometric to the twisted complex $(C^\bullet(G; \mathcal{L}_\omega^\vee), d_\omega^0)$.
+Under this unitary decomposition, the seed $e_{(a,0)}$ splits as $\sum_{\omega \in \T^d[N]} N^{-d/2} \mathbf{1}_{a,\omega}$ into mutually orthogonal isotypic components of squared norm $N^{-d}$.
+Translating $e_{(a,0)}$ by $\gamma \in \Gamma$ moves $(a, 0)$ to $(a, \gamma)$ and multiplies its $\omega$-component by $e^{-2\pi i \inner{\omega}{\gamma}}$ (or $e^{+2\pi i \inner{\omega}{\gamma}}$ under the opposite shift convention).
+By orthogonality of the $\Gamma$-isotypic components and \Cref{thm:green-duality}(2),
+\begin{align*}
+\operatorname{Gr}(\gamma) = \inner{P(\gamma \cdot s)}{P s}
+&= N^{-d} \sum_{\omega \in \T^d[N] \setminus \{0\}} \norm{\delta_\omega(1)}^2 e^{\pm 2\pi i \inner{\omega}{\gamma}} \\
+&= N^{-d} \sum_{\omega \in \T^d[N] \setminus \{0\}} \Fill_\omega^G(e_a)^{-2} e^{\pm 2\pi i \inner{\omega}{\gamma}}.
+\end{align*}
+Because $\Fill_{-\omega}^G(e_a) = \Fill_\omega^G(e_a)$, the sign in the exponent does not change $\operatorname{Gr}(\gamma)$.
+Taking the inverse Fourier transform over $\Gamma$ gives~(2), and evaluating at $\gamma = 0$ gives~(3), where the effective conductance interpretation follows from the Dirichlet variational principle on $\widehat{G}_N$.
+For~(4), applying the same isotypic decomposition to the cyclic cover $\widehat{G}_{N,x}$ produces the $1$-parameter character family $k \mapsto k x \in \T^d$ ($k \in \Z/N\Z$).
+\end{proof}
+
+\Cref{thm:deck-fourier} reveals the precise link between the legacy \emph{Arithmetic} and \emph{Minimal Response} drafts: at any torsion parameter $x$, the scalar filling profile $k \mapsto \Fill_{k,x}^G(e_a)^{-2}$ is the spectral measure of a Hermitian deck-response module on the cyclic cover attached to $x$ (\Cref{fig:deck-fourier}).
+
+\begin{figure}[htbp]
+\centering
+\input{figures/p1_deck_fourier.tex}
+\caption{Left: Orthogonal $\Gamma$-isotypic decomposition of the deck-response module on $\widehat{G}_N \to G$ (\Cref{thm:deck-fourier}). Right: Exact agreement between the discrete Fourier transform $\widehat{\operatorname{Gr}}(k)$ of the cover Gram function and $\Fill_{k,x}^\Theta(e_a)^{-2}$ on the $5$-fold cyclic cover of the theta graph at $x = (1/5, 2/5)$.}
+\label{fig:deck-fourier}
+\end{figure}
+
+%=============================================================================
+\section{Graph-Sensitive Arithmetic: Logarithmic Ergodic Filling Law}
+\label{sec:mahler}
+%=============================================================================
+
+By \Cref{cor:dim-blind}, the Hausdorff dimension $(d+1)/(1+\alpha)$ of the recurrence locus $\mathcal{R}_{\alpha, C}^G$ cannot distinguish one graph from another.
+In this section we prove a graph-sensitive arithmetic law that separates graphs through their spanning-forest polynomials and Mahler measures.
+
+For any Laurent polynomial $F \in \C[t_1^{\pm 1}, \dots, t_d^{\pm 1}]$ not identically zero, its \emph{logarithmic Mahler measure} is
+\[
+m(F) := \int_{\T^d} \log \abs{F(e^{2\pi i u})}\,du,
+\]
+provided the integral is finite (which always holds when $F \not\equiv 0$).
+Recall that $P_G(e^{2\pi i y}) = \det \Delta_0^y$ and $D_{G,a}(e^{2\pi i y}) = \det \Delta_0^{(a)}(y)$, with $\Fill_y^G(e_a)^{-2} = P_G(e^{2\pi i y}) / D_{G,a}(e^{2\pi i y})$ for $y \neq 0$.
+
+\begin{lemma}[Strict positivity of grounded minor and global determinant bounds]
+\label{lem:grounded-pos}
+Let $G = (V, E)$ be connected with surjective $\vartheta_G$.
+\begin{enumerate}
+\item The grounded determinant $D_{G,a}(e^{2\pi i y})$ is strictly positive for \emph{every} $y \in \T^d$, including $y = 0$, where $D_{G,a}(1) = \kappa(G) \ge 1$ is the number of spanning trees of $G$.
+\item There exist constants $0 < a_G \le A_G < \infty$ such that for every $y \in \T^d$,
+  \[
+  a_G\, d_{\T}(y, 0)^2 \;\le\; P_G(e^{2\pi i y}) \;\le\; A_G\, d_{\T}(y, 0)^2.
+  \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(1), suppose $f_0 \in \ker(\Delta_0^{(a)}(y))$ and extend $f_0$ to $f \in \C^V$ by setting $f(a) = 0$.
+Then $\norm{d_y^0 f}_2^2 = \inner{f_0}{\Delta_0^{(a)}(y) f_0} = 0$, so $f \in C^0(G, \{a\}; \mathcal{L}_y^\vee) \cap \ker(d_y^0)$, which forces $f = 0$ as in \Cref{prop:tree-collapse}.
+At $y = 0$, Kirchhoff's matrix-tree theorem gives $D_{G,a}(1) = \kappa(G) \ge 1$.
+For~(2), since $D_{G,a}$ is continuous and positive on the compact torus $\T^d$, $P_G(e^{2\pi i y}) = D_{G,a}(e^{2\pi i y})\,\Fill_y^G(e_a)^{-2}$ is comparable to $\Fill_y^G(e_a)^{-2}$ on $\T^d \setminus \{0\}$.
+Applying \Cref{cor:torus-free-fill}(1) yields $P_G(e^{2\pi i y}) \asymp d_{\T}(y, 0)^2$ on all of $\T^d$.
+\end{proof}
+
+We call $x \in \T^d$ \emph{Kronecker-generic} if $1, x_1, \dots, x_d$ are linearly independent over $\Q$, and we say that $x$ satisfies the \emph{homogeneous Diophantine condition}~(D) if there exist $c > 0$ and $\nu > 0$ such that
+\begin{equation}\label{eq:cond-D}
+d_{\T}(qx, 0) \;\ge\; c\, q^{-\nu} \qquad \text{for all } q \ge 1.
+\end{equation}
+Notice that Kronecker-genericity and~(D) are independent conditions: $x = (\alpha, \alpha)$ with $\alpha$ badly approximable satisfies~(D) with $\nu = 1$ yet fails Kronecker-genericity, whereas Liouville vectors can be Kronecker-generic yet fail~(D).
+Both conditions hold simultaneously for Lebesgue-almost every $x \in \T^d$ (at any $\nu > 1/d$ by Borel--Cantelli, outside countably many rational hyperplanes).
+
+Let $\widetilde{G} \to G$ be the $\Z^d$-cover corresponding to $\vartheta_G$, and for $L \ge 1$ let $\widetilde{G} / L\Z^d$ be the finite $(\Z/L\Z)^d$-cover.
+Define the asymptotic spanning-tree entropy \emph{per fundamental domain} of $\widetilde{G}$ by
+\[
+h_{\mathrm{tree}}(\widetilde{G}) := \lim_{L \to \infty} L^{-d} \log \kappa(\widetilde{G} / L\Z^d).
+\]
+
+\begin{theorem}[Logarithmic ergodic filling law and tree entropy]
+\label{thm:mahler-law}
+Let $G = (V, E)$ be connected with $\vartheta_G \colon \pi_1(G, a) \to \Z^d$ surjective.
+\begin{enumerate}
+\item The spanning-tree entropy per fundamental domain exists and equals $h_{\mathrm{tree}}(\widetilde{G}) = m(P_G)$ (which differs from Lyons's per-vertex tree entropy~\cite{lyons-2005} by the factor $|V|$).
+\item For every $x \in \T^d$ that is both Kronecker-generic and satisfies the Diophantine bound~\eqref{eq:cond-D} for some $c > 0$ and finite $\nu > 0$ (hence for Lebesgue-almost every $x \in \T^d$),
+  \[
+  \lim_{N \to \infty} \frac{1}{N} \sum_{q=1}^N \log \Fill_{q,x}^G(e_a)^{-2} = m(P_G) - m(D_{G,a}) = h_{\mathrm{tree}}(\widetilde{G}) - m(D_{G,a}).
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We first prove~(2) in four steps.
+Write $\delta_q := d_{\T}(qx, 0)$.
+By \Cref{lem:grounded-pos}(1), $\log D_{G,a}$ is continuous on $\T^d$.
+Because $x$ is Kronecker-generic, Weyl's equidistribution theorem implies
+\[
+\lim_{N \to \infty} \frac{1}{N} \sum_{q=1}^N \log D_{G,a}(e^{2\pi i q x}) = \int_{\T^d} \log D_{G,a}(e^{2\pi i u})\,du = m(D_{G,a}).
+\]
+It remains to prove the Ces\`aro limit for $\log P_G(e^{2\pi i q x})$.
+
+\emph{Step~1 (Dyadic spacing).}
+Fix $k \ge 1$ and suppose $1 \le q_1 < q_2 \le N$ both satisfy $\delta_{q_i} < 2^{-k}$.
+By the triangle inequality on $\T^d$ and~\eqref{eq:cond-D},
+\[
+c\,(q_2 - q_1)^{-\nu} \le \delta_{q_2 - q_1} \le \delta_{q_2} + \delta_{q_1} < 2^{1-k},
+\]
+which forces $q_2 - q_1 > g_k := (c\,2^{k-1})^{1/\nu}$.
+Because the first and last hits in $\{1, \dots, N\}$ differ by at most $N - 1$, the hit count $n_k := \#\{1 \le q \le N : \delta_q < 2^{-k}\}$ satisfies $n_k \le N / g_k + 1$ (valid also when $n_k \le 1$).
+
+\emph{Step~2 (Upper shell cutoff).}
+For all $1 \le q \le N$,~\eqref{eq:cond-D} gives $\delta_q \ge c N^{-\nu}$, so $n_k = 0$ whenever $2^{-k} \le c N^{-\nu}$, that is, for every $k > k_{\max} := \lceil \nu \log_2 N + \log_2(1/c) \rceil$.
+
+\emph{Step~3 (Sum over dyadic shells).}
+Fix $\varepsilon = 2^{-k_0} \le 1/2$.
+On the shell $2^{-k-1} \le \delta_q < 2^{-k}$, we have $\abs{\log \delta_q} \le (k+1)\log 2$.
+Summing over $k_0 \le k \le k_{\max}$ yields
+\begin{align*}
+\frac{1}{N} \sum_{\substack{1 \le q \le N \\ \delta_q < \varepsilon}} \abs{\log \delta_q}
+&\le \frac{\log 2}{N} \sum_{k=k_0}^{k_{\max}} (k+1)\left(\frac{N}{g_k} + 1\right) \\
+&= (\log 2)\left(\frac{2}{c}\right)^{1/\nu} \sum_{k=k_0}^{k_{\max}} (k+1)\,2^{-k/\nu} + \frac{\log 2}{N} \sum_{k=k_0}^{k_{\max}} (k+1).
+\end{align*}
+Because $\nu > 0$ is finite, the ratio $2^{-1/\nu}$ is strictly less than $1$, so the first sum converges and is $O_{c,\nu}(\varepsilon^{1/\nu}\log(1/\varepsilon))$ uniformly in $N$.
+The second sum, collecting the $+1$ boundary hit in each shell, is $O_{c,\nu}((1 + \log N)^2 / N)$.
+Note that no threshold on $\nu$ is required: every finite $\nu > 0$ works.
+
+\emph{Step~4 (Cutoff assembly).}
+For $0 < \eta < 1$, define the continuous truncated integrand $L_\eta(u) := \max\{\log P_G(e^{2\pi i u}), \log \eta\}$.
+Weyl equidistribution gives $N^{-1} \sum_{q=1}^N L_\eta(qx) \to \int_{\T^d} L_\eta(u)\,du$ as $N \to \infty$, and $\int_{\T^d} |L_\eta(u) - \log P_G(e^{2\pi i u})|\,du \to 0$ as $\eta \downarrow 0$ because $\log d_{\T}(u,0)$ is integrable on $\T^d$ in every dimension $d \ge 1$.
+By \Cref{lem:grounded-pos}(2), $P_G(e^{2\pi i q x}) < \eta$ implies $\delta_q < \sqrt{\eta / a_G}$, on which $\abs{L_\eta(qx) - \log P_G(e^{2\pi i q x})} \le 2\abs{\log \delta_q} + O_G(1)$.
+By Step~3 with $\varepsilon \asymp \sqrt{\eta}$, the sampled truncation error is bounded by $O_{c,\nu,G}(\eta^{1/(2\nu)}\log(1/\eta) + (1+\log N)^2/N)$.
+Letting $N \to \infty$ first and then $\eta \downarrow 0$ proves~(2).
+
+For~(1), decomposing $\Delta_0^0(\widetilde{G}/L\Z^d)$ into $\Gamma$-isotypic blocks indexed by $\omega \in \T^d[L]$ gives $\det{}' \Delta_0^0(\widetilde{G}/L\Z^d) = |V|\,\kappa(G) \prod_{\omega \in \T^d[L] \setminus \{0\}} P_G(e^{2\pi i \omega})$, where $\det'$ denotes the product of nonzero eigenvalues and the $\omega = 0$ block contributes $|V|\,\kappa(G)$.
+By Kirchhoff's matrix-tree theorem on the $|V|L^d$-vertex cover $\widetilde{G}/L\Z^d$, we obtain
+\[
+\kappa(\widetilde{G}/L\Z^d) = \frac{1}{|V|\,L^d} \det{}' \Delta_0^0(\widetilde{G}/L\Z^d) = \kappa(G)\, L^{-d} \prod_{\omega \in \T^d[L] \setminus \{0\}} P_G(e^{2\pi i \omega}).
+\]
+Taking $L^{-d}\log$ gives $L^{-d} \sum_{\omega \neq 0} \log P_G(e^{2\pi i \omega}) + o(1)$.
+Because the nonzero grid points $\omega \in \T^d[L] \setminus \{0\}$ satisfy $\delta(\omega) \ge 1/L$ and at most $(2Lr + 1)^d \le (3Lr)^d$ grid points lie in any ball of radius $r \ge 1/L$, the same dyadic shell argument bounds the Riemann-sum truncation error near $0$ by $O(\varepsilon^d \log(1/\varepsilon))$ uniformly in $L$.
+Letting $L \to \infty$ and then $\varepsilon \downarrow 0$ yields $h_{\mathrm{tree}}(\widetilde{G}) = m(P_G)$.
+\end{proof}
+
+\begin{example}[Worked graphs separated by \Cref{thm:mahler-law}]
+\label{ex:mahler-graphs}
+\begin{enumerate}
+\item \emph{Circle $R_1$ ($d=1$, Sudler product).} Here $P_{R_1}(e^{2\pi i y}) = |e^{2\pi i y} - 1|^2$ and $D_{R_1,a} = 1$.
+  By Jensen's formula, $m(P_{R_1}) = 0$, so \Cref{thm:mahler-law} recovers the almost-everywhere convergence $\bigl(\prod_{q=1}^N |2\sin(\pi q x)|\bigr)^{1/N} \to 1$ of Lubinsky and Saff (see~\cite{aistleitner-technau-zafeiropoulos}).
+\item \emph{Two-petal rose $R_2$ ($d=2$).} Here $P_{R_2}(e^{2\pi i y}) = 4 - 2\cos(2\pi y_1) - 2\cos(2\pi y_2)$ and $D_{R_2,a} = 1$.
+  Its Mahler measure is $m(P_{R_2}) = \frac{4\mathbf{G}}{\pi} \approx 1.16624$, where $\mathbf{G} = \sum_{k \ge 0} (-1)^k (2k+1)^{-2}$ is Catalan's constant, matching the spanning-tree entropy of $\Z^2$~\cite{lyons-2005}.
+\item \emph{Theta graph $\Theta$ ($|V|=2$, $d=2$).} Take two vertices $a, b$ joined by three parallel edges $a \to b$ of voltages $(0,0)$, $(1,0)$, and $(0,1)$.
+  Direct computation gives $D_{\Theta,a} \equiv 3$ (the three edges incident to $b$) and
+  \[
+  P_\Theta(e^{2\pi i y}) = 6 - 2\cos(2\pi y_1) - 2\cos(2\pi y_2) - 2\cos(2\pi(y_1 - y_2)).
+  \]
+  Thus $m(P_\Theta) - m(D_{\Theta,a}) = m(P_\Theta) - \log 3 \approx 0.51672$.
+\end{enumerate}
+Notice that both $R_2$ and $\Theta$ have $d = 2$ and identical degree-zero Hausdorff dimension $3/(1+\alpha)$, yet \Cref{thm:mahler-law} cleanly separates $1.16624$ from $0.51672$ (\Cref{fig:mahler-conv}).
+\end{example}
+
+\begin{figure}[htbp]
+\centering
+\input{figures/p1_mahler_convergence.tex}
+\caption{Convergence of the Ces\`aro average $N^{-1} \sum_{q=1}^N \log \Fill_{q,x}^G(e_a)^{-2}$ to $m(P_G) - m(D_{G,a})$ for $R_2$ ($4\mathbf{G}/\pi \approx 1.16624$, $x = (\sqrt{2}-1, \frac{\sqrt{5}-1}{2})$), the theta graph $\Theta$ ($m(P_\Theta) - \log 3 \approx 0.51672$, same $x$), and $R_1$ ($0$, $x_1 = \frac{\sqrt{5}-1}{2}$). Both $R_2$ and $\Theta$ share degree-zero Hausdorff dimension $3/(1+\alpha)$.}
+\label{fig:mahler-conv}
+\end{figure}
+
+\begin{remark}[Bridge to Paper~II: Reidemeister torsion and Alexander Mahler measures]
+The Mahler-measure mechanism of \Cref{thm:mahler-law} extends to degree $k = 1$ on $2$-complexes.
+For a knot $K$ with a two-generator, one-relator presentation in which both generators are meridians (such as every $2$-bridge knot, including the trefoil $3_1$ and figure-eight $4_1$), the ratio $\Fill^{(0)}(e_a) / \Fill^{(1)}(z_1)$ equals the Reidemeister torsion~\cite{milnor-1962}, and its logarithmic Ces\`aro average converges to the Alexander Mahler measure $m(\Delta_K)$~\cite{silver-williams-2002} under the corresponding Diophantine condition at unimodular roots of $\Delta_K$.
+We develop this higher-degree theory, together with curved characteristic loci and non-formality exponents, in Paper~II.
+\end{remark}
+
+%=============================================================================
+\section{Reproducibility, Verification Scope, and Lean Formalization Boundary}
+\label{sec:repro}
+%=============================================================================
+
+To maintain strict separation between proved results, external theorems, numerical diagnostics, and machine-checked code, we record the exact scope of each verification tier.
+
+\begin{enumerate}
+\item \textbf{Written proofs.}
+  Every theorem, proposition, lemma, and corollary in \Cref{sec:complexes,sec:metric,sec:rigidity,sec:deck,sec:mahler} is proved in full in this manuscript, apart from the explicit classical inputs listed below.
+
+\item \textbf{Cited classical theorems.}
+  We invoke the Bovey--Dodson simultaneous approximation dimension theorem~\cite{bovey-dodson} in \Cref{cor:dim-blind}, the Forman--Kenyon line-bundle matrix-tree theorem~\cite{forman-1993,kenyon-2011} in~\eqref{eq:crsf}, Weyl's equidistribution theorem and Pontryagin duality in \Cref{thm:kirchhoff-rigidity,thm:mahler-law}, and the classical tree-entropy / Sudler-product context of Lyons~\cite{lyons-2005} and Lubinsky--Saff (via~\cite{aistleitner-technau-zafeiropoulos}) in \Cref{ex:mahler-graphs}.
+
+\item \textbf{Exact and finite numerical verification.}
+  The standalone verification script
+  \[
+  \texttt{papers/information-topology/renewal-v1/scripts/verify\_paper1.py}
+  \]
+  runs 24 exact and sampled checks using \texttt{python3 -B} (never with \texttt{-O}).
+  In Sections~2 and~3, it checks constant relative rank, the non-surjective index-$6$ counterexample, Green's formula, Thomson--Dirichlet duality, gauge behavior, the CRSF sum, the Albanese and spanning-tree bounds, the $d_{\mathrm{op}}$ bi-Lipschitz bridge and inverse, the loop no-go, the corrected small-character pole, and the raywise dipole limit.
+  In Sections~4 through~6, it checks hyperbolic roots, the strict separation $\Aut_{\mathrm{Fill}} \subsetneq W_{G,\vartheta}$, Chebyshev--Newton recovery and $O(\varepsilon^3)$ conditioning, torsion isospectrality, non-injectivity of $T_{2,1}$, the spanning-tree filtration $d_y^T$, equivariant collapse, Laplacian no-go, the Deck-Response Gram Fourier theorem, the finite-cover Kirchhoff product formula, and the Mahler Ces\`aro averages for $R_1$, $R_2$, and $\Theta$.
+  Finite checks verify exact algebraic identities and finite counterexamples, but they do not prove infinitely-often membership, Hausdorff dimension, or asymptotic limits.
+
+\item \begin{sloppypar}\textbf{Lean~4.34.0 formalization boundary.}
+  The companion directory \nolinkurl{companions/lean/information-topology/} verifies 89 public theorems across nine modules (zero \texttt{sorry}, \texttt{admit}, \texttt{axiom}, \texttt{unsafe}, or \texttt{native\_decide}; all 89 audited via \nolinkurl{InfoTop/Audit.lean} and \nolinkurl{verify_lean.py} to depend only on \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}).
+  Of these, 70 theorems across eight modules support algebraic and finite-dimensional cores of Paper~I:
+  \begin{itemize}\raggedright
+  \item \texttt{ResponseCore} (4 theorems) and \texttt{ResponseCollapse} (3 theorems): minimal response lattice properties and equivariant collapse (\Cref{thm:equivariant-collapse}), including \leanid{InfoTop.response_of_intertwine}, \leanid{InfoTop.response_full_seed}, and \leanid{InfoTop.response_of_fixed};
+  \item \texttt{ResponseIteration} (9 theorems) and \texttt{ResponseFunctor} (15 theorems): finite iteration termination within $\dim H - \dim\im\sigma$ strict steps (\leanid{InfoTop.response_eq_responseIter_finrank}), quotient descent via \texttt{Submodule.mapQ}, seed independence modulo $B$, strict morphism functor laws, and the legacy $\F_2$ strict-growth example closed by \texttt{decide};
+  \item \texttt{GreenFilling} (13 theorems): abstract finite-dimensional Moore--Penrose minimum-norm filling (\leanid{InfoTop.green_min_norm}) and positive-definite Dirichlet duality (\leanid{InfoTop.dirichlet_duality});
+  \item \texttt{WedgeRow} (8 theorems), \texttt{ReverseDivisibility} (10 theorems), and \texttt{ChebyshevNewton} (8 theorems): the wedge row filling formula (\leanid{InfoTop.wedge_filling}), $B_d$ invariance, nonexpansive reverse-divisibility equations (\leanid{InfoTop.arithMap_nonexpansive}), and Chebyshev--Newton multiset recovery (\leanid{InfoTop.cos_multiset_eq_of_bSq}, \leanid{InfoTop.bSq_all_of_first_d}).
+  \end{itemize}
+  The ninth module (\texttt{HigherDegreeCore}, 19 theorems) supports Paper~II.
+  \emph{Negative scope:} Lean does not formalize twisted graph complexes (so \texttt{GreenFilling} has no graph instance, and the substitution $A = \partial_1^y$ stays on paper), nor the final passage from $\{\cos(2\pi x_j)\}$ to $B_d$-orbits on $\T^d$, nor $d_{\mathrm{op}}$, spanning-tree bounds, $\GL_d(\Z)$ no-go, Kirchhoff termination, deck-response Fourier transforms, Hausdorff dimension transfers, or the Mahler-measure Ces\`aro law.
+  The full declaration-by-declaration map is recorded in \nolinkurl{companions/lean/information-topology/LEAN_COVERAGE.md}.\end{sloppypar}
+\end{enumerate}
+
+\bibliographystyle{plain}
+\bibliography{renewal_references}
+
+% NOTE TO DIRECTOR: No existing keys in renewal_references.bib were modified.
+% All citations above use verified keys already present in renewal_references.bib.
+% If desired in a future bib update, the following classical references are cited by name in the text:
+% - Weyl (1916), "Ueber die Gleichverteilung von Zahlen mod. Eins", Math. Ann. 77, 313-352 (Weyl equidistribution)
+% - Lubinsky (1999), "The size of (q;q)_n for q on the unit circle", J. Number Theory 76, 217-247 (Sudler products; currently cited via aistleitner-technau-zafeiropoulos)
+% - Brown (1982), "Cohomology of Groups", Springer GTM 87, Ch. III.6 (Shapiro's lemma)
+% - Doyle and Snell (1984), "Random Walks and Electric Networks", MAA Carus Math. Monographs 22 (Thomson/Dirichlet principles)
+
+\end{document}
