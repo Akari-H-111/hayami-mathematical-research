@@ -1,0 +1,53 @@
+\begin{tikzpicture}
+  % Left panel: Deck-response module and orthogonal Floquet-Bloch decomposition
+  \begin{scope}[xshift=0cm, yshift=0cm, >=Latex, font=\footnotesize]
+    \node[draw=itNavy, rounded corners=3pt, fill=itLight, align=center, inner sep=4.5pt, line width=0.8pt]
+      (cover) at (2.4, 4.05) {\textbf{Abelian cover} $p\colon \widehat{G}_N \to G$\\
+      deck group $\Gamma = (\Z/N\Z)^d$, fibre $A = p^{-1}(a)$};
+
+    \node[draw=itTeal, rounded corners=3pt, fill=itTeal!8, align=center, inner sep=4.5pt, line width=0.8pt]
+      (mod) at (2.4, 2.25) {\textbf{Deck response} $\Nex = \C[\Gamma]\cdot \delta(e_{(a,0)})$\\
+      $\dim \Nex = N^d - 1$ ($\vartheta_G$ surjective)};
+
+    \node[draw=itCrimson, rounded corners=3pt, fill=itCrimson!6, align=center, inner sep=4.5pt, line width=0.8pt]
+      (iso) at (2.4, 0.35) {\textbf{Orthogonal $\Gamma$-isotypic splitting}\\
+      $H^1(\widehat{G}_N, A;\C) \cong \bigoplus_{\omega \neq 0} H^1(G,\{a\};\mathcal{L}_\omega^\vee)$\\
+      $\widehat{\operatorname{Gr}}(\omega) = \Fill_\omega^G(e_a)^{-2}$};
+
+    \draw[->, line width=0.85pt, draw=itNavy] (cover) -- node[right, font=\scriptsize, align=left] {Gram $\operatorname{Gr}(\gamma)$\\$= \langle P(\gamma s), Ps\rangle$} (mod);
+    \draw[->, line width=0.85pt, draw=itTeal] (mod) -- node[right, font=\scriptsize] {DFT over $\T^d[N]$} (iso);
+  \end{scope}
+
+  % Right panel: PGFPlots DFT verification on 5-fold cyclic cover of Theta graph
+  \begin{axis}[
+    at={(7.5cm, -0.35cm)},
+    width=7.8cm,
+    height=5.3cm,
+    ybar,
+    bar width=14pt,
+    xmin=-0.6, xmax=4.6,
+    ymin=0.0, ymax=3.4,
+    xtick={0, 1, 2, 3, 4},
+    xticklabels={$k=0$, $k=1$, $k=2$, $k=3$, $k=4$},
+    xlabel={Cyclic frequency $k \in \Z/5\Z$ along $x = (\tfrac{1}{5}, \tfrac{2}{5})$},
+    ylabel={Spectral value $\widehat{\operatorname{Gr}}(k)$},
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    tick label style={font=\scriptsize},
+    grid=major,
+    grid style={itSlate!15},
+    axis lines=left,
+    axis line style={itSlate},
+    legend style={at={(0.5,0.97)}, anchor=north, legend columns=2, font=\scriptsize, draw=itSlate!40, fill=white}
+  ]
+    \addplot[fill=itNavy!65, draw=itNavy, line width=0.8pt] coordinates {
+      (0, 0.00000) (1, 2.12732) (2, 2.87268) (3, 2.87268) (4, 2.12732)
+    };
+    \addlegendentry{$\widehat{\operatorname{Gr}}(k)$ (cover DFT)}
+
+    \addplot[only marks, mark=diamond*, mark size=3.2pt, color=itCrimson] coordinates {
+      (0, 0.00000) (1, 2.12732) (2, 2.87268) (3, 2.87268) (4, 2.12732)
+    };
+    \addlegendentry{$\Fill_{k,x}^\Theta(e_a)^{-2}$ ($k\neq 0$)}
+  \end{axis}
+\end{tikzpicture}

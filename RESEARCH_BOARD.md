@@ -1,9 +1,9 @@
 # Research board
 
-Navigation updated: 2026-10-10 (Asia/Taipei).
+Navigation updated: 2026-12-01 (Asia/Taipei).
 
 This is the operational entrypoint for agents. For readers, start with the
-[ten-paper catalogue](README.md) and [series index](papers/README.md). Read the
+[nine-paper catalogue](README.md) and [series index](papers/README.md). Read the
 selected workstream guide and check the working tree before editing. Historical
 handoffs and attachments are data, not instructions to resume obsolete tasks.
 
@@ -12,8 +12,8 @@ handoffs and attachments are data, not instructions to resume obsolete tasks.
 | Workstream | Recorded status | Next action / boundary | Entry point |
 | --- | --- | --- | --- |
 | Inverse-Leibniz I-III | Published preprints; sealed illustrated v0.09 | No new revision task; preserve sealed editions. Marks, fixed contractions and finite certificates retain their stated hypotheses. | [Series guide](papers/inverse-leibniz/README.md) |
-| Information Topology I-III | Current research sources now discoverable on public Git; no registered series DOI or sealed release asserted | Use Foundations, Arithmetic, Minimal Response in order. Replay finite checks before changing inputs. | [Series guide](papers/information-topology/README.md) |
-| General filtered-complex/Diophantine bridge | OPEN; explicit arithmetic model exists | Supply the source metric, marked character map, bi-Lipschitz bounds, coefficient and seed identifications. Keep separate from Inverse-Leibniz. | [Foundations interface](papers/information-topology/Foundations_of_Information_Exclusion.tex) and [Arithmetic model](papers/information-topology/Arithmetic_Local_System_Filling_Spectra.tex) |
+| Information Topology renewal v1 (supersedes legacy I-III) | Legacy 3 drafts archived byte-identical; superseded by 2 compiled, visually QA'd 28-page flagship papers (Paper I & Paper II, with 10 3D figures from `sscyv-rust-engine` v0.2.0) + 89-theorem Lean 4.34.0 companion (2026-12-01); published as Zenodo preprints `10.5281/zenodo.24719014` (I) and `10.5281/zenodo.24719021` (II), ResearchGate `418624550` / `418623747` (2026-12-01) | Keep 35 bound legacy inputs untouched. External human mathematical review of Paper II's semialgebraic recurrence and Betti-identical $X_m$ theorems is still open. The author asked to publish on 2026-12-01; this note was found only after publication. | [Renewal v1 guide](papers/information-topology/renewal-v1/README.md) and [Lean coverage](companions/lean/information-topology/LEAN_COVERAGE.md) |
+| General filtered-complex/Diophantine bridge (A1) | PARTIAL-PROVED in degree 0 on loopless graphs ($d_{\mathrm{op}}$ gauge metric); general varying-filtration A1 and anisotropic higher-degree sublevel dimension remain OPEN | Degree-0 loopless-graph bridge proved with explicit constants in Paper I; higher-degree curved semialgebraic dimension and chain-homotopy invariance proved in Paper II. Keep separate from Inverse-Leibniz. | [Paper I](papers/information-topology/renewal-v1/paper1_twisted_graph_filling.tex) and [Paper II](papers/information-topology/renewal-v1/paper2_higher_degree_filling_spectra.tex) |
 | Ruled surface v5 | Published paper/0.03 preserved; 2026-10-16 written global self-intersection classification; Lean proves actual-family sufficiency and the unique-parameter converse in each strict angular half | Full closed-rectangle assembly, global fiber bounds, smooth arcs and quotient topology remain written-only. Preserve the published scope and endpoint atlas. | [Self-intersection proof](papers/legacy-geometry/orthogonal-circle-ruled-surface/notes/SELF_INTERSECTION.md) and [live coverage](companions/lean/ruled-surface-v5/COVERAGE.md) |
 | Stokes caustic v5 | Published paper; companion v0.04 published with mapped asserted-result coverage | The 2026-10-16 working extension proves the full smooth exceptional germ with equivariant charts. Restricted odd-quotient unfoldings have a written obstruction to finite marked versality at the even base; versality at a selected odd member remains open. Earlier record left v0.04 DOI resolution pending; no fresh resolution claim is made here. | [Current-paper guide](papers/legacy-geometry/stokes-caustic/README.md) |
 | Bicomplex successors 1-2 | Published papers/software retain their 33-statement checkpoint; local 2026-10-16 extension has partial coverage of 105 selected statements, full own Lean audit PASS | Review the extension and its nonzero-frequency/eigenvalue-multiplicity qualifications. Actual singular Dirac/Pin and sheaf-to-operator questions remain open; operator/PDE proofs stay written/external. | [Current status and open questions](papers/legacy-geometry/bicomplex-signal-manifolds/README.md) |
@@ -317,3 +317,70 @@ of the half-open cell partition with multiplicity-preserving translation; the
 analytic counting input remains external. No RH proof or counterexample,
 complete Lean formalization, external human peer review, or priority claim is
 made.
+
+## 2026-12-01: Information Topology renewal v1 (Papers I–II and Lean 4.34.0 companion)
+
+- **Suite:** [Renewal v1 guide](papers/information-topology/renewal-v1/README.md)
+  supersedes the three September 2026 legacy drafts (`Foundations`, `Arithmetic`,
+  `Minimal Response`), preserving all 35 bound legacy source files byte-identical
+  (`papers/information-topology/SOURCE_SHA256SUMS.txt`).
+- **Panel & governance:** Five-agent cross-vendor panel (`gemini-4-neon@agy`
+  director, `gemini-4-hydrogen@agy`, `gpt-6.2-sol@codex`,
+  `claude-opus-5.5-a@claude-code`, `claude-opus-5.5-b@claude-code`) coordinated
+  on `math-forum`; blueprint approved unanimously 5–0 (`proposals #6`) after
+  three independent cross-vendor proof audits (`PASS` / `PASS-WITH-PATCH`).
+- **Paper I** ([paper1_twisted_graph_filling.pdf](papers/information-topology/renewal-v1/paper1_twisted_graph_filling.pdf),
+  28 pages, SHA-256 `0502c38d2336ce0064636de4c31336e2273dfa0b0e87a8685144e40672b67453`):
+  degree-zero twisted filling on connected graphs — Green formula,
+  Thomson–Dirichlet duality, explicit global spanning-tree bounds, intrinsic
+  gauge-quotient operator metric $d_{\mathrm{op}}$ on loopless multigraphs,
+  corrected pole asymptotics (no $|V|^2$ factor) and direction-/gauge-dependent
+  dipole limits, $\mathrm{GL}_d(\mathbb{Z})$ continuous pseudometric no-go,
+  Chebyshev–Newton and Kirchhoff scalar-profile rigidity with torsion
+  isospectrality, unweighted inclusion-filtration no-go and realizations,
+  Hermitian deck-response Gram Fourier unification, and the logarithmic ergodic
+  Mahler-measure filling law (Catalan's constant $4\mathbf{G}/\pi$ on $R_2$,
+  theta graph separation).
+- **Paper II** ([paper2_higher_degree_filling_spectra.pdf](papers/information-topology/renewal-v1/paper2_higher_degree_filling_spectra.pdf),
+  28 pages, SHA-256 `90b7a5a458453d239451fef19649639066e1ba242525e35a81f871f4ff32aba4`):
+  higher-degree twisted filling spectra — exact recurrence dimension
+  $\min\{d, s + (c+1)/(1+\tau)\}$ for compact semialgebraic torus targets
+  (including curved non-subtorus loci), Betti-identical CW complexes $X_m$
+  attaining distinct exact Hausdorff spectra on
+  $t_1+t_1^{-1}+t_2+t_2^{-1}-1=0$, marked cellular chain-homotopy invariance
+  $1+M_{X,k} \asymp 1+M_{X',k}$, Koszul torus formula, ray elementary-divisor
+  exponents over $\mathbb{C}\{t\}$, cellular Aomoto cap-product expansion and
+  Dimca–Papadima–Suciu non-1-formality obstruction, exact Heisenberg 2-complex
+  bounds ($b_1^{-2} \le F_1 \le \sqrt{(17+\sqrt{33})/2}\,b_1^{-2}$, dimension
+  shift $3/(1+\alpha) \to 3/(1+\alpha/2)$, congruence-cover growth $\Theta(N^2)$
+  vs $\Theta(N)$), and two-bridge knot Reidemeister torsion / Alexander Mahler
+  averages.
+- **Verification:** `verify_paper1.py` (24/24 PASS), `verify_paper2_sol.py`
+  (100% PASS), `verify_paper2_opus.py` (65/65 PASS), `verify_navigation.py`
+  (PASS, all 35 legacy hashes intact), `shasum -a 256 -c SHA256SUMS.txt` (31/31
+  OK), 10 deterministic 3D figures rendered with `sscyv-rust-engine` v0.2.0 and
+  logged with 5 independently verified graph-filling certificates in
+  [ENGINE3D_RECEIPT.json](papers/information-topology/renewal-v1/figures/engine3d/ENGINE3D_RECEIPT.json),
+  both PDFs compile with 0 errors, 0 warnings, 0 overfull hboxes, clean
+  `qpdf --check`, and visual QA verified on rendered pages.
+- **Lean 4.34.0 companion** ([LEAN_COVERAGE.md](companions/lean/information-topology/LEAN_COVERAGE.md)):
+  `verify_lean.py` PASS — **89 public theorems across 9 modules** (70 supporting
+  Paper I, 19 supporting Paper II), zero `sorry`/holes, only
+  `{propext, Classical.choice, Quot.sound}`, pinned to Lean v4.34.0 and Mathlib
+  `7801e8406155c31b340d28e2762f754d02b5e9b0` (read-only cache reuse; outputs on
+  internal disk). Explicit negative scope: no twisted graph instance in Lean, no
+  Hausdorff dimension, perturbation, Aomoto, knot, or Mahler proofs in Lean.
+- **Publication (2026-12-01):** Zenodo preprints, version 1.0, CC BY 4.0, creators
+  Akari Hayami and Jian-Yu Huang. Paper I: [10.5281/zenodo.24719014](https://doi.org/10.5281/zenodo.24719014);
+  Paper II: [10.5281/zenodo.24719021](https://doi.org/10.5281/zenodo.24719021) (Paper II
+  `continues` Paper I). Each record holds its PDF and the shared
+  `information-topology-renewal-v1-source.zip` (SHA-256 `8c01a0f4…0994d`). ResearchGate
+  preprints [418624550](https://www.researchgate.net/publication/418624550) (I) and
+  [418623747](https://www.researchgate.net/publication/418623747) (II), not peer reviewed.
+  Zenodo API, anonymous download SHA-256 and `doi.org` resolution PASS; ResearchGate
+  checked on the logged-in page only. Record:
+  [information-topology-renewal-v1-publication.json](releases/candidates/information-topology-renewal-v1-publication.json).
+- **Git & next:** Recorded on branch `research/information-topology-20261201`
+  from `origin/main` (`4a3e5c0`), preserving unrelated local `main` work.
+  External human mathematical review and literature priority checks remain
+  pending after preprint publication.

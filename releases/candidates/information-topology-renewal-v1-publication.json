@@ -1,0 +1,120 @@
+{
+ "status": "PUBLISHED / ZENODO API + ANONYMOUS DOWNLOAD SHA-256 + DOI RESOLUTION PASS / RESEARCHGATE LOGGED-IN PAGE READBACK PASS",
+ "checked_at": "2026-12-01",
+ "author_publication_authorization": "2026-12-01: the author asked to submit both renewal-v1 papers to Zenodo and ResearchGate with two creators (Akari Hayami; Jian-Yu Huang) and CC BY 4.0. At-action answers in chat: attach the shared source zip to both Zenodo records; tick the ResearchGate Upload Conditions.",
+ "review_boundary": "The research board had asked for external human review of Paper II's semialgebraic recurrence and Betti-identical X_m theorems before DOI registration. The author asked to publish on 2026-12-01; the publishing session found this note only after both records were public. The review is still open.",
+ "git_commit_of_sources": "6215a8b17516ad4cf21a90db78d19a0f67fdc30a (research/information-topology-20261201, not pushed)",
+ "creators": [
+  "Hayami, Akari",
+  "Huang, Jian-Yu"
+ ],
+ "license": "CC-BY-4.0",
+ "resource_type": "publication-preprint",
+ "version": "1.0",
+ "publication_date": "2026-12-01",
+ "source_archive": {
+  "file": "information-topology-renewal-v1-source.zip",
+  "bytes": 3480881,
+  "sha256": "8c01a0f457d15609c656dee0f513520cbb48fb7f4cd55293586f45d604b0994d",
+  "md5": "01d85a643a455caa777da7ee894befdf",
+  "contents": "git-tracked non-PDF files of papers/information-topology/renewal-v1 and companions/lean/information-topology at 6215a8b, plus a top-level README.md; fixed timestamps 2026-12-01; 29 of 31 SHA256SUMS entries present (the two PDFs are separate record files)"
+ },
+ "paper1": {
+  "title": "Twisted Filling on Graphs: Intrinsic Gauge Metrics, Rigidity, Deck Responses, and Mahler Averages",
+  "zenodo_record": 24719014,
+  "doi": "10.5281/zenodo.24719014",
+  "concept_doi": "10.5281/zenodo.24719013",
+  "url": "https://zenodo.org/records/24719014",
+  "related_identifiers": [
+   [
+    "10.5281/zenodo.24719021",
+    "iscontinuedby"
+   ],
+   [
+    "https://www.researchgate.net/publication/418624550",
+    "isidenticalto"
+   ]
+  ],
+  "files": [
+   {
+    "file": "paper1_twisted_graph_filling.pdf",
+    "bytes": 2351059,
+    "sha256": "0502c38d2336ce0064636de4c31336e2273dfa0b0e87a8685144e40672b67453",
+    "md5": "6c249c8e54d48748284badcac60cd3b7"
+   },
+   {
+    "file": "information-topology-renewal-v1-source.zip",
+    "bytes": 3480881,
+    "sha256": "8c01a0f457d15609c656dee0f513520cbb48fb7f4cd55293586f45d604b0994d"
+   }
+  ],
+  "researchgate": {
+   "publication": 418624550,
+   "url": "https://www.researchgate.net/publication/418624550",
+   "type": "Preprint",
+   "authors": [
+    "Akari Hayami",
+    "Jian-Yu Huang"
+   ],
+   "doi_field": "10.5281/zenodo.24719014",
+   "license": "CC BY 4.0",
+   "peer_reviewed": false,
+   "file": "public only",
+   "co_author_invite": "skipped (Not now)"
+  }
+ },
+ "paper2": {
+  "title": "Higher-Degree Twisted Filling Spectra: Curved Characteristic Loci, Non-Formality Exponents, and Homotopy Invariance",
+  "zenodo_record": 24719021,
+  "doi": "10.5281/zenodo.24719021",
+  "concept_doi": "10.5281/zenodo.24719020",
+  "url": "https://zenodo.org/records/24719021",
+  "related_identifiers": [
+   [
+    "10.5281/zenodo.24719014",
+    "continues"
+   ],
+   [
+    "https://www.researchgate.net/publication/418623747",
+    "isidenticalto"
+   ]
+  ],
+  "files": [
+   {
+    "file": "paper2_higher_degree_filling_spectra.pdf",
+    "bytes": 2809622,
+    "sha256": "90b7a5a458453d239451fef19649639066e1ba242525e35a81f871f4ff32aba4",
+    "md5": "e61415e1a52eb37de6c3eeb0bf21b33a"
+   },
+   {
+    "file": "information-topology-renewal-v1-source.zip",
+    "bytes": 3480881,
+    "sha256": "8c01a0f457d15609c656dee0f513520cbb48fb7f4cd55293586f45d604b0994d"
+   }
+  ],
+  "researchgate": {
+   "publication": 418623747,
+   "url": "https://www.researchgate.net/publication/418623747",
+   "type": "Preprint",
+   "authors": [
+    "Akari Hayami",
+    "Jian-Yu Huang"
+   ],
+   "doi_field": "10.5281/zenodo.24719021",
+   "license": "CC BY 4.0",
+   "peer_reviewed": false,
+   "file": "public only",
+   "co_author_invite": "skipped (Not now)"
+  }
+ },
+ "checks": {
+  "zenodo_api": "both records status=published, creators, rights, version, related identifiers as listed",
+  "anonymous_download_sha256": "all four record files equal the local files",
+  "doi_org": "both DOIs return HTTP 302 to zenodo.org",
+  "researchgate": "logged-in pages show title, Akari Hayami and Jian-Yu Huang, December 2026, Zenodo DOI, CC BY 4.0, File available; anonymous HTTP 403, so no anonymous RG check is claimed; the RG-hosted PDFs were not downloaded or hashed"
+ },
+ "pending": [
+  "external human review of Paper II (see review_boundary)",
+  "push research/information-topology-20261201 to GitHub if the code should also live there"
+ ]
+}

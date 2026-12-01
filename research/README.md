@@ -3,7 +3,7 @@
 [Repository home](../README.md) · [Repository map](../docs/REPOSITORY_GUIDE.md) · [Established works](../ESTABLISHED_WORKS.md)
 
 This directory holds independent studies and constructions kept apart from the
-[ten-paper catalogue](../README.md). A folder's presence here means neither
+[nine-paper catalogue](../README.md). A folder's presence here means neither
 publication nor review: no entry below has a DOI, Zenodo record or `releases/`
 package of its own, and where a Lean layer exists it covers named modules only. Read a folder's own README before
 reusing any conclusion elsewhere.
@@ -19,7 +19,7 @@ reusing any conclusion elsewhere.
 | `researchgate_handoff_v1.md` | A dated (2026-09-14) platform task handoff for the Stokes v5 record | [Handoff](researchgate_handoff_v1.md) | Historical operational note, not a research result and not a current task. |
 
 The two studies are single pieces of work with preserved earlier versions, not
-numbered series like Inverse-Leibniz I–III or Information Topology I–III.
+numbered series like Inverse-Leibniz I–III or Information Topology I–II.
 
 ## Reading a study folder
 

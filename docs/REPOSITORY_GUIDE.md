@@ -1,6 +1,6 @@
 # Repository guide
 
-[Home and ten-paper catalogue](../README.md) · [Series index](../papers/README.md)
+[Home and nine-paper catalogue](../README.md) · [Series index](../papers/README.md)
 
 ## Where to go
 
@@ -62,3 +62,21 @@ READMEs and an English operational board distinguish current reading from
 historical reconstruction. Older versions of root status documents remain in
 Git history; other local windows' uncommitted research is not merged into this
 navigation update.
+
+## Changes made on 2026-12-01
+
+Information Topology renewal v1 (`papers/information-topology/renewal-v1/`)
+supersedes the three September 2026 drafts (*Foundations*, *Arithmetic*, and
+*Minimal Response*). All 35 bound legacy files in `papers/information-topology/`
+remain untouched and verified by
+[SOURCE_SHA256SUMS.txt](../papers/information-topology/SOURCE_SHA256SUMS.txt).
+
+The visitor catalogue now lists 3 + 2 + 4 = 9 current published preprints:
+Inverse-Leibniz I–III, Information Topology renewal v1 Papers I–II
+(`10.5281/zenodo.24719014` and `10.5281/zenodo.24719021`), and the four Geometry
+papers. The shared Zenodo source archive contains the 29 non-PDF entries of
+`SHA256SUMS.txt` together with the 89-theorem Lean 4.34.0 companion
+(`companions/lean/information-topology/`), while the two compiled PDFs are
+uploaded as separate files on their respective Zenodo records. Publication
+details and open review boundaries are recorded in
+[information-topology-renewal-v1-publication.json](../releases/candidates/information-topology-renewal-v1-publication.json).

@@ -1,0 +1,573 @@
+\section{Introduction and main results}
+\label{sec:p2-intro}
+
+Paper I studies the cost of filling a vertex in a marked graph as the holonomy of a line bundle varies.
+In higher degrees, a cellular boundary can lose rank along a curved set of characters, and nearby fillings can grow at different rates.
+We study how those rates affect the Hausdorff dimension of the set of characters with large filling costs along infinitely many multiples.
+
+Let \(X\) be a connected finite CW complex with a marking
+\(\vartheta\colon\pi_1(X)\twoheadrightarrow\Z^d\), and let \(\Lambda=\C[\Z^d]\).
+Choose oriented cells and lifts to the cover associated to \(\ker\vartheta\), and use the corresponding bases over \(\Lambda\).
+For \(y\in\T^d=\R^d/\Z^d\), specialize at
+\(t(y)=(e^{2\pi i y_1},\ldots,e^{2\pi i y_d})\), and give the resulting complex the Hermitian norms for which these bases are orthonormal.
+We write \(D_j(y)\) for its differential in degree \(j\), using the convention that this specialization computes homology with \(\mathcal L_y^\vee\).
+Here \(\mathcal L_y^\vee\) is the line with character \(t(y)^{\vartheta(\cdot)}\), and \(\mathcal L_y\) denotes its dual.
+For a chain \(z\) of degree \(k\), set
+\[
+  \Fill_y^X(z)=\inf\{\norm{b}:D_{k+1}(y)b=z\},
+  \qquad \inf\varnothing=+\infty .
+\]
+If \(z\) is a boundary, then the unique filler perpendicular to \(\ker D_{k+1}(y)\) has the smallest norm among all fillers.
+The worst cost for a unit boundary in degree \(k\) is
+\[
+ M_{X,k}(y)=\norm{D_{k+1}(y)^\dagger}
+ =\begin{cases}
+  1/\sigma_{\min}^+(D_{k+1}(y)), & \rank D_{k+1}(y)>0,\\
+  0, & \rank D_{k+1}(y)=0 ,
+ \end{cases}
+\]
+where \(\dagger\) denotes the Moore--Penrose inverse and \(\sigma_{\min}^+\) the smallest positive singular value.
+The set where \(D_{k+1}\) loses rank thus concerns upward filling, whereas the twisted Betti number in degree \(k\) depends on two differentials.
+In particular, the Betti number at a character gives rank information that can omit the order at which a positive singular value vanishes.
+
+\begin{itemize}
+\item \Cref{thm:p2-semialg} gives an exact dimension for visits to a nonempty compact semialgebraic target \(S\subset\T^d\) of dimension \(s<d\).
+For every \(A,\tau>0\), the dimension of the limsup of \(\dist(qx,S)<Aq^{-\tau}\) is
+\(\min\{d,s+(c+1)/(1+\tau)\}\), where \(c=d-s\).
+\item \Cref{thm:p2-xm} realizes these dimensions by attaching cells to \(\T^d\vee S^k\), with \(k>\max\{d,1\}\).
+If the norm of a tuple of integral Laurent polynomials is comparable to distance from its unitary zero set, their \(m\)-th powers yield dimension
+\(\min\{d,s+(c+1)m/(m+\alpha)\}\) at the threshold \(Cq^\alpha\), for every \(C,\alpha>0\).
+All the resulting complexes have the same Betti numbers at each complex character, including the example with a curved unitary zero set.
+\item \Cref{thm:p2-homotopy} gives uniform comparison of \(1+M_{X,k}\) under marked chain homotopy equivalence over \(\Lambda\).
+This implies equality of the pointwise limiting exponents and of the Hausdorff dimensions of their level sets.
+\item \Cref{thm:p2-knot} identifies the ratio of two marked filling costs with absolute Reidemeister torsion in the given two-bridge presentations.
+It also gives a criterion for the convergence of the logarithmic torsion averages to the Alexander Mahler measure under homogeneous polynomial avoidance.
+\end{itemize}
+
+For point targets, the dimension belongs to classical inhomogeneous approximation \cite{levesley-1998}.
+For a translate of a connected subtorus, integral quotient coordinates give a point target in the quotient and free coordinates along the subtorus.
+The proof for semialgebraic targets uses prime denominators with unrestricted residues and the ball mass transference principle of Beresnevich and Velani.
+The argument allows the centers to depend on the prime, in a setting distinct from approximation with reduced residues \cite{hauke-ramirez}.
+We make no claim of priority for the recurrence formula in this generality.
+The cell attachments follow Wang's realization of Laurent zero sets in \emph{Examples of topological spaces with arbitrary cohomology jump loci} \cite[arXiv:1304.0239, \S2]{wang-2016}.
+We compare the filling spectra obtained by raising the defining equations to different powers.
+For smooth complex quasi-projective varieties, the rank-one cohomology jump loci are finite unions of torsion translates of subtori \cite{budur-wang-2015}.
+Our construction uses finite CW complexes, for which Laurent zeros can give a curved component of a jump locus.
+Classical torsion and Mahler measure also describe homology growth in cyclic covers, while we average logarithms along the orbit of one character \cite{silver-williams-2002}.
+
+\section{Exact recurrence dimension for compact semialgebraic targets}
+\label{sec:p2-recurrence}
+
+We use the flat quotient metric \(d_{\T}\) from the Euclidean norm and the chord metric \(d_{\rm ch}\) from the inclusion in \(\C^d\).
+They satisfy \(4d_{\T}\le d_{\rm ch}\le 2\pi d_{\T}\), by the corresponding bounds for the sine on a half-period.
+Semialgebraicity refers to the realization of \(\T^d\) as the product of algebraic unit circles in \(\R^{2d}\).
+
+\begin{theorem}\label{thm:p2-semialg}
+Let \(S\subset\T^d\) be nonempty, compact and semialgebraic of dimension \(s<d\), and let \(c=d-s\).
+For \(A,\tau>0\) and either metric, define
+\[
+ \mathcal R_{\tau,A}(S)=
+ \{x\in\T^d:\dist(qx,S)<Aq^{-\tau}\text{ for infinitely many }q\in\N\}.
+\]
+Then
+\[
+ \dim_{\rm H}\mathcal R_{\tau,A}(S)=
+ \min\left\{d,\ s+\frac{c+1}{1+\tau}\right\}.
+\]
+The set has full Haar measure for \(\tau<1/c\) and zero Haar measure for \(\tau>1/c\).
+The dimension stays the same if we count only visits with \(qx\notin S\), or discard every \(x\) with any exact hit.
+\end{theorem}
+
+\begin{proof}
+Write \(\mathcal R^{\rm flat}\) and \(\mathcal R^{\rm ch}\) for recurrence in the flat and chord metrics, respectively.
+The comparison of the metrics gives the inclusions
+\[
+ \mathcal R^{\rm flat}_{\tau,A/(2\pi)}(S)
+ \subseteq \mathcal R^{\rm ch}_{\tau,A}(S)
+ \subseteq \mathcal R^{\rm flat}_{\tau,A/4}(S).
+\]
+We use flat balls below, with constants chosen so that the lower bound applies directly to both metrics.
+
+\emph{Covering.}
+The Yomdin--Gromov algebraic lemma gives finitely many parametrizations with bounded first derivatives for each positive-dimensional semialgebraic stratum of \(S\).
+We rescale into a unit cube and use Theorem~1 of Binyamini and Novikov's \emph{The Yomdin--Gromov algebraic lemma revisited} \cite[arXiv:2009.02082]{binyamini-novikov}.
+One can cover the strata by downward induction, starting with those of dimension \(s\) and repeating the lemma for each remaining positive dimension.
+At dimension zero the remaining semialgebraic set is finite, so this procedure covers all of \(S\).
+A grid in the parameter cube of each \(j\)-dimensional stratum gives \(O(r^{-j})\) balls of radius \(r\), since every parametrization is Lipschitz.
+We can center these balls on the target by doubling their radii, with a corresponding fixed adjustment of the grid size.
+The sum is \(O(r^{-s})\), and the metric comparison transfers the bound from the Euclidean chord metric to the flat metric.
+Equivalently, the bound transfers on a finite atlas of angular charts with bounded distortion on smaller charts that cover \(S\).
+
+With \(r=Aq^{-\tau}\), doubling the radii covers the open tube of width \(r\) around \(S\) in the flat metric.
+For either target metric, this flat tube suffices for the upper bound, since the chord metric is at least the flat metric.
+For all large \(q\), the inverse image of each flat ball under multiplication by \(q\) consists of \(q^d\) balls of radius \(2r/q\).
+This follows by lifting the small ball and using the \(q^d\) residue classes of the lattice modulo \(q\).
+The resulting Hausdorff covering sum with exponent \(h\) is bounded by a constant times
+\[
+ \sum_{q\ge Q} q^{d+\tau s-(1+\tau)h}.
+\]
+It tends to zero as \(Q\to\infty\) if \(h>s+(c+1)/(1+\tau)\).
+Taking \(h=d\) proves Haar nullity when \(\tau>1/c\), since the covering sum then bounds the Haar measure of each tail.
+
+\emph{A patch of the target and a set of primes.}
+A smooth stratum of dimension \(s\) has a tangent space on which some projection onto \(s\) angular coordinates is invertible.
+After permuting coordinates and applying the inverse function theorem, choose a graph \(\{(u,g(u)):u\in U\}\subset S\) over an open box \(U\subset\T^s\).
+For \(s=0\) we instead use one target point and take \(\T^0=U\) to be a singleton of measure one.
+
+Let \(p_n\) be the \(n\)-th prime and, for \(a\in\Z^s\setminus\{0\}\), put
+\[
+ W_N(u)=N^{-1}\sum_{n=1}^N e^{2\pi i p_n\langle a,u\rangle},
+ \qquad \int_{\T^s}|W_N(u)|^2\,du=1/N .
+\]
+The identity follows from orthogonality, since distinct primes give distinct frequencies \(p_n a\) for every fixed nonzero integral vector \(a\).
+Chebyshev's inequality and Borel--Cantelli at \(N=j^2\), applied to a countable sequence of positive tolerances, give \(W_{j^2}\to0\) almost everywhere.
+For \(j^2\le N<(j+1)^2\), the difference between \(W_N\) and \((j^2/N)W_{j^2}\) is at most \((2j+1)/N\).
+We intersect the full-measure sets for all nonzero \(a\) and apply Weyl's criterion to obtain equidistribution of \((p_nu)\) for almost every \(u\).
+
+Fix such a \(u\) and let \(\mathcal P(u)=\{p:pu\in U\}\), with all primes used when \(s=0\).
+For \(s>0\), the boundary of \(U\) is null, so \(\mathcal P(u)\) has relative density \(|U|>0\) among primes.
+Its reciprocal sum diverges by partial summation and the divergence of the sum of reciprocals of all primes.
+Indeed, its counting function is at least \((|U|/2)\) times the prime counting function for all sufficiently large arguments.
+Set \(\beta_p=g(pu)\), with the fixed normal target as \(\beta_p\) for \(s=0\).
+
+\emph{Boxes with moving centers.}
+Fix \(0<\sigma<1/c\) and \(a_0>0\).
+For \(p\in\mathcal P(u)\) large enough that \(2a_0p^{-\sigma}<1\), define
+\[
+ E_p=\{v\in\T^c:\norm{pv-\beta_p}_{\T,\infty}<a_0p^{-\sigma}\},
+ \qquad |E_p|=(2a_0)^c p^{-c\sigma}.
+\]
+Here \(|E|\) denotes Haar measure, and the quotient sup norm takes the maximum of the component distances to zero.
+For a coordinate interval \(I_{p,i}\) of radius \(a_0p^{-\sigma}\) centered at \(\beta_{p,i}\), its nonzero Fourier coefficients have modulus at most \(1/(\pi|n|)\).
+This bound follows by integrating a complex exponential over an interval, and translating the interval changes only the phases of its coefficients.
+Write \(E_{p,i}=\{v_i:pv_i\in I_{p,i}\}\).
+The Fourier pairing for \(|E_{p,i}\cap E_{\ell,i}|\) matches indices of the form \((j\ell,-jp)\), because \(p\) and \(\ell\) are coprime.
+Parseval's identity applies to the interval indicators in \(L^2\), and the resulting series of matched nonconstant terms is absolutely convergent.
+Removing its constant term gives
+\[
+ \big|\,|E_{p,i}\cap E_{\ell,i}|-|E_{p,i}||E_{\ell,i}|\,\big|
+ \le \sum_{j\ne0}\frac{1}{\pi^2 j^2p\ell}=\frac{1}{3p\ell}.
+\]
+Haar measure factors across coordinates, so both terms in the covariance of the box indicators are products of numbers in \([0,1]\).
+Telescoping the difference of these two products yields the shift-independent estimate
+\begin{equation}\label{eq:p2-box-covariance}
+ \big|\,|E_p\cap E_\ell|-|E_p||E_\ell|\,\big|\le\frac{c}{3p\ell}.
+\end{equation}
+For \(c\sigma<1\), this bound is \(o(|E_p||E_\ell|)\) as \(p\ell\to\infty\), since the product of the two measures is proportional to \((p\ell)^{-c\sigma}\).
+Put \(M_X=\sum_{p\le X}|E_p|\) and \(H_X=\sum_{p\le X}1/p\), with sums over the selected primes.
+We have \(H_X\to\infty\) and \(M_X/H_X\to\infty\), since \(|E_p|/(1/p)=(2a_0)^c p^{1-c\sigma}\to\infty\).
+In fact, any fixed lower bound on this ratio beyond a finite cutoff passes to the limit inferior of the ratio of sums.
+The diagonal variances are at most \(M_X\), and \eqref{eq:p2-box-covariance} bounds the sum of the off-diagonal terms by \((c/3)H_X^2\).
+Thus
+\[
+ \operatorname{Var}\left(\sum_{p\le X}1_{E_p}\right)
+ \le M_X+\tfrac{c}{3}H_X^2=o(M_X^2).
+\]
+Choose a subsequence along which the probabilities of falling below \(M_X/2\) are summable, using Chebyshev's inequality and the variance bound.
+Borel--Cantelli implies that almost every \(v\) belongs to infinitely many \(E_p\), for any fixed positive \(a_0\) and subcritical \(\sigma\).
+
+For \(\tau<1/c\), take \(\sigma=\tau\) and \(a_0=A/(4\pi\sqrt c)\).
+Every such box maps at scale \(p\) inside the required tube, since \((pu,\beta_p)\in S\) and the chord distance is at most \(2\pi\) times the flat distance.
+The recurrence set is a \(G_\delta\) set, since it is the intersection over \(Q\) of unions of open tubes pulled back at \(q\ge Q\).
+Fubini's theorem now gives full measure on \(\T^d\) because the normal sections have full measure for almost every \(u\).
+
+\emph{Mass transference and slicing.}
+Suppose \(\tau>1/c\), fix \(0<\sigma<1/c\), and put
+\[
+ \eta=\frac{c(1+\sigma)}{1+\tau},\qquad B_0=\frac{A}{4\pi},
+ \qquad r_p=B_0p^{-(1+\tau)} .
+\]
+For each selected prime choose a lift \(\widetilde\beta_p\in[0,1)^c\) and take closed Euclidean balls with centers \((\widetilde\beta_p+m)/p\) and radii \(r_p\).
+In the normal chart \((0,1)^c\) the residues \(m\in\{-1,0,\ldots,p\}^c\) suffice, including for the inflated radii used below.
+Indeed, if \(v\) lies in this chart and \(\norm{pv-\widetilde\beta_p-m}<1\), then every component of \(m\) is an integer between \(-1\) and \(p\).
+There are finitely many balls per prime, and their radii tend to zero in the sequence ordered by prime.
+Every original ball maps into the open target tube since
+\(d_{\rm ch}(p(u,v),(pu,\beta_p))\le 2\pi p r_p=(A/2)p^{-\tau}\).
+
+For the dimension function \(f(r)=r^\eta\), the inflated radius is \(r_p^{\eta/c}=B_0^{\eta/c}p^{-(1+\sigma)}\).
+The inflated balls contain the boxes on the normal chart if \(0<a_0<B_0^{\eta/c}/\sqrt c\), by the inequality between the Euclidean and sup norms.
+The enlarged limsup therefore has full Lebesgue measure in every ball inside the chart.
+To apply the global Euclidean statement, one may include the integer translates of each group of balls by vectors in \(\{-p,\ldots,p\}^c\).
+This enlarged sequence still has finitely many balls per prime, and its inflated limsup has full measure in every ball of \(\R^c\).
+On \((0,1)^c\) the extra translates leave both limsups unchanged, by the same residue bound once \(p r_p^{\eta/c}<1\).
+Since \(0<\eta<c\), the ratio \(r^{-c}f(r)\) is monotone, and the Hausdorff \(\eta\)-measure of every nonempty open ball is infinite.
+Beresnevich and Velani's ball mass transference principle now gives infinite Hausdorff \(\eta\)-measure for the original limsup in every ball inside the chart \cite[Theorem~2]{beresnevich-velani-mtp}.
+Thus the normal section of the recurrence set has infinite Hausdorff \(\eta\)-measure there for each of the selected tangential parameters.
+
+For \(s>0\), lift the recurrence set to a product of angular boxes inside \((0,1)^s\times(0,1)^c\), taking each box small enough to be bi-Lipschitz.
+The lifted set is Borel by the \(G_\delta\) description, and the qualifying tangential parameters have positive Lebesgue measure in the chosen tangential box.
+Use the slicing lemma with the normal plane \(\{0\}\times\R^c\) and the dimension functions \(r^{s+\eta}\) and \(r^\eta\).
+If the lifted set had finite Hausdorff \((s+\eta)\)-measure, then almost every normal slice would have finite Hausdorff \(\eta\)-measure.
+This contradicts the conclusion from mass transference on a set of tangential parameters of positive measure \cite[Lemmas~3--4]{beresnevich-velani-slicing}.
+The Hausdorff dimension is therefore at least \(s+\eta\), and for \(s=0\) the same bound follows directly from mass transference.
+As \(\sigma\uparrow1/c\), this gives the required lower bound for \(\tau>1/c\).
+
+At \(\tau=1/c\), the recurrence set contains the sets for all larger exponents with the same \(A\).
+Their dimensions tend to \(d\) as the exponents decrease to \(1/c\), which gives dimension \(d\) at the endpoint.
+The Haar measure at the endpoint remains open in this argument, since the variance bound there need not be \(o(M_X^2)\).
+
+Finally, \(S\) has Hausdorff dimension \(s\) by the covering bound and the smooth patch, and multiplication by \(q\) is locally a similarity.
+Hence \(\bigcup_{q\ge1}[q]^{-1}(S)\), the set of all exact hits, has Hausdorff dimension \(s\) by countable stability and is Haar null.
+The recurrence dimension is strictly greater than \(s\) for each finite \(\tau\), so deleting this union preserves the dimension.
+The limsup when only visits outside \(S\) count lies between the resulting difference and the unrestricted limsup, which proves the other assertion.
+\end{proof}
+
+\section{Betti-identical CW complexes with distinct exact filling spectra}
+\label{sec:p2-cellular}
+
+\begin{theorem}\label{thm:p2-xm}
+Let \(k>\max\{d,1\}\), and let \(F_1,\ldots,F_r\), with \(r\ge1\), be integral Laurent polynomials in \(d\) variables.
+Suppose that their common unitary zero set \(S\subset\T^d\) is nonempty and proper, and that
+\begin{equation}\label{eq:p2-distance}
+  \left(\sum_{i=1}^r|F_i(t(y))|^2\right)^{1/2}\asymp d_{\T}(y,S)
+  \quad\text{near }S.
+\end{equation}
+Put \(s=\dim S\) and \(c=d-s\).
+For each integer \(m\ge1\) there is a finite complex \(X_m\) marked by \(\pi_1(X_m)=\Z^d\), with a marked cellular cycle \(z\) in degree \(k\), such that
+\[
+ \Fill_y^{X_m}(z)=\left(\sum_{i=1}^r |F_i(t(y))|^{2m}\right)^{-1/2},
+\]
+where the cost is infinite on \(S\).
+The twisted Betti numbers agree across all \(m\), in every degree and at every character in \((\C^*)^d\).
+For every \(C,\alpha>0\),
+\[
+ \dim_{\rm H}\{x:\Fill_{qx}^{X_m}(z)> Cq^\alpha\text{ infinitely often}\}
+   =\min\left\{d,\ s+\frac{(c+1)m}{m+\alpha}\right\}.
+\]
+The dimension is the same if we count only finite costs or use \(M_{X_m,k}\) in place of the marked cost.
+\end{theorem}
+
+\begin{proof}
+Start with \(\T^d\vee S^k\), with one vertex in the standard product CW structure of the torus.
+Its universal cover is \(\R^d\) with one sphere of dimension \(k\) attached at each lattice point.
+It is \((k-1)\)-connected, since a map from a sphere of smaller dimension is homotopic into the contractible torus cover by cellular approximation.
+The Hurewicz isomorphism identifies its \(k\)-th homotopy group with the free rank-one \(\Z[\Z^d]\)-module on a chosen lift of the sphere \cite{hatcher}.
+For each \(i\), attach a cell of dimension \(k+1\) along the projection of a map that represents \(F_i^m\) times this lift.
+The dimensions of the attached cells leave the fundamental group unchanged, and the inequality \(k>d\) keeps the torus cells below degree \(k\).
+The cellular complex over the group ring therefore splits into the torus complex and the two-term complex
+\[
+  \Lambda^r\xrightarrow{(F_1^m,\ldots,F_r^m)}\Lambda z
+  \qquad\text{in degrees }k+1,k .
+\]
+The sphere generator \(z\) is a unit cycle after specialization, with the norm given by the chosen lift.
+
+At any complex character the row has rank zero precisely on the common complex zero set of the \(F_i\), and rank one elsewhere.
+If that rank is \(h\), the sphere block contributes \(1-h\) to the Betti number in degree \(k\) and \(r-h\) in degree \(k+1\).
+The torus block is independent of \(m\), which proves the assertion about every degree, including at the trivial character.
+Reduced cohomology jump loci agree as well, since cohomology with a character is dual to homology with the inverse character.
+
+For a nonzero row \(w=(F_i(t(y))^m)_i\), the column \(w^*/\norm{w}^2\) fills \(z\) and is perpendicular to the kernel of \(w\).
+Its norm is \(1/\norm{w}\), which also equals \(M_{X_m,k}(y)\) because the row is the only differential in degree \(k+1\).
+At a zero row the marked cost is infinite and \(M_{X_m,k}\) is zero, according to their respective definitions.
+The inequalities
+\[
+ r^{1-m}\left(\sum_i|F_i(t(y))|^2\right)^m
+  \le\sum_i|F_i(t(y))|^{2m}
+  \le\left(\sum_i|F_i(t(y))|^2\right)^m
+\]
+and \eqref{eq:p2-distance} bound the finite cost near \(S\) between \(L d_{\T}(y,S)^{-m}\) and \(U d_{\T}(y,S)^{-m}\) for some \(0<L\le U\).
+The cost is bounded on the compact complement of a neighborhood of \(S\), so the bounds suffice for every sufficiently large \(q\).
+
+The zero set is semialgebraic in the real and imaginary coordinates of the unit circles, since inversion on the circle is complex conjugation.
+It has empty interior because some \(F_i(t(y))\) is a nonzero real-analytic function on the connected torus, and consequently \(s<d\).
+For the finite-cost limsup, the lower and upper tubes have radii \((L/C)^{1/m}q^{-\alpha/m}\) and \((U/C)^{1/m}q^{-\alpha/m}\), respectively.
+We count visits outside \(S\) in both tubes, so \cref{thm:p2-semialg} gives the formula with \(\tau=\alpha/m\).
+If we allow infinite costs, the difference is contained in the union of exact hits, which has dimension \(s\).
+\end{proof}
+
+\begin{example}\label{ex:p2-curve}
+Take \(d=2\), \(k=3\), and a single Laurent polynomial
+\[
+ F(t_1,t_2)=t_1+t_1^{-1}+t_2+t_2^{-1}-1 .
+\]
+Put \(G(y)=F(t(y))=2\cos(2\pi y_1)+2\cos(2\pi y_2)-1\).
+Its gradient has entries \(-4\pi\sin(2\pi y_i)\), so every critical coordinate is zero or one half modulo one.
+The critical values are \(-5,-1,3\), and \(G(1/3,0)=0\), so the zero set is a nonempty regular curve.
+The regular value theorem gives local coordinates with \(G\) as the normal coordinate, and smaller such charts have bounded distortion.
+On a finite cover of the compact zero set, these charts give \(d_{\T}(y,S)\le C_1|G(y)|\) for \(y\) sufficiently close to \(S\).
+The reverse estimate follows from the global bound on the gradient by comparing each \(y\) to a nearest point of \(S\).
+
+At \((1/3,0)\), write the curve as \(y_1=h(y_2)\) for small \(y_2\).
+Here \(G_1=-2\pi\sqrt3\), \(G_2=0\), and \(G_{22}=-8\pi^2\), so
+\[
+ h'(0)=0,\qquad h''(0)=-G_{22}/G_1=-4\pi/\sqrt3 .
+\]
+This gives curvature of magnitude \(4\pi/\sqrt3\) in the flat coordinates at that point.
+In particular, no translate of a positive-dimensional subtorus contained in the curve can pass through that point, since such a translate is locally straight.
+The connected curve component through this point is therefore curved and cannot be a translated subtorus.
+
+In this example the degree-three homology over \(\Lambda\) is \(\Lambda/(F^m)\), with annihilator \((F^m)\).
+These ideals are distinct for distinct \(m\), since \(F\) is a nonzero nonunit in the Laurent polynomial domain.
+The complexes therefore belong to distinct marked chain homotopy types over \(\Lambda\), despite all their pointwise Betti numbers agreeing.
+\end{example}
+
+For distinct \(m,m'\), the two dimensions differ exactly when \(\alpha>\min\{m,m'\}/c\), for every common threshold constant \(C>0\).
+Indeed, the uncapped formula increases strictly with \(m\), and the smaller value falls below \(d\) as soon as \(\alpha>\min\{m,m'\}/c\).
+Thus even the entire reduced collection of jump loci, at every depth and in every degree, fails to determine these exact dimensions.
+The example also gives arbitrarily large divergence orders on one smooth reduced locus, which rules out a universal first-order bound in terms of distance alone.
+The defining ideals can retain the powers that disappear on reduction, as the annihilators in \cref{ex:p2-curve} illustrate.
+\Cref{fig:p2-3d-curved-multiview,fig:p2-3d-xm-progression,fig:p2-3d-torus-embed} visualize these curved singular walls on the flat fundamental square and on the embedded two-torus $\T^2 \hookrightarrow \R^3$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/engine3d/p2_3d_curved_locus_multiview.png}
+\caption{Three views of $\log(1 + |F(y)|^{-1})$ on $\T^2 = [-\tfrac{1}{2}, \tfrac{1}{2})^2$ for the curved characteristic oval $F(y) = 2\cos(2\pi y_1) + 2\cos(2\pi y_2) - 1 = 0$ of \cref{ex:p2-curve}, sampled on a $144 \times 144$ grid and capped at $4.2$.
+Left: an oblique relief that shows the continuous curved ridge rising above the flat torus floor.
+Center: an orthographic unlit top-down map with golden markers at the curvature points $(\pm \tfrac{1}{3}, 0)$ and $(0, \pm \tfrac{1}{3})$, where the flat curvature has magnitude $4\pi/\sqrt{3}$.
+Right: a low-angle profile that shows the steep symmetric decay away from the smooth oval.}
+\label{fig:p2-3d-curved-multiview}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/engine3d/p2_3d_xm_progression.png}
+\caption{Locked-scale comparison of $\log(1 + |F(y)|^{-m})$ for the Betti-identical complexes $X_1$, $X_2$, and $X_3$ of \cref{thm:p2-xm,ex:p2-curve}, capped at $5.2$ with shared camera angle and colormap.
+All three complexes share the same reduced characteristic oval and identical twisted Betti numbers at every character.
+Yet raising the multiplicity $m$ visibly widens the high-cost wall around the oval, which shifts the exact recurrence dimension from $1 + 2/(1+\alpha)$ to $1 + 4/(2+\alpha)$ and $1 + 6/(3+\alpha)$.}
+\label{fig:p2-3d-xm-progression}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/engine3d/p2_3d_curved_torus_embed.png}
+\caption{Intrinsic embeddings of the curved filling landscapes on the three-dimensional torus $\T^2 \hookrightarrow \R^3$ ($160 \times 160$ mesh, radial displacement proportional to $\log(1 + |F(y)|^{-m})$, capped at $4.8$).
+The red curve traces the exact characteristic oval $\{2\cos(2\pi y_1) + 2\cos(2\pi y_2) = 1\}$.
+Left: the $m = 1$ complex $X_1$ forms a crisp closed crest around the torus.
+Right: the $m = 2$ complex $X_2$ thickens the same crest into a broader high-cost band without changing the underlying zero set.}
+\label{fig:p2-3d-torus-embed}
+\end{figure}
+
+\section{Marked cellular chain-homotopy invariance}
+\label{sec:p2-invariance}
+
+\begin{theorem}\label{thm:p2-homotopy}
+Suppose that the based cellular complexes of two finite marked CW complexes \(X,X'\) are chain homotopy equivalent over the same \(\Lambda=\C[\Z^d]\).
+Then for each fixed degree \(k\),
+\[
+  1+M_{X,k}(y)\asymp 1+M_{X',k}(y)
+  \qquad (y\in\T^d)
+\]
+with uniform constants.
+Consequently, both sides have the same power-law divergence orders and the same level sets, with their Hausdorff dimensions, for the exponent
+\[
+ \omega_{X,k}(x)=\limsup_{q\to\infty}\frac{\log(1+M_{X,k}(qx))}{\log q}.
+\]
+The comparison also identifies the dimension of a threshold limsup whenever that dimension is independent of the positive multiplicative threshold constant for one model.
+\end{theorem}
+
+\begin{proof}
+Write \(f\colon C(X;\Lambda)\to C(X';\Lambda)\) and \(g\colon C(X';\Lambda)\to C(X;\Lambda)\) for the chain maps.
+Choose homotopies \(H,H'\) with \(gf-\id=DH+HD\) and \(fg-\id=D'H'+H'D'\).
+These identities hold under every evaluation of the Laurent coefficients, and the evaluated maps are continuous on the compact unitary torus.
+
+At a fixed character, let \(z\) be a boundary of degree \(k\) in \(X\).
+As \(f\) is a chain map, \(f_k z\) is a boundary in \(X'\), so choose its minimum-norm filler \(b\).
+Since \(D_kz=0\), the chain \(g_{k+1}b-H_k z\) fills \(z\), by
+\[
+ D_{k+1}(g_{k+1}b-H_kz)=g_k f_k z-D_{k+1}H_kz=z .
+\]
+In particular, this formula works if \(f_k z=0\), with \(b=0\).
+Taking norms and then the supremum over unit boundaries gives
+\[
+  M_{X,k}(y)\le
+    \norm{g_{k+1}(y)}\norm{f_k(y)}M_{X',k}(y)+\norm{H_k(y)} .
+\]
+If the boundary space is zero, the estimate holds with \(M_{X,k}(y)=0\).
+The reverse bound follows by using \(f_{k+1},g_k,H'_k\) in the same argument.
+Compactness bounds all these norms uniformly and proves the comparison after adding one.
+A lattice change of marking transports this comparison by the induced torus automorphism, which is bi-Lipschitz and commutes with multiplication by \(q\).
+
+The comparison bounds the difference of the logarithms of \(1+M\) uniformly, so dividing by the logarithm of the scale gives the same divergence order.
+This applies to approaches to a locus and to the sequence \(qx\), and equality of \(\omega\) gives equality of its exact level sets.
+For \(C,\alpha>0\), write \(E_X(C,\alpha)=\{x:M_{X,k}(qx)>Cq^\alpha\text{ infinitely often}\}\).
+If the comparison uses a common constant \(K\ge1\) in both directions, then
+\[
+ E_X(2KC,\alpha)\subset E_{X'}(C,\alpha)\subset E_X(C/(2K),\alpha).
+\]
+The additive one is absorbed by these factors for sufficiently large \(q\).
+This proves the dimension transfer when the two outer dimensions agree, in particular for the dimensions of \cref{thm:p2-xm}.
+\end{proof}
+
+\section{Knot complements, Reidemeister torsion, and Alexander Mahler measures}
+\label{sec:p2-knots}
+
+Let \(K\) be a knot in \(S^3\), and mark its exterior by sending a positive meridian to \(1\in\Z\).
+Write \(\Delta_K\) for its Alexander polynomial up to multiplication by \(\pm t^j\), and use the logarithmic Mahler measure
+\[
+ m(\Delta_K)=\int_0^1\log|\Delta_K(e^{2\pi i u})|\,du.
+\]
+We take absolute Reidemeister torsion in the convention that gives \(1/|t-1|\) for the circle with its meridian evaluated at \(t\ne1\).
+Write \(r_\beta(q)=d_{\T}(qx,\beta)\) for a target angle \(\beta\in\T\).
+
+\begin{theorem}\label{thm:p2-knot}
+At \(t=e^{2\pi i y}\ne 1\) with \(\Delta_K(t)\ne0\), the specialized complex of the exterior is acyclic and has absolute torsion
+\[
+ \tau(K;\mathcal L_y^\vee)=\frac{|\Delta_K(t)|}{|t-1|}.
+\]
+Use the Schubert meridional presentation of a two-bridge knot, and write \(\Fill_y^{(0)}\) for the cost to fill its sole vertex.
+Write \(\Fill_y^{(1)}\) for the cost to fill the unit cycle \((1,-1)/\sqrt2\) in the same presentation.
+Then \(\Fill_{qx}^{(0)}/\Fill_{qx}^{(1)}=\tau(K;\mathcal L_{qx}^\vee)\) at every acyclic orbit character.
+For such a presentation and a torsion root angle \(\beta\) of multiplicity \(h\), the limsup of
+\(\Fill_{qx}^{(1)}>Cq^\alpha\) with \(qx\) in a fixed sufficiently small neighborhood of \(\beta\) has dimension
+\(\min\{1,2h/(h+\alpha)\}\) for every \(C,\alpha>0\).
+The same dimension holds if only finite costs count.
+
+For averaging, let \(x\) be irrational, suppose that its orbit avoids every non-torsion unimodular root angle, and assume that there are \(b,\nu>0\) with
+\begin{equation}\label{eq:p2-homogeneous}
+ r_0(q)\ge bq^{-\nu}\qquad(q\ge1).
+\end{equation}
+Then all orbit characters are acyclic, and
+\begin{equation}\label{eq:p2-mahler}
+ \lim_{N\to\infty}\frac1N\sum_{q=1}^N\log\tau(K;\mathcal L_{qx}^\vee)=m(\Delta_K)
+\end{equation}
+if and only if for each non-torsion unimodular root \(e^{2\pi i\beta}\) of \(\Delta_K\),
+\begin{equation}\label{eq:p2-inhomogeneous}
+ \log(1/r_\beta(q))=o(q)\qquad(q\to\infty).
+\end{equation}
+Polynomial avoidance at every unimodular root suffices in \eqref{eq:p2-inhomogeneous}, and all the hypotheses hold for almost every \(x\).
+\end{theorem}
+
+\begin{proof}
+\emph{Torsion of the exterior.}
+The compact exterior has a finite two-dimensional spine obtained by collapsing tetrahedra across faces along a dual tree rooted at the boundary.
+Collapsing a maximal tree in its one-skeleton gives a based cellular model with one vertex and, by Euler characteristic zero, one fewer two-cell than one-cell.
+These collapses preserve absolute torsion, since an elementary pair contributes a factor of modulus one with unitary coefficients \cite{milnor-1962}.
+Choose lifts along the maximal tree, so that each tree edge cancels against its terminal vertex with coefficient one.
+
+Let \(R=\Z[t^{\pm1}]\), and let \(n_j\) be the images of the one-cells under the marking.
+Their greatest common divisor is one, since the meridian homomorphism is onto and these loops generate the fundamental group.
+The row \((t^{n_j}-1)_j\) becomes \((t-1,0,\ldots,0)\) by invertible operations over \(R\) with determinants \(\pm t^a\).
+Indeed, a step \(n_i\mapsto n_i-n_j\) replaces column \(i\) by \(t^{-n_j}\) times the difference of columns \(i\) and \(j\).
+Swaps and sign changes of an exponent also give invertible operations with unit determinant up to a sign and a power of \(t\).
+The Euclidean algorithm on the exponents thus gives the claimed row and a free basis of its kernel.
+
+In that basis the boundary from degree two takes values in the kernel and gives a square presentation matrix \(P\) for the Alexander module.
+Its determinant is \(\Delta_K\) up to a unit, since the square matrix gives just one maximal minor for the order of the Alexander module \cite[\S2]{silver-williams-2002}.
+This also gives \(\Delta_K(1)=\pm1\), since at \(t=1\) the ordinary first homology is freely generated by a meridian.
+Indeed, the first vector of the new basis has marking one, and all the other vectors have zero image in ordinary first homology.
+Thus \(P(1)\) has zero cokernel over \(\Z\) and determinant a unit.
+
+At \(t\ne1\) with \(\det P(t)\ne0\), the specialized complex is acyclic and the two determinants contribute \(|\det P(t)|/|t-1|\) in the chosen torsion convention.
+The basis operations have determinant of modulus one on the unit circle, so this is also the absolute torsion in the cellular bases.
+In any based acyclic two-dimensional complex with orthonormal cellular bases, the same torsion is
+\[
+ \frac{\prod\sigma^+(D_2)}{\prod\sigma^+(D_1)} .
+\]
+To see this, use the orthogonal decomposition of the middle chain space into \(\im D_2\) and its orthogonal complement.
+The two relevant restrictions have determinant moduli given by the products of their positive singular values, and the basis changes are unitary.
+
+\emph{Two-bridge presentations and filling.}
+In the Schubert convention, write the knot as \(S(P_0,Q_0)\), where \(P_0,Q_0\) are coprime odd integers with \(P_0>1\) and \(|Q_0|<P_0\).
+Its meridional presentation is \(\langle a,b\mid w a w^{-1} b^{-1}\rangle\), where \(w\) alternates \(a,b\) starting with \(a\).
+The word has \(P_0-1\) letters, with sign \(\epsilon_j=(-1)^{\lfloor jQ_0/P_0\rfloor}\) at position \(j\).
+In the Schubert diagram the two overpasses give the meridians, and the successive underpass conjugations give the alternating word by Wirtinger's rule \cite[\S1.2, Exercise~22]{hatcher}.
+
+Let \(e=\sum_j\epsilon_j\), and let \(B_a(w)\) be the Fox derivative of \(w\) with respect to \(a\), evaluated by \(a,b\mapsto t\).
+A positive letter \(a\) contributes \(t^E\) and a negative letter \(a^{-1}\) contributes \(-t^{E-1}\), where \(E\) is the exponent sum of the preceding letters.
+The derivative of the inverse word and the product rule give the evaluated derivative of the relator as \(f_K=(1-t)B_a(w)+t^e\).
+The evaluated derivative with respect to \(b\) is \(-f_K\), since the two Fox derivatives satisfy the boundary identity with \(D_1=(t-1,t-1)\).
+It follows that the exact cellular matrices and the Alexander module of this presentation are
+\[
+ D_1=(t-1,t-1),\qquad D_2=(f_K,-f_K)^{\mathsf T},\qquad H_1(\widetilde X;\Z)=R/(f_K),
+\]
+where \(\widetilde X\) is the infinite cyclic cover of the presentation complex.
+The cover has the same fundamental group as the infinite cyclic cover of the knot exterior, namely the kernel of the meridian homomorphism.
+Its first homology therefore gives the Alexander module of \(K\), so \(f_K\) agrees with \(\Delta_K\) up to a unit.
+
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+\(K\) & \((P_0,Q_0)\) & \(w\) & \(f_K(t)\) \\
+\midrule
+\(3_1\) & \((3,1)\) & \(ab\) & \(t^2-t+1\) \\
+\(4_1\) & \((5,3)\) & \(ab^{-1}a^{-1}b\) & \(3-t-t^{-1}\) \\
+\(5_2\) & \((7,3)\) & \(aba^{-1}b^{-1}ab\) & \(2t^2-3t+2\) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The two matrices have positive singular values \(\sqrt2|t-1|\) and \(\sqrt2|f_K(t)|\), respectively, at the acyclic characters.
+The prescribed unit chains span the respective images, so their filling costs are the reciprocals of those singular values.
+This gives the stated ratio, with the two costs taken in these particular cellular models.
+
+For a unimodular root of multiplicity \(h\), factorization makes \(\Fill_y^{(1)}\) comparable to \(d_{\T}(y,\beta)^{-h}\) near the root, away from the root itself.
+Sandwiching the limsup between two tubes of exponent \(\alpha/h\) about the point \(\beta\) gives its dimension by \cref{thm:p2-semialg}.
+The exact-hit clause of that theorem gives the same dimension when the marked cost must be finite.
+For the trefoil, the two roots are simple with angles \(\pm1/6\), and their union gives dimension \(\min\{1,2/(1+\alpha)\}\).
+The figure-eight polynomial has real roots \((3\pm\sqrt5)/2\) off the unit circle.
+For \(5_2\), the roots \((3\pm i\sqrt7)/4\) have modulus one and are non-torsion, since their irreducible quadratic over \(\Q\) is nonmonic in primitive integral form.
+Thus these roots require the inhomogeneous condition in the averaging assertion.
+Jensen's formula gives respective Mahler measures \(0\), \(\log((3+\sqrt5)/2)\), and \(\log 2\).
+
+\emph{Control of logarithms along the orbit.}
+If \(\beta\) has finite order \(b_0\), then \eqref{eq:p2-homogeneous} gives
+\[
+ r_\beta(q)\ge b_0^{-1}r_0(b_0q)\ge b b_0^{-1-\nu}q^{-\nu}.
+\]
+This includes the pole at zero and the torsion angles of the numerator.
+At every specified target, the lower bound \(r_\beta(q)\ge b_\beta q^{-\mu_\beta}\) with \(b_\beta,\mu_\beta>0\) implies \eqref{eq:p2-inhomogeneous}.
+For almost every \(x\), Borel--Cantelli gives such a bound at all the specified angles, including zero, with any fixed exponent greater than one.
+Indeed, multiplication by \(q\) preserves Haar measure, so each set of violations of \(r_\beta(q)\ge q^{-\mu_\beta}\) has measure at most \(2q^{-\mu_\beta}\).
+We discard exact hits, a countable set, and decrease the lower bound constant to cover the finitely many exceptional indices.
+
+Assume first that the target has polynomial avoidance with constants \(b_\beta,\mu_\beta>0\).
+If two indices \(q<q'\) satisfy \(r_\beta<2^{-j}\), then
+\[
+ b(q'-q)^{-\nu}\le r_0(q'-q)<2^{1-j}.
+\]
+The gap is greater than \((b/2)^{1/\nu}2^{j/\nu}\), so the number of hits among \(1,\ldots,N\) is at most \(1+(N-1)(2/b)^{1/\nu}2^{-j/\nu}\).
+For \(0<\varepsilon\le1/2\), set \(J=\lfloor\log_2(1/\varepsilon)\rfloor\) and \(L_N=\lceil\log_2(N^{\mu_\beta}/b_\beta)\rceil\).
+The part with \(r_\beta(q)<\varepsilon\) lies in shells \([2^{-j-1},2^{-j})\) with \(J\le j\le L_N\), and each term there has \(|\log r_\beta(q)|\le(j+1)\log 2\).
+It follows that
+\begin{equation}\label{eq:p2-tail}
+ \frac1N\sum_{\substack{q\le N\\ r_\beta(q)<\varepsilon}} |\log r_\beta(q)|
+ \ll \frac{(1+\log N)^2}{N}+\varepsilon^{1/\nu}\log(1/\varepsilon).
+\end{equation}
+The first term sums the extra one in the count over \(O(1+\log N)\) shells.
+The second term bounds the sum of \((j+1)2^{-j/\nu}\) for \(j\ge J\) by a constant times \((J+1)2^{-J/\nu}\).
+
+For a non-torsion target that satisfies \eqref{eq:p2-inhomogeneous} and avoids exact hits, choose \(L_N'\) as the first nonnegative integer for which \((b/2)^{1/\nu}2^{L_N'/\nu}\ge N\).
+There is at most one index with \(r_\beta(q)<2^{-L_N'}\), by the gap estimate.
+The shells with \(J\le j<L_N'\) obey the same bound as in \eqref{eq:p2-tail} because \(L_N'=O(1+\log N)\).
+The possible remaining term divided by \(N\) tends to zero since
+\[
+ \max_{1\le q\le N}\frac{\log(1/r_\beta(q))}{N}\longrightarrow 0.
+\]
+For any tolerance, \eqref{eq:p2-inhomogeneous} bounds the numerator by that tolerance times \(q\) beyond a fixed index, and finitely many earlier values are bounded.
+This proves that the limit superior of the tail average in either case tends to zero as \(\varepsilon\downarrow0\).
+
+Factoring the numerator and denominator gives, for some continuous \(g\) and root multiplicities \(h_\beta\),
+\begin{equation}\label{eq:p2-log-split}
+ \log\tau(K;\mathcal L_y^\vee)
+    =g(y)+\sum_\beta h_\beta\log d_{\T}(y,\beta)-\log d_{\T}(y,0).
+\end{equation}
+In fact, the quotient of the chord distance by the angular distance extends to a positive continuous function even at the corresponding root.
+The sum runs over the distinct unimodular root angles, none equal to zero by \(\Delta_K(1)=\pm1\), and repeated roots enter through their multiplicities.
+Replace each distance by its maximum with \(\varepsilon\) inside the logarithm and apply Weyl's equidistribution theorem for the irrational rotation by \(x\).
+The error in the orbit averages vanishes after taking \(N\to\infty\) and then \(\varepsilon\downarrow0\), by the bounds on the tails.
+The error in the Haar integral also tends to zero, since \(\log d_{\T}(\cdot,\beta)\) is integrable at each angle.
+Jensen's formula gives Haar mean zero for \(\log|e^{2\pi i y}-1|\), so the limit is \(m(\Delta_K)\).
+
+To prove necessity, write \(a_q=\log\tau(K;\mathcal L_{qx}^\vee)\) and suppose that the Cesàro means converge to a finite value.
+Subtracting successive partial sums after division by \(q\) shows that \(a_q/q\to0\).
+For any numerator root \(\beta\), all the other numerator factors are bounded above in logarithm, and \eqref{eq:p2-homogeneous} bounds the denominator term by \(O(1+\log q)\).
+Thus \(a_q\le h_\beta\log r_\beta(q)+O(1+\log q)\), so \(\log(1/r_\beta(q))=o(q)\).
+This proves necessity for each non-torsion angle independently, even in the presence of other roots.
+\end{proof}
+
+\begin{example}\label{ex:p2-liouville}
+For \(4_1\), the numerator average converges for every irrational \(x\), since its logarithm is continuous on the unit circle.
+There are nevertheless irrational \(x\) for which the log torsion averages have infinite limit superior.
+Set \(a_1=1\), \(a_{j+1}=10^{3a_j}\), \(x=\sum_{j\ge1}10^{-a_j}\), and \(N_j=10^{a_j}\).
+The decimal has arbitrarily long gaps of zeros between ones and is irrational, since an eventually periodic decimal with infinitely many ones has bounded gaps.
+The part of \(N_jx\) through index \(j\) is an integer, and its positive tail is bounded by \(2N_j10^{-a_{j+1}}\).
+Consequently
+\[
+ |e^{2\pi i N_j x}-1|\le4\pi N_j10^{-a_{j+1}}<e^{-N_j^2}
+\]
+for all sufficiently large \(j\), since \(a_{j+1}=N_j^3\).
+In particular, these rational approximations make \(x\) a Liouville number.
+On the unit circle \(|\Delta_{4_1}(t)|=3-2\cos(\arg t)\ge1\), so each logarithmic torsion term is at least \(-\log 2\).
+At \(q=N_j\), the logarithmic torsion exceeds \(N_j^2\) by the bound on the denominator.
+The Cesàro mean at \(N=N_j\) is therefore at least \(N_j-\log 2\) for all sufficiently large \(j\).
+\end{example}
