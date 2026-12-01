@@ -7,6 +7,10 @@ import InfoTop.WedgeRow
 import InfoTop.ReverseDivisibility
 import InfoTop.ChebyshevNewton
 import InfoTop.HigherDegreeCore
+import InfoTop.CurvedLocus
+import InfoTop.GaugeNoGo
+import InfoTop.CoverFourier
+import InfoTop.HeisenbergSpectrum
 
 /-! Axiom audit: one `#print axioms` line for every public theorem of the companion. -/
 
@@ -116,3 +120,48 @@ import InfoTop.HigherDegreeCore
 #print axioms InfoTop.heisGram_charDet_eq_zero_iff
 #print axioms InfoTop.heisS2_le_eight
 #print axioms InfoTop.lamMinus_bounds
+
+-- CurvedLocus
+#print axioms InfoTop.curve_slice
+#print axioms InfoTop.G_sub_H
+#print axioms InfoTop.golden_zero
+#print axioms InfoTop.sixth_quarter_zero
+#print axioms InfoTop.order_three_zero
+#print axioms InfoTop.curvature_bracket_pos
+#print axioms InfoTop.curved_slice_witness_bound
+#print axioms InfoTop.bulge_row_norm_sq
+#print axioms InfoTop.bulge_comparison
+
+-- GaugeNoGo
+#print axioms InfoTop.norm_one_sub_conj
+#print axioms InfoTop.heis_D1_mul_D2
+#print axioms InfoTop.torus_D1_mul_D2
+#print axioms InfoTop.exists_phase_conj
+#print axioms InfoTop.diagonal_mem_unitaryGroup
+#print axioms InfoTop.one_face_torus_diag_collapse
+#print axioms InfoTop.fillsWith_of_isometric_intertwine
+#print axioms InfoTop.norm_euclConj
+#print axioms InfoTop.euclConj_euclConj
+#print axioms InfoTop.matCLM_map_conj
+#print axioms InfoTop.matCLM_map_conj_symm
+#print axioms InfoTop.conj_matrix_gram_equiv
+#print axioms InfoTop.heis_fillsWith_conj_iff
+#print axioms InfoTop.torus_fillsWith_conj_iff
+
+-- CoverFourier
+#print axioms InfoTop.char_orthogonality
+#print axioms InfoTop.zmodPi_char_orthogonality
+#print axioms InfoTop.dft_translate
+#print axioms InfoTop.dft_conv
+#print axioms InfoTop.char_dual_orthogonality
+#print axioms InfoTop.dft_parseval
+#print axioms InfoTop.dft_norm_sq
+#print axioms InfoTop.blockDiag_apply
+#print axioms InfoTop.fillsWith_blockDiag_iff
+
+-- HeisenbergSpectrum
+#print axioms InfoTop.heisD2_eq_transpose
+#print axioms InfoTop.heisGram_eq_map_conj
+#print axioms InfoTop.heisPaperGram_charDet_eq_zero_iff
+#print axioms InfoTop.lamMinus_pos
+#print axioms InfoTop.lamMinus_lt_lamPlus

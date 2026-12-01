@@ -1,0 +1,667 @@
+\section{Multivariable uniformity and variable-width curved spectra}
+\label{sec:p3-anisotropic}
+
+A single distance exponent need not describe a multivariable filling profile.
+We first give an exact criterion for such an exponent.
+We then compute a curved example in which two different scales determine the
+recurrence spectrum. The geometry is illustrated in
+\cref{fig:p3-3d-anisotropic}; the resulting spectrum appears in
+\cref{fig:p3-phase-transition}.
+
+\subsection{Uniformity through minors and orders along arcs}
+
+Let $A(y)$ be a Laurent-polynomial matrix on $\T^d$, evaluated at
+$t_j=e^{2\pi i y_j}$. Let $R\ge1$ be its maximum rank, and suppose that
+$D=\{y:\rank A(y)<R\}$ is nonempty.
+Off $D$, write $M(y)=1/\sigma_R(y)$, where $\sigma_R$ is the smallest positive
+singular value. Define
+\begin{equation}
+ \Delta_j(y)=\sum_{\substack{|I|=|J|=j}}|\det A_{I,J}(y)|^2,
+ \qquad \Delta_0=1,\qquad \delta(y)=d_{\mathrm{ch}}(y,D).
+ \label{eq:p3-minors}
+\end{equation}
+Here $d_{\mathrm{ch}}$ is chord distance in the standard real algebraic model
+$(S^1)^d\subset\R^{2d}$. It is semialgebraic and comparable to flat distance.
+All comparisons near $D$ below are uniform on a punctured neighborhood.
+
+\begin{theorem}[Necessary and sufficient uniformity criterion]
+\label{thm:p3-uniformity}
+For $\rho\in\Q_{>0}$, the following conditions are equivalent:
+\begin{enumerate}
+\item $M(y)\asymp\delta(y)^{-\rho}$ off $D$ near $D$.
+\item $\Delta_R(y)\asymp\delta(y)^{2\rho}\Delta_{R-1}(y)$ there.
+\item Every Nash arc $\gamma$ in the real algebraic torus, with
+$\gamma(0)\in D$ and $\gamma(t)\notin D$ for $t>0$, satisfies
+\begin{equation}
+ \nu_R(\gamma)-\nu_{R-1}(\gamma)
+       =\rho\,\ord_t\delta(\gamma(t)).
+ \label{eq:p3-arc-criterion}
+\end{equation}
+Here $\nu_j$ is the minimum order of the $j$-minors along the arc, and
+$\nu_0=0$.
+\end{enumerate}
+If a positive real exponent satisfies the first condition, it is rational.
+
+A sufficient structural test is available on a smooth patch of $D$.
+Suppose bounded analytic row and column operations, with bounded inverses,
+reduce $A$ to a uniformly invertible block and a block
+\[
+ B(z,w)=P_m(z,w)+O(|z|^{m+1}),\qquad m\ge1,
+\]
+where $z$ is normal to $D$ and $P_m$ is homogeneous of degree $m$ in $z$.
+Assume that $P_m$ has the same positive rank as $B$ off $D$.
+Assume also that its smallest positive singular value has a uniform positive
+lower bound for $|z|=1$ throughout the patch.
+Then $M\asymp\delta^{-m}$ on that patch.
+\end{theorem}
+
+\begin{proof}
+Let $\lambda_1\ge\cdots\ge\lambda_R>0$ be the squared positive singular
+values off $D$. Cauchy--Binet on exterior powers gives
+\[
+ \Delta_R=\prod_{i=1}^R\lambda_i,
+ \qquad \frac{\Delta_{R-1}}{\Delta_R}=\sum_{i=1}^R\lambda_i^{-1}.
+\]
+Consequently,
+\begin{equation}
+ \frac{\Delta_R}{\Delta_{R-1}}\le\lambda_R
+ \le R\frac{\Delta_R}{\Delta_{R-1}},
+ \qquad M^2\le\frac{\Delta_{R-1}}{\Delta_R}\le RM^2.
+ \label{eq:p3-minor-sandwich}
+\end{equation}
+This proves the first equivalence.
+Squared absolute values cannot cancel on a real arc, so
+$\ord_t\Delta_j(\gamma(t))=2\nu_j(\gamma)$.
+The second condition therefore implies \eqref{eq:p3-arc-criterion}.
+
+For the converse, consider the positive semialgebraic function
+\[
+ Q(y)=\frac{\Delta_R(y)}{\delta(y)^{2\rho}\Delta_{R-1}(y)}.
+\]
+If it has no uniform lower bound near $D$, its graph accumulates at $(x,0)$
+for some $x\in D$. If it has no upper bound, the graph of $1/Q$ does so.
+Compactness of the torus permits this choice of $x$.
+Analytic curve selection gives a Nash arc in the corresponding graph
+\cite[Theorem~1.15]{coste-2005}.
+Its projection is an arc of the kind in the statement.
+A positive semialgebraic function of one variable has a convergent Puiseux
+expansion, as discussed before that theorem.
+Thus $Q$ has a nonzero order on this arc.
+This contradicts \eqref{eq:p3-arc-criterion}, which gives order zero.
+Both bounds follow.
+
+Choose one Nash arc from the complement approaching $D$.
+Such an arc exists by the same curve selection theorem.
+The minor orders are integers, and the distance has positive rational order.
+Any exponent in a uniform comparison must satisfy
+\eqref{eq:p3-arc-criterion} on this arc, so it is rational.
+This also proves the assertion when rationality was not assumed initially.
+
+For the structural test, homogeneity and compactness give
+$\sigma^+_{\min}(P_m(z,w))\asymp|z|^m$.
+The error has norm $O(|z|^{m+1})$.
+Singular-value perturbation estimates, together with the rank assumption,
+give the same comparison for $B$.
+Bounded invertible operations preserve it, and $\delta\asymp|z|$.
+\end{proof}
+
+\begin{example}[Two sharp failures of uniformity]
+\label{ex:p3-nonuniform}
+The row $((t_1-1)^a,(t_2-1)^b)$, with distinct positive integers $a,b$,
+has unitary zero set $\{0\}$ and
+\[
+ M(y)\asymp(|y_1|^{2a}+|y_2|^{2b})^{-1/2}.
+\]
+The axes force a distance exponent to equal both $a$ and $b$.
+For $r=d_{\T^2}(y,0)$, the sharp bounds are
+\[
+ r^{-\min(a,b)}\ll M(y)\ll r^{-\max(a,b)}.
+\]
+Both exponents are attained on axes.
+These rows have finite cellular realizations: attach four-cells to
+$\T^2\vee S^3$ along the indicated integral Laurent multiples of the sphere.
+Hurewicz identifies the third homotopy module of its universal cover with
+$\Z[\Z^2]$, so the resulting boundary matrix is the prescribed row.
+
+For the second example, set
+\begin{equation}
+ G(y)=2\cos(2\pi y_1)+2\cos(2\pi y_2)-1,
+ \qquad H(y)=2\cos(2\pi y_1)+1,
+ \qquad A=(G^2,GH).
+ \label{eq:p3-GH}
+\end{equation}
+These are integral Laurent polynomials on the torus.
+The zero set is the smooth curve $S=\{G=0\}$.
+The only points of $S$ where $H=0$ are
+$P_\pm=(\pm1/3,0)$ modulo $\Z^2$.
+Off $S$,
+\begin{equation}
+ M(y)=\frac1{|G(y)|\sqrt{G(y)^2+H(y)^2}},
+ \qquad d_{\T^2}(y,S)^{-1}\ll M(y)\ll d_{\T^2}(y,S)^{-2}.
+ \label{eq:p3-GH-M}
+\end{equation}
+The exponents are sharp: a regular transverse arc gives exponent one,
+and a transverse arc through $P_\pm$ gives exponent two.
+
+Failure also occurs in every neighborhood of one exceptional point.
+Use the algebraic local coordinate $s=\sin(2\pi y_2)$ near $P_+$ and put
+$K=4\sin^2(\pi y_2)=2(1-\sqrt{1-s^2})$.
+For positive integers $N,L$, take the Nash arc determined by
+\[
+ s=t^L,\qquad H=K+t^N.
+\]
+The inverse branch for the first circle coordinate is Nash, since its sine
+has a fixed nonzero sign near $P_+$.
+Here $G=t^N$, $K\asymp t^{2L}$, and distance to $S$ has order $N$.
+The reciprocal of $M$ has order $N+\min(N,2L)$.
+The normalized exponent is therefore $1+\min(1,2L/N)$.
+For $L=1$, the choices $N=1$ and $N=4$ give two and $3/2$.
+Thus even at a single point no exponent satisfies
+\cref{thm:p3-uniformity}.
+\end{example}
+
+\subsection{Exact geometry at the exceptional points}
+
+The global identity
+\begin{equation}
+ G-H=-4\sin^2(\pi y_2)
+ \label{eq:p3-GminusH}
+\end{equation}
+prevents a loss of control when the leading terms nearly cancel.
+For its bounded Lean counterpart, see \leanid{InfoTop.G_sub_H} in
+\leanid{InfoTop/CurvedLocus.lean}. This formal statement concerns the identity;
+the geometric and recurrence arguments below are written proofs.
+The critical values of $G$ are $-5,-1,3$.
+Thus $S$ is smooth and compact, and $|G|\asymp d_{\T^2}(y,S)$ near $S$.
+
+Near $P_+$, write $u=y_1-1/3$ and $v=y_2$. Direct expansion gives
+\begin{align}
+ H&=-2\sqrt3\pi u+2\pi^2u^2+
+        \tfrac43\sqrt3\pi^3u^3-\tfrac23\pi^4u^4+O(u^5),\notag\\
+ K(v)&=4\pi^2v^2-\tfrac43\pi^4v^4+
+                         \tfrac8{45}\pi^6v^6+O(v^8),\qquad G=H-K(v).
+ \label{eq:p3-local-series}
+\end{align}
+The curve is a graph $y_1=f(v)$, with
+\begin{equation}
+ f(v)=\tfrac13-\frac{2\pi}{\sqrt3}v^2
+                +\frac{2\sqrt3\pi^3}{3}v^4+O(v^6).
+ \label{eq:p3-curve-graph}
+\end{equation}
+Reflection in $y_1$ gives the other patch.
+The map $(y_1,v)\mapsto(g,v)=(G,v)$ is a local diffeomorphism with bounded
+derivatives and inverse derivatives on smaller patches.
+In particular, $|g|\asymp|y_1-f(v)|$.
+The unique positive singular value of the row is exactly
+\begin{equation}
+ \sigma=|g|\sqrt{g^2+(g+K)^2}
+       \asymp |g|(|g|+K)\asymp |g|(|g|+v^2).
+ \label{eq:p3-local-sigma}
+\end{equation}
+The constants hold for either sign of $g$.
+Indeed, $|g|\le\sqrt{g^2+(g+K)^2}$ and
+$K\le|g|+|g+K|\le\sqrt2\sqrt{g^2+(g+K)^2}$.
+The reverse inequality follows from the triangle inequality.
+
+The positive solution of $w(w+K)=\epsilon$ is
+\[
+ w=\frac{2\epsilon}{\sqrt{K^2+4\epsilon}+K}
+      \asymp\min\{\epsilon^{1/2},\epsilon/K\}.
+\]
+Consequently, the sublevel $0<\sigma<\epsilon$ is bounded above and below
+by tubes about the actual graph with widths comparable to
+\begin{equation}
+ w_\epsilon(v)=\min\{\epsilon^{1/2},\epsilon|v|^{-2}\}.
+ \label{eq:p3-width}
+\end{equation}
+At $v=0$ use the first term.
+For $\epsilon=q^{-\alpha}$, the central bulge has tangential size
+$q^{-\alpha/4}$ and normal width $q^{-\alpha/2}$.
+The transition has $q^{-\alpha/4}\lesssim|v|\lesssim1$ and width
+$q^{-\alpha}|v|^{-2}$.
+Outside these exceptional patches, a regular collar has width $q^{-\alpha}$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/p3_3d_anisotropic_bulge.png}
+\caption{Three views of the anisotropic filling landscape $\ln(1 + M_{X,3}(y))$ for the curved $(G^2, GH)$ complex on $[-\tfrac{1}{2}, \tfrac{1}{2}]^2$.
+(a)~Oblique 3D relief showing the continuous curved ridge widening into twin peaks at $(\pm 1/3, 0)$.
+(b)~Orthographic map highlighting the smooth oval $\{G = 0\}$ and the two bulge points where $H = 0$ meets $\{G = 0\}$.
+(c)~Local zoom in $(u, v) = (y_1 - 1/3, y_2)$ showing nested curved sublevel sets $\{\sigma \le 0.08, 0.015, 0.002\}$ that morph continuously from the collar width $\epsilon\abs{v}^{-2}$ into the central bulge $\epsilon^{1/2} \times \epsilon^{1/4}$.}
+\label{fig:p3-3d-anisotropic}
+\end{figure}
+
+\subsection{Prime covariance and shrinking curved shells}
+
+Write $|\cdot|$ for normalized Haar measure when applied to measurable sets.
+The following lemma allows the normal centers to depend on the tangential
+coordinate. This dependence is needed for curved graphs.
+
+\begin{lemma}[Fiberwise prime covariance and exact shell dimension]
+\label{lem:p3-curved-shell}
+For each prime $p$, let $I_p\subset\T$ be an interval.
+Let $J_p(v)\subset\T$ have constant length $L_p$ and arbitrary measurable
+center $\beta_p(v)$. Define
+\[
+ A_p=\{v:pv\in I_p\},\qquad
+ E_p=\{(u,v):pv\in I_p,\ pu\in J_p(v)\}.
+\]
+For distinct primes $p,\ell$,
+\begin{align}
+ \big||A_p\cap A_\ell|-|I_p||I_\ell|\big|&\le\frac1{3p\ell},\notag\\
+ |E_p\cap E_\ell|&=L_pL_\ell|A_p\cap A_\ell|+R_{p,\ell},
+ \quad |R_{p,\ell}|\le\frac{|A_p\cap A_\ell|}{3p\ell},\notag\\
+ \big||E_p\cap E_\ell|-|E_p||E_\ell|\big|&\le\frac2{3p\ell}.
+ \label{eq:p3-prime-covariance}
+\end{align}
+If $|I_p|\asymp p^{-b}$ and $L_p\asymp p^{-\tau}$, where
+$b\ge0$, $\tau>0$, and $b+\tau<1$, then $\limsup_p E_p$ has full measure.
+
+Now let $f$ be Lipschitz on a fixed angular interval.
+Let $I_q$ be any interval in that chart with $|I_q|\asymp q^{-b}$.
+Suppose $0\le b<1$, $a\ge b$, and $a>0$. For any $c>0$, set
+\[
+ L(a,b)=\limsup_{q\to\infty}
+ \{(u,v)\in\T^2:qv\in I_q,\ |qu-f(qv)|_{\T}<cq^{-a}\}.
+\]
+Then
+\begin{equation}
+ \dim_{\mathrm H}L(a,b)
+   =\min\left\{2,1+\frac{2-b}{1+a}\right\}.
+ \label{eq:p3-shell-dimension}
+\end{equation}
+It has full measure if $a+b<1$.
+The upper bound remains valid when $b\ge1$.
+All conclusions allow fixed positive changes in the width and interval constants.
+\end{lemma}
+
+\begin{proof}
+For an interval indicator, every nonconstant Fourier coefficient satisfies
+$|\widehat{1_I}(n)|\le1/(\pi|n|)$.
+In the intersection for distinct primes, the nonconstant terms pair at
+indices $(j\ell,-jp)$. Parseval therefore gives an error at most
+\[
+ \sum_{j\ne0}\frac1{\pi^2j^2p\ell}=\frac1{3p\ell}.
+\]
+The displayed series is absolutely convergent, which justifies the pairing.
+Translation changes only phases, so the estimate is uniform in the centers.
+For each fixed $v$, apply the same estimate to the two normal intervals.
+Integration over $A_p\cap A_\ell$ proves
+\eqref{eq:p3-prime-covariance}.
+No regularity of $\beta_p$ beyond measurability is required.
+In particular, $\beta_p(v)=f(pv)$ is allowed on the selected chart.
+
+Put $M_X=\sum_{p\le X}|E_p|$ and $H_X=\sum_{p\le X}1/p$.
+The covariance estimate gives
+\[
+ \operatorname{Var}\left(\sum_{p\le X}1_{E_p}\right)
+       \ll M_X+H_X^2=o(M_X^2).
+\]
+Indeed, $H_X\to\infty$ and $M_X/H_X\to\infty$ when $b+\tau<1$.
+The latter follows by comparing summands beyond any fixed cutoff.
+For completeness, prime reciprocals diverge by Euler's product:
+a bounded product would contradict the divergent harmonic sums that it bounds
+from below. Choose a subsequence for which the normalized variances are summable.
+Chebyshev's inequality and Borel--Cantelli imply that the counts exceed
+$M_X/2$ eventually along that subsequence, almost everywhere.
+This proves full measure without a prime number theorem.
+
+For the dimension upper bound, a target graph segment has length $O(q^{-b})$
+and width $O(q^{-a})$.
+It is covered by $O(q^{a-b})$ balls of radius $O(q^{-a})$.
+Multiplication by $q$ has $q^2$ inverse branches, each scaling radii by $q^{-1}$.
+The Hausdorff covering sum is therefore bounded by a constant times
+\begin{equation}
+ \sum_q q^{2+a-b-(1+a)s}.
+ \label{eq:p3-shell-cover}
+\end{equation}
+It converges when $s>1+(2-b)/(1+a)$.
+If $a+b<1$, the full-measure result with $\tau=a$ proves the lower bound.
+
+Suppose next that $a+b>1$ and choose $0<\tau<1-b$.
+The full-measure result and Fubini imply the following statement for almost
+every fixed $v$. Along the primes selected by $pv\in I_p$, normal balls of
+radii proportional to $p^{-(1+\tau)}$ have full-measure limsup.
+Their centers are $(n+f(pv))/p$.
+Choose smaller closed balls of radii $r_p=c_0p^{-(1+a)}$ inside the original
+target intervals, and set $\eta=(1+\tau)/(1+a)\in(0,1)$.
+The inflated radii $r_p^\eta$ are proportional to $p^{-(1+\tau)}$.
+The full-measure assertion applies to this constant as well.
+
+To apply the Euclidean theorem, include translates with $|n|\le p^2$.
+There are finitely many per prime, and every bounded interval eventually has
+all its relevant translates. The radii tend to zero when primes are enumerated
+in increasing order. The inflated limsup has full measure in every real ball.
+The function $r\mapsto r^\eta$ is a dimension function, and
+$r^{\eta-1}$ is monotone. The one-dimensional case of the ball mass
+transference principle now gives infinite $\mathcal H^\eta$ in every normal
+interval for the original limsup
+\cite[Theorem~2]{beresnevich-velani-mtp}.
+
+We give the slicing step explicitly.
+If $\mathcal H^{1+\eta}(L(a,b))$ were finite, choose ball covers with maximal
+radius tending to zero and uniformly bounded sums of $r_i^{1+\eta}$.
+On a normal section, a covering ball contributes an interval of diameter at
+most $2r_i$. It contributes only for tangential parameters in an interval of
+length at most $2r_i$.
+The integral of the sectional covering cost is thus at most a constant times
+$\sum_i r_i^{1+\eta}$.
+Almost every section has infinite $\mathcal H^\eta$, so the lower limit of
+these costs is infinite almost everywhere.
+Fatou's lemma contradicts their uniformly bounded integrals.
+Thus $\mathcal H^{1+\eta}(L(a,b))=\infty$.
+Let $\tau$ increase to $1-b$ to obtain \eqref{eq:p3-shell-dimension}.
+At $a+b=1$, use the smaller targets with exponent $a+\varepsilon$ and let
+$\varepsilon\downarrow0$.
+\end{proof}
+
+\subsection{The complete double phase transition}
+
+Realize the row \eqref{eq:p3-GH} by four-cell attachments as in
+\cref{ex:p3-nonuniform}, and denote its filling profile by $M_{X,3}$.
+At a zero row we use the convention $M_{X,3}=0$.
+For $C,\alpha>0$, define
+\[
+ E(C,\alpha)=\{x\in\T^2:M_{X,3}(qx)>Cq^\alpha
+                    \text{ for infinitely many }q\in\N\}.
+\]
+
+\begin{theorem}[Complete spectrum of $(G^2,GH)$]
+\label{thm:p3-double-transition}
+For every $C,\alpha>0$,
+\begin{equation}
+ \dim_{\mathrm H}E(C,\alpha)=
+ \begin{cases}
+ 2,&0<\alpha\le4/3,\\[2pt]
+ \displaystyle\frac{3+\alpha/4}{1+\alpha/2},&4/3<\alpha\le3,\\[6pt]
+ \displaystyle1+\frac2{1+\alpha},&\alpha>3.
+ \end{cases}
+ \label{eq:p3-double-spectrum}
+\end{equation}
+The set has full Haar measure for $\alpha<4/3$ and zero Haar measure for
+$\alpha>4/3$.
+A transition shell at $|v|\asymp q^{-\theta}$ has covering threshold
+\begin{equation}
+ D_\alpha(\theta)=\frac{3+\alpha-3\theta}{1+\alpha-2\theta},
+ \qquad D_\alpha'(\theta)=\frac{3-\alpha}{(1+\alpha-2\theta)^2},
+ \qquad 0\le\theta\le\alpha/4.
+ \label{eq:p3-transition-threshold}
+\end{equation}
+For every fixed $\theta<1$ in this range, the curved shell limsup has dimension
+$\min\{2,D_\alpha(\theta)\}$.
+At $\theta=0$, take a fixed tangential interval away from the exceptional point.
+\end{theorem}
+
+\begin{proof}
+Put $\epsilon=q^{-\alpha}$ and decompose each exceptional patch into the
+core $|v|\le\epsilon^{1/4}$ and dyadic shells $r\le|v|\le2r$.
+There are $O(1+\log q)$ shells, with
+$\epsilon^{1/4}\lesssim r\lesssim1$.
+On each shell the width is $w\asymp\epsilon r^{-2}$.
+Bounded slope gives a cover by $O(r/w)$ balls of radius $O(w)$.
+After multiplication is inverted, the $s$-cost is at most
+\begin{equation}
+ q^2(r/w)(w/q)^s\ll q^{2-s}\epsilon^{s-1}r^{3-2s}.
+ \label{eq:p3-dyadic-cost}
+\end{equation}
+The core is covered by $O(\epsilon^{-1/4})$ balls of radius
+$O(\epsilon^{1/2})$, with pulled-back cost
+$q^{2+\alpha/4-(1+\alpha/2)s}$.
+The dyadic sum in \eqref{eq:p3-dyadic-cost} is geometric.
+It is bounded at the outer end for $s<3/2$ and at the inner end for $s>3/2$.
+At $s=3/2$ it contributes only a logarithm.
+Thus the total cost is at most a constant times
+\begin{equation}
+ (1+\log q)\left[
+ q^{2+\alpha-(1+\alpha)s}
+ +q^{2+\alpha/4-(1+\alpha/2)s}\right].
+ \label{eq:p3-total-cost}
+\end{equation}
+Regular collar patches satisfy the first bound.
+Outside a fixed neighborhood of $S$, the singular value is bounded below.
+The covering sum therefore converges for
+\[
+ s>\max\left\{C_\alpha,B_\alpha\right\},\qquad
+ C_\alpha=1+\frac2{1+\alpha},\quad
+ B_\alpha=\frac{3+\alpha/4}{1+\alpha/2}.
+\]
+The ambient dimension supplies a separate cap at two.
+
+Writing $r=q^{-\theta}$ in \eqref{eq:p3-dyadic-cost} gives the exponent
+$2+\alpha-3\theta-(1+\alpha-2\theta)s$.
+This proves \eqref{eq:p3-transition-threshold} and its derivative.
+Its endpoint values are $C_\alpha$ and $B_\alpha$.
+No intermediate shell has a larger threshold.
+At $\alpha=3$ all shell thresholds equal $3/2$.
+This argument is uniform over all dyadic shells, including those whose scales
+vary with $q$.
+
+For a fixed regular collar patch, \cref{lem:p3-curved-shell} with
+$(a,b)=(\alpha,0)$ gives dimension $\min\{2,C_\alpha\}$.
+The core contains a curved tube with
+$(a,b)=(\alpha/2,\alpha/4)$.
+For $4/3<\alpha\le3$, one has $b\le3/4<1$, so the lemma gives
+$\min\{2,B_\alpha\}=B_\alpha$.
+For $\alpha<4/3$, it gives full measure because $a+b<1$.
+At $\alpha=4/3$, use narrower tubes from larger exponents tending to $4/3$;
+their dimensions tend to two.
+Finally,
+\[
+ B_\alpha-C_\alpha
+       =\frac{\alpha(3-\alpha)}{2(1+\alpha)(2+\alpha)}.
+\]
+The collar attains the upper bound for $\alpha>3$.
+These observations prove \eqref{eq:p3-double-spectrum}, including both endpoints.
+For a fixed transition shell take $(a,b)=(\alpha-2\theta,\theta)$ in the lemma.
+The condition $a\ge b$ holds throughout $0\le\theta\le\alpha/4$.
+This proves the claimed exact shell dimensions when $\theta<1$.
+
+The exact-hit set $\bigcup_q[q]^{-1}S$ has dimension one and Haar measure zero.
+Every dimension in \eqref{eq:p3-double-spectrum} is greater than one.
+Deleting exact hits therefore preserves both the dimension and the measure
+conclusions, as required by the zero-row convention.
+Smaller balls in the lower bound and larger balls in the upper bound handle
+strict inequalities and every fixed $C>0$.
+
+The area of each exceptional target is
+\[
+ O\left(\epsilon^{3/4}
+       +\int_{\epsilon^{1/4}}^{r_0}\epsilon v^{-2}\,dv\right)
+       =O(\epsilon^{3/4}).
+\]
+The regular collar has area $O(\epsilon)$.
+Multiplication preserves Haar measure, and
+$\sum_q q^{-3\alpha/4}<\infty$ for $\alpha>4/3$.
+Borel--Cantelli proves Haar nullity.
+\end{proof}
+
+\begin{remark}[The isolated bulge and the threshold at eight]
+\label{rem:p3-bulge-eight}
+By \eqref{eq:p3-curve-graph}, the core lies in a rectangle with tangential
+side $O(q^{-\alpha/4})$ and normal side $O(q^{-\alpha/2})$.
+Besides covering at the short side, one may cover it by one ball at the long
+side before taking inverse images. Hence its isolated limsup satisfies
+\begin{equation}
+ \dim_{\mathrm H}(\text{core limsup})\le
+ \min\left\{2,\frac3{1+\alpha/4},
+                    \frac{3+\alpha/4}{1+\alpha/2}\right\}.
+ \label{eq:p3-long-side}
+\end{equation}
+The two nonconstant bounds cross at $\alpha=8$.
+Past eight the long-side bound is smaller.
+Thus the short-side expression alone is not the optimal covering bound for
+an isolated bulge at every exponent.
+This correction leaves \eqref{eq:p3-double-spectrum} unchanged, since the
+regular collar already dominates for $\alpha>3$.
+We assert no exact isolated-bulge formula beyond the range proved above.
+\end{remark}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/p3_phase_transition.pdf}
+\caption{Exact curved anisotropic spectra and transition-shell monotonicity.
+(a)~Exact Hausdorff dimension $\dim_{\mathrm{H}} E(C, \alpha)$ for $(G^2, GH)$ ($\ell = 2$, phase transitions at $\alpha = 4/3$ and $\alpha = 3$), contrasted with the isotropic curve $X_1$ of Paper~II ($1 + 2/(1+\alpha)$) and the finite-contact model $\ell = 3$ (transitions at $\alpha = 3/2$ and $\alpha = 5$).
+(b)~Shell covering threshold $D_\alpha(\theta) = (3 + \alpha - 3\theta)/(1 + \alpha - 2\theta)$ over the normalized transition scale $\theta/(\alpha/4) \in [0, 1]$ for $\alpha \in \{2, 3, 5\}$, illustrating the exact sign of $D_\alpha'(\theta) = (3 - \alpha)/(1 + \alpha - 2\theta)^2$.}
+\label{fig:p3-phase-transition}
+\end{figure}
+
+\subsection{Variable widths and finite contact}
+
+\begin{theorem}[Theorem V: variable-width curved tubes]
+\label{thm:p3-variable-width}
+Let $f$ be Lipschitz in an angular graph chart of $\T^2$.
+Fix $B>0$ and a positive continuous piecewise affine function
+$h:[0,B]\to(0,\infty)$ with $h(\theta)\ge\theta$.
+Let $T_q$ be a tube about this graph whose normal width is uniformly comparable to
+\begin{equation}
+ q^{-h(\theta)},\qquad
+ \theta=\frac{\log(1/|v|)}{\log q},\qquad
+ q^{-B}\le|v|\le r_0<1.
+ \label{eq:p3-variable-profile}
+\end{equation}
+On $|v|\le q^{-B}$, let its width be comparable to $q^{-h(B)}$.
+All constants are positive and independent of $q,v$.
+An outer fixed interval represents $\theta=0$.
+Set
+\[
+ \mathcal D(\theta)=1+\frac{2-\theta}{1+h(\theta)},\qquad
+ D_* =\max_{0\le\theta\le B}\mathcal D(\theta).
+\]
+Then
+\begin{equation}
+ \dim_{\mathrm H}\limsup_q[q]^{-1}T_q\le\min\{2,D_*\}.
+ \label{eq:p3-variable-bound}
+\end{equation}
+Equality holds if some maximizing scale $\theta_*$ satisfies $\theta_*<1$.
+The same conclusion holds for a finite union of these models if a maximizing
+model has such a scale.
+Only endpoints and breakpoints of $h$ are needed to compute $D_*$.
+\end{theorem}
+
+\begin{proof}
+On a dyadic tangential shell $|v|\asymp q^{-\theta}$, the graph length is
+$O(q^{-\theta})$ and the width is comparable to $q^{-h(\theta)}$.
+Since $h$ is Lipschitz, its variation over that shell changes the width by a
+bounded factor. Because $h(\theta)\ge\theta$, at most
+$O(q^{h(\theta)-\theta})$ balls of radius $O(q^{-h(\theta)})$ suffice.
+Their pulled-back $s$-cost is
+\[
+ O\left(q^{2+h(\theta)-\theta-(1+h(\theta))s}\right)
+ =O\left(q^{-1+(1+h(\theta))(\mathcal D(\theta)-s)}\right).
+\]
+The core has the same bound with $\theta=B$.
+For $s>D_*$, the exponent is uniformly less than $-1$.
+There are $O(1+\log q)$ shells, so summation proves
+\eqref{eq:p3-variable-bound}.
+
+For a fixed maximizing $\theta_*<1$, choose a window of length
+comparable to $q^{-\theta_*}$ in that shell, or in the core when $\theta_*=B$.
+At zero choose a fixed interval.
+The target contains a shell of the type in \cref{lem:p3-curved-shell}, with
+$(a,b)=(h(\theta_*),\theta_*)$.
+The lemma proves the matching lower bound.
+Finally, on an affine piece $h(\theta)=A+L\theta$,
+\[
+ \mathcal D'(\theta)=\frac{-1-A-2L}{(1+A+L\theta)^2}.
+\]
+Each piece is monotone or constant, so endpoints and breakpoints suffice.
+\end{proof}
+
+An interior breakpoint can exceed both endpoint values.
+Take the profile through $(0,8)$, $(1/4,1)$, and $(1/2,4)$.
+It satisfies $h(\theta)\ge\theta$ and gives, respectively,
+\[
+ \frac{11}{9},\qquad \frac{15}{8},\qquad \frac{13}{10}.
+\]
+The winning scale is $1/4<1$.
+Theorem V therefore proves the exact dimension
+$15/8>\max\{11/9,13/10\}$.
+An endpoint-only rule for all variable-width tubes would be false.
+
+\begin{corollary}[The general finite-contact family]
+\label{cor:p3-finite-contact}
+Suppose a compact smooth characteristic curve has a nonempty finite set of
+exceptional points and a finite cover by angular graph charts.
+On regular patches let the positive singular denominator satisfy
+$\sigma\asymp|n|^\mu$, where $\mu>0$ and $n$ is a graph normal coordinate.
+Near each exceptional point suppose, for a fixed integer $\ell\ge1$,
+\begin{equation}
+ \sigma\asymp\bigl[|n|(|n|+|v|^\ell)\bigr]^\mu.
+ \label{eq:p3-finite-contact}
+\end{equation}
+Here $v$ is an angular coordinate, and the curve is a Lipschitz graph in the
+other angular coordinate. Assume uniform comparisons on this finite cover and
+a positive lower bound for $\sigma$ outside it.
+Put $t=\alpha/\mu$ and
+\[
+ C(t)=1+\frac2{1+t},\qquad
+ B_\ell(t)=\frac{3+t/2-t/(2\ell)}{1+t/2}.
+\]
+For every fixed positive threshold constant, the recurrence spectrum is
+\begin{equation}
+ \dim_{\mathrm H}E=
+ \begin{cases}
+ 2,&0<t\le\dfrac{2\ell}{\ell+1},\\[5pt]
+ B_\ell(t),&\dfrac{2\ell}{\ell+1}<t\le2\ell-1,\\[5pt]
+ C(t),&t>2\ell-1.
+ \end{cases}
+ \label{eq:p3-finite-contact-spectrum}
+\end{equation}
+For $\ell=1$ the middle interval is empty.
+The recurrence set has full Haar measure below the first threshold and zero
+Haar measure above it.
+For finitely many different exceptional orders, take the maximum of their
+spectra and the regular collar spectrum.
+\end{corollary}
+
+\begin{proof}
+Solving the sublevel inequality in \eqref{eq:p3-finite-contact} gives
+\[
+ w_q(v)\asymp\min\{q^{-t/2},q^{-t}|v|^{-\ell}\}.
+\]
+Apply Theorem V with $B=t/(2\ell)$ and $h(\theta)=t-\ell\theta$.
+The transition threshold and its derivative are
+\[
+ \frac{3+t-(\ell+1)\theta}{1+t-\ell\theta},\qquad
+ \frac{2\ell-1-t}{(1+t-\ell\theta)^2}.
+\]
+Its endpoint values are $C(t)$ and $B_\ell(t)$.
+If $t\ge2\ell-1$, the collar at $\theta=0$ maximizes the expression.
+If $t<2\ell-1$, the bulge maximizes it and
+$t/(2\ell)<1$.
+Thus an eligible maximizing scale always exists, and Theorem V gives equality.
+The bulge expression equals two at $t=2\ell/(\ell+1)$.
+At $t=2\ell-1$ both expressions equal $1+1/\ell$.
+This proves \eqref{eq:p3-finite-contact-spectrum} and its continuity.
+Deleting the countable union of exact-hit curves does not affect it.
+
+Below the first threshold the bulge has normal exponent $t/2$ and tangential
+exponent $t/(2\ell)$ whose sum is less than one.
+The full-measure part of \cref{lem:p3-curved-shell} applies.
+For $\ell>1$ the target area is $O(q^{-t(\ell+1)/(2\ell)})$.
+For $\ell=1$ it is $O(q^{-t}(1+\log q))$.
+Above the first threshold these areas are summable, so Borel--Cantelli proves
+nullity. Finite unions give the final assertion.
+\end{proof}
+
+\begin{remark}[Scope and open questions]
+\label{rem:p3-anisotropic-scope}
+The proofs use angular graph coordinates throughout.
+A general nonlinear change of the orbit variable need not commute with
+integer multiplication. We make no such substitution.
+The lower bound uses one-dimensional ball mass transference and the explicit
+Fatou slicing argument in \cref{lem:p3-curved-shell}.
+It does not use a theorem for rectangles along fixed axes.
+
+The Haar measure at $\alpha=4/3$ remains open here, although its Hausdorff
+dimension is two. For general width profiles whose maximizing scales all
+satisfy $\theta\ge1$, Theorem V supplies only the upper bound.
+Analogous constructions with a rotated bulge at an irrational tangent of $S$
+require a separate arithmetic argument. A bulge centered at $(1/10,3/10)$
+is one such open case; that point is regular for the particular row
+\eqref{eq:p3-GH}.
+The exact symbolic checks and finite numerical diagnostics in
+\leanid{scripts/verify_p3_anisotropic.py} do not certify the infinite recurrence
+or dimension assertions. The external inputs are analytic curve selection
+and the ball mass transference principle with the hypotheses checked above.
+\end{remark}

@@ -36,6 +36,8 @@ MODULES = [
     "ResponseCore", "ResponseCollapse", "ResponseIteration", "ResponseFunctor",
     "GreenFilling", "WedgeRow", "ReverseDivisibility", "ChebyshevNewton",
     "HigherDegreeCore",
+    # Paper III modules (added 2026-12-01; Papers I-II were checked with the nine above).
+    "CurvedLocus", "GaugeNoGo", "CoverFourier", "HeisenbergSpectrum",
 ]
 FORBIDDEN = re.compile(r"\b(sorry|sorryAx|admit|native_decide|unsafe|axiom)\b")
 DECL = re.compile(
