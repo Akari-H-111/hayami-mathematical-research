@@ -415,7 +415,7 @@ def fig3_anisotropic_bulge():
     ax1.view_init(elev=34, azim=-50)
     ax1.set_xlabel(r"$y_1$", labelpad=4)
     ax1.set_ylabel(r"$y_2$", labelpad=4)
-    ax1.set_zlabel(r"$\min\{%.1f,\ \ln(1+M)\}$" % cap, labelpad=3)
+    ax1.set_zlabel(r"height, clipped at $%.1f$" % cap, labelpad=3)
     ax1.set_title(r"(a) $(G^2, GH)$ 3D filling surface", pad=2)
     ax1.set_xlim(-0.5, 0.5)
     ax1.set_ylim(-0.5, 0.5)

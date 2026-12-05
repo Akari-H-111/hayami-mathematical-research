@@ -14,7 +14,7 @@ Line numbers refer to the files as committed with this record.
   gap; the narrower reading is used. The task's "Fig. 3(a)/(b) running record levels" is SOL's record-claim item,
   which concerns Fig. 2(b) (legend) and Fig. 4 (envelopes); it was applied there.
 - **Figures.** All six figure files were rebuilt. Fig. 5 is now a PDF (the PNG is removed; the manifest still has
-  22 entries). Both builders assert every caption number and write no creation date; two rebuilds give the same bytes.
+  22 entries). Both builders assert selected caption numbers (wording corrected in round 2) and write no creation date; two rebuilds give the same bytes.
 
 ## Applied
 
@@ -110,13 +110,15 @@ Line numbers refer to the files as committed with this record.
 
 ## Round 2
 
-Applier: `claude-opus-5.5-p3fix@claude-code`, 2026-12-05. Report: `CONFIRM_SOL.md` (verdict HOLD). Lines above this
-section are unchanged, so CONFIRM_SOL's line references into this file still hold. `file:line` refers to the files as
+Applier: `claude-opus-5.5-p3fix@claude-code`, 2026-12-05. Report: `CONFIRM_SOL.md` (verdict HOLD). Above this section,
+only line 17 changed (reworded in place), so CONFIRM_SOL's line references into this file still hold. `file:line` refers to the files as
 committed with this section; `RESEARCH_BOARD.md` is at the repository root. Sol's derivations were checked before use: Barber (arXiv:2104.15057v2) §§4–6, Lemma 7 and
 Fig. 7; Farber (math/9811173v1) (5-1), (5-3), (6-6), (6-7), (9-19), (9-20); Cheng Theorem 2.1. A scratch script checked
 in exact rationals that Barber's Theorem 1 witnesses land on `T²[N]` exactly for even `N`, and on
 `(1/2,1/2)+T²[N] = (1/(2N),1/(2N))+T²[N] ⊂ T²[2N]` for odd `N` (5 ≤ N < 3000). It also checked the identities
-`G(P+(−β,−α)) = −z₅`, `G(1/4−β,1/6−α) = −z_{3,±i}`, `G(−β,1/3−α) = −z_{3,±1}`, and the value 15.2934 at `N = 47240`.
+`G(P+(−β,−α)) = −z₅`, `G(1/4−β,1/6−α) = −z_{3,±i}`, `G(−β,1/3−α) = −z_{3,±1}`, and the value 15.2934 at `N = 47240`. The script is kept at
+`/Users/akari_hayami_64/plab-figures/paper3-fix/r2/check_barber.py` (run with the arithscope Python, `-I -B`).
+Rows of CONFIRM_SOL marked APPLIED AS MEANT with no requested correction have no line here.
 
 | CONFIRM_SOL item | What changed | Where |
 |---|---|---|
@@ -124,7 +126,7 @@ in exact rationals that Barber's Theorem 1 witnesses land on `T²[N]` exactly fo
 | Blocker: Remark 2.5 (Farber) | `d₁(v) = (−1)^{i+1} v ⌣ ξ` (5-1); higher `d_r = (−1)^{i+1}⟨v,ξ,…,ξ⟩` as operations in his own model, (5-3), (9-20); `τ = a` gives `a^{−ξ}` (6-7); `t_F = a − 1` at the trivial character (9-19); `t_F = e^{−2πit} − 1` for monodromy `e^{2πit⟨ξ,γ⟩}`, opposite sign for the inverse convention; filtered quasi-isomorphism over `ℂ[[t]]` named as one sufficient way, which also carries the pages (Prop. 2.4(2)). Comparison stays open. | `sections/p3_sec2_spectral.tex:245`, `:246`, `:252`, `:255` |
 | Blocker: abstract | Homogeneous Diophantine avoidance added; closed smooth manifold with smooth triangulation; integration maps forms → twisted cochains; `A_PL` on a simplicial replacement. | `paper3_congruence_anisotropic_filling.tex:17`, `:21` |
 | Blocker: §1 window | `n₀ ∣ N`, "sufficiently large `N`", "sufficiently small window" (Prop. 3.9); the linear term dominates in the window; cancellation at lattice distance comparable to `N^{1/3}` outside it. Matching sentence at the start of §3.5. | `sections/p3_sec1_intro.tex:60`, `:62`; `sections/p3_sec3_congruence.tex:476` |
-| Blocker: open item 1 (Cheng) | Absolute value bars, `N ≥ 2`, exact zeros counted, conductor `2N` with `log 4N` for odd `N`, even `N` at `N`; Habegger "for each fixed ε" and controls the whole grid at nonexceptional primes; the sentence about the whole grid being uncontrolled replaced. | `sections/p3_sec3_congruence.tex:802`, `:803`, `:807`, `:808` |
+| Blocker: open item 1 (Cheng) | Absolute value bars, `N ≥ 2`, exact zeros counted, conductor `2N` with `log 4N` for odd `N`, even `N` at `N`; Habegger "for each fixed ε" and controls the whole grid at nonexceptional primes (checked against Theorem 7 in arXiv:1608.04547v1, HTML version); the sentence about the whole grid being uncontrolled replaced. | `sections/p3_sec3_congruence.tex:802`, `:803`, `:807`, `:808` |
 | Blocker: Fig. 2(a), `N = 3` | Builder enumerates the whole half grid at every level, removes the classified zeros by exact membership, and asserts the full sequence `2,…,2000`, `g(2) = 1`, `g(3) = 3` (brute force), and that the axes contain every point; x-axis from 1.8. Caption says every level is plotted. | `scripts/build_p3_figures.py:101`, `:144`, `:205`; `sections/p3_sec3_congruence.tex:744` |
 | NOT row 42 (open item 1) | See the Cheng blocker. | `sections/p3_sec3_congruence.tex:803` |
 | NOT row 45 (Barber attribution) | See the Remark 3.11 blocker. | `sections/p3_sec3_congruence.tex:624` |
@@ -136,10 +138,10 @@ in exact rationals that Barber's Theorem 1 witnesses land on `T²[N]` exactly fo
 | Row 25 (Farber gap) | See the Remark 2.5 blocker; boundary 2 now compares only the form of `⟨x₀,ξ,…,ξ⟩` and points to Remark 2.5. | `sections/p3_sec2_spectral.tex:231` |
 | Row 32 / filiform | Malcev's criterion and Nomizu's theorem cited (entries checked against MathNet and the Annals DOI); closed invariant representative; mod-`t` quasi-isomorphism carries the later pages; unit rescaling of the parameter. | `sections/p3_sec2_spectral.tex:431`, `:435`; `paper3_references.bib:334`, `:346` |
 | Row 60 (TERRA 3) | See the Fig. 2(a) blocker. | `scripts/build_p3_figures.py:144` |
-| Row 61 / Fig. 5 | z-label is now `min{6.2, ln(1+M)}`; caption applies the clipped expression to (a, b) only and says (c) uses raw `σ`. | `scripts/build_p3_figures.py:418`, `sections/p3_sec4_anisotropic.tex:229` |
+| Row 61 / Fig. 5 | z-label is now "height, clipped at 6.2" (a `ln(1+M)` label would be wrong on the oval, where `M = 0`); caption applies the clipped expression to (a, b) only and says (c) uses raw `σ`. | `scripts/build_p3_figures.py:418`, `sections/p3_sec4_anisotropic.tex:229` |
 | Row 62 / no-go overview | Abstract, §1 headline 4 and board A1 tied to `y₀ ∈ D_k` and a ray through `y₀` not contained in `D_k` (Thm 5.4(3–4)); `r` defined; "on every neighborhood". The board row is outside the round-1 owned list; the edit is minimal. | `paper3_congruence_anisotropic_filling.tex:34`, `sections/p3_sec1_intro.tex:84`, `:87`, `RESEARCH_BOARD.md:16` |
 | Row 69 / Fig. 7 | "asymptotic log–log slope 1 / 2 at `t = 0`"; only the flat distance is an exact power on the interval. | `sections/p3_sec5_nogo_and_lean.tex:192` |
-| Row 71 and decision 16–17, "every caption number" | §6.4, Fig. 1 and Fig. 4 captions, both builder docstrings and the README now say "selected" or "computed" numbers; the Barber range is a quoted input. | `sections/p3_sec5_nogo_and_lean.tex:582`, `sections/p3_sec2_spectral.tex:344`, `sections/p3_sec3_congruence.tex:783`, `scripts/build_p3_figures.py:15`, `scripts/build_p3_extra_figures.py:12`, `README.md:37` |
+| Row 71 and decision 16–17, "every caption number" | §6.4, Fig. 1 and Fig. 4 captions (Fig. 1 builder now also asserts the 18 × 12 shape), both builder docstrings and the README now say "selected" or "computed" numbers; the Barber range is a quoted input. | `sections/p3_sec5_nogo_and_lean.tex:582`, `sections/p3_sec2_spectral.tex:344`, `sections/p3_sec3_congruence.tex:783`, `scripts/build_p3_figures.py:15`, `scripts/build_p3_extra_figures.py:12`, `README.md:37` |
 | Barber: identity and direction | Identity derived in the remark; `g ≥ f(5,N)` stated as a lower bound only. | `sections/p3_sec3_congruence.tex:612` |
 | Barber: Theorem 1 witnesses | Coset and parity, as above. | `sections/p3_sec3_congruence.tex:624` |
 | Barber: nonzero, every even level | As above, with `G(0,0) = 3`. | `sections/p3_sec3_congruence.tex:627` |
@@ -158,7 +160,7 @@ in exact rationals that Barber's Theorem 1 witnesses land on `T²[N]` exactly fo
 | Other: scope of surrounding changes | Page count is now 50 (new text); updated in both READMEs, the Paper III guide and the board. | `README.md:5` (Paper III guide), `RESEARCH_BOARD.md:15` |
 | Figure spot-check 1, 3, 6 | No change needed; PDFs byte-identical to the manifest. | — |
 | Figure spot-check 2 | See the Fig. 2(a) blocker. | `scripts/build_p3_figures.py:101` |
-| Figure spot-check 4 | Caption states the 68,776 plotted lattice steps and the 64,567 values above `10²`; the builder asserts both counts (PDF unchanged). | `sections/p3_sec3_congruence.tex:772`, `scripts/build_p3_extra_figures.py:84`, `:342` |
+| Figure spot-check 4 | Caption states the 68,776 plotted lattice steps and the 64,567 values above `10²`; the builder asserts both counts (PDF unchanged). | `sections/p3_sec3_congruence.tex:772`, `scripts/build_p3_extra_figures.py:85`, `:344` |
 | Figure spot-check 5 | See row 61. | `sections/p3_sec4_anisotropic.tex:229` |
 | Figure spot-check 7 | See row 69. | `sections/p3_sec5_nogo_and_lean.tex:192` |
 | Replay | No change requested. Rerun here: verifiers 40/40, 26/26, 75,835, 2,015 (77,916); figures built twice, byte-identical; manifest 22/22; navigation PASS. | — |

@@ -67,11 +67,12 @@ SLATE = "#5C6B73"
 
 # Numbers quoted in the two captions; each one enters an assertion below (barber_range is quoted from Barber).
 CAPTION = {
-    "cover_degree": 6,
+    "cover_degree": 6,           # six points y0 of T[6]
     "base_exponents": {1: [0, 2], 5: [0, 2], 0: [0, 0], 2: [0, 0], 3: [0, 0], 4: [0, 0]},  # y0 = k/6
     "cover_snf": [0] * 10 + [2, 2],
     "cover_sv_count": 12,
     "cover_rank_at_0": 10,
+    "cover_shape": (18, 12),     # the direct SVD uses the 18 x 12 cover matrix
     "chord_N": 47240,
     "chord_w": (21, -13),
     "chord_scaled": 15.29,       # N^{7/3} |G(P + w/N)|, two decimals
@@ -146,6 +147,7 @@ def fig_820_cover():
         b = np.sort(np.concatenate([base_sv(D2, k / n + s / n) for k in range(n)]))
         assert a.shape == (CAPTION["cover_sv_count"],)
         assert np.max(np.abs(a - b)) < 1e-12
+    assert cover_matrix(D2, 0.0, n).shape == CAPTION["cover_shape"]
     assert np.linalg.matrix_rank(cover_matrix(D2, 0.0, n), tol=1e-9) == CAPTION["cover_rank_at_0"]
     # Two cover singular values vanish to order 2 at s = 0; the other ten stay positive.
     sv_small = np.sort(np.linalg.svd(cover_matrix(D2, 1e-4, n), compute_uv=False))
