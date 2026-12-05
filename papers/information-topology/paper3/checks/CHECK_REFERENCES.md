@@ -12,26 +12,35 @@ They were only read with `pdftotext`, never run. The text extractions are in `/U
 
 **Blocks publication (fix before release):**
 
-- **R1. Missing literature that overlaps Theorems on `g(N)`.** Barber, *Small sums of five roots of unity*, Bull. LMS 55 (2023) 1890–1906, arXiv:2104.15057, proves for five-term sums a uniform `O(n^{-4/3})` bound and an `O(n^{-7/3})` bound infinitely often.
+- **R1. Missing literature on the same exponents.** Barber, *Small sums of five roots of unity*, Bull. LMS 55 (2023) 1890–1906, arXiv:2104.15057, proves `f(5,n)≤C n^{-4/3}` for every `n` and `f(5,n)≤C n^{-7/3}` infinitely often.
+  Here `f(5,n)` is the smallest nonzero modulus of a sum of five `n`-th roots of unity.
   These are the exponents 4/3 and 7/3 of Paper III's strict-convexity and curvature–tangent-cancellation theorems.
-  Barber also treats `1+2cos+2cos`. Paper III does not cite Barber, Cheng (2026), Habegger (2018) or Kalogirou (2026).
+  Barber's witnesses `z5(α,β)=1+e(1/5+α)+e(−1/5−α)+e(2/5+β)+e(−2/5−β)=1+2c(1/5+α)+2c(2/5+β)` have the symmetric form of `G` up to the shift in §3 (N1).
+  Whether they transfer to `g(N)` for every `N` is **not shown here** (parity of `N`; the grid of `α`, `β`).
+  Paper III does not cite Barber, Cheng (2026), Habegger (2018) or Kalogirou (2026).
   The open-problem sentence "Only the exponential bound … is known" (`p3_sec3_congruence.tex:725`) needs qualifying (§3, items N1–N3).
-- **R2. Farber 2001 does not contain the complex that the paper attributes to it.**
-  Section 2 defines "Farber's deformed de Rham complex" `(Ω[[t]], d+2πi t ω∧)` and says its normalization "in [farber-2001]" is `d+tω∧`.
-  The 2001 paper has no differential forms. Its deformation complex is a cochain complex, built by cutting `X` along a codimension-one submanifold, and it needs an integral class `ξ` (§2, C-F1, C-F2).
+  Blocks as a **missing citation and a missing statement of the relation**; I do not claim that the theorems are not new.
+- **R2. Attribution to Farber, and a gap behind "resolves completely".**
+  (a) Section 2 defines "Farber's deformed de Rham complex" `(Ω[[t]], d+2πi t ω∧)` and says its normalization "in [farber-2001]" is `d+tω∧`.
+  In arXiv v1 of that paper there is **no deformation of the de Rham complex** (the paper is about closed 1-forms, but its deformation complex is a cochain complex built by cutting `X` along a codimension-one submanifold, for an integral class `ξ`; §2, C-F1, C-F2).
+  (b) **GAP for the proof checkers.** I grepped `p3_sec2_spectral.tex` for any step that identifies the paper's `t`-adic spectral sequence (`d+2πi tω∧`, or the cellular `δ_t`) with Farber's §9.3 sequence (`δ_0+tδ_1`, monodromy `a^ξ` with `a=1+t`).
+  I found none. The comparison in Prop. `p3-farber-sullivan` is with the paper's own `d+2πi tω∧`.
+  A reparametrization `t↦e^{2πis}−1` (an automorphism of `C[[·]]`, so it keeps exponents) plus integral `ξ` would probably supply it, but it is not written.
+  Until it is, "settles the conjecture of Paper II" about **Farber's** sequence (`sec2:5`, `214`) is not supported by the text. So R2 blocks.
 
 **Fix before release, but does not change any mathematics:**
 
 - **R3. Three wrong DOIs** in the `.bib` (`farber-2001`, `myerson-1986`, `rynne-1998`). `plain` style does not print DOIs, so the PDF is unaffected. `rynne-1998` is an uncited, mixed-up entry.
 - **R4. Wrong or missing sources for tools that the proofs use:** `hatcher` is cited for Fox derivatives (it has none). Chim–Pink–Ziegler is used (`sec3:244`) but is not in the bibliography.
-  The formality definition for non-nilpotent spaces and the Kähler-formality fact have no citation (DGMS 1975).
+  The formality definition for non-nilpotent spaces and the Kähler-formality fact have no citation (DGMS 1975; DPS reference [18] is DGMS and is cited there for "compact Kähler manifolds [are] formal"; DGMS itself was not read, metadata only).
 - **R5. Theorem labels cited by name, not number** (`Theorem "Koszul torus"`, etc.). The numbers exist in the deposited PDFs and are listed in §2.
-- **R6. "Conjectures" and "fourth open problem"** are not what Papers I and II say (§2, C-P2a and C-P1b).
+- **R6. "Conjectures" and "fourth open problem"** are not what Papers I and II say (§2.1, rows sec2:5 and sec1:15).
 
-**Fine:** all 23 cited entries exist with correct authors, title, venue, year and pages. The deposited PDFs of Papers I and II match the Zenodo checksums. Every cited Paper I and Paper II item exists at the quoted number and says what Paper III says, except where §2 lists a fix.
+**Fine:** 22 of the 23 cited entries exist with correct authors, title, venue, year and pages (R3 aside). For `titchmarsh-1986` the 1986 second edition was not verified online. The deposited PDFs of Papers I and II match the Zenodo checksums. Every cited Paper I and Paper II item exists at the quoted number and says what Paper III says, except where §2 lists a fix.
 
 ## 1. Entry check (metadata)
 
+Barber's journal data (Bull. LMS 55(4) 1890–1906, 2023) was confirmed by a Crossref lookup: doi 10.1112/blms.12826.
 Method: DOI → Crossref API (`api.crossref.org/works/<doi>`); arXiv → arXiv API and abs/pdf; Zenodo → REST API; books → Crossref book records and reviews.
 "OK" means author, title, venue, year, volume and pages all match.
 
@@ -100,8 +109,17 @@ Numbers below are from the PDFs `paper1_twisted_graph_filling.pdf` and `paper2_h
 | sec3:16, 47, 458 | II Example 3.2 (`G=2cos+2cos−1`) and Eq. (3.1) | SUPPORTED. Eq. (3.1) is the distance condition. |
 | sec3:48, 400, 459, 626, 647 | II Thm 3.1 (`Fill=(Σ|F_i|^{2m})^{-1/2}`, needs `k>max{d,1}`) | SUPPORTED for `d=2,k=3`. |
 | sec3:167 | II Lemma 6.2 (`P` sum of squared minors, not identically zero) | SUPPORTED. It is in the proof of 6.2(1). |
-| sec3:298 | "This is the cost `Fill^{(1)}` of II Thm 5.1" (for `5_2`) | SUPPORTED with a caveat. The value `1/(√2|Δ|)` is in the **proof** of II Thm 5.1 (singular value `√2|f_K|`), not in its statement. II's `5_2` has `f_K=2t²−3t+2` ✓. Paper III's relator `aw=wb` is written differently from II's `w a w^{-1} b^{-1}`; the two present the same knot group. |
-| sec2:11, 14, 146, 168, 230, 284, 325, 330, 365 | Ray theorem; non-formality criterion (II Thm 7.6 needs `ϑ*ξ≠0` and `r_1(ξ;0)≥2`) | SUPPORTED. |
+| sec3:298 | "This is the cost `Fill^{(1)}` of II Thm 5.1" (for `5_2`) | SUPPORTED with a caveat. The value `1/(√2|Δ|)` is in the **proof** of II Thm 5.1 (singular value `√2|f_K|`), not in its statement. II's `5_2` has `f_K=2t²−3t+2` ✓. Paper III's relator `aw=wb` is written differently from II's `w a w^{-1} b^{-1}`. I did not check that they define the same group with the same word `w`; the §3 checkers should. |
+| sec2:4 | exponents `e_j`, `r_k=e_{ρ_ξ}` (II Thm 7.1) | SUPPORTED |
+| sec2:14 | notation `D_j(y)`, `Λ`, marked complex | SUPPORTED (II §6 introduction, "Dj(y)") |
+| sec2:146 | `r_k=e_{ρ_ξ}` if `ρ_ξ>0`, `r_k=0` if `ρ_ξ=0` | SUPPORTED. II after Thm 7.1: "Here we set rk = 0 when ρξ = 0." |
+| sec2:168 | "cellular and simplicial approximation (as in Paper II)": finite simplicial `K`, cellular homotopy equivalence `h:K→X` respecting the marking | SUPPORTED. II proof of Thm 7.3, Step 3: finite CW complex is homotopy equivalent to a finite simplicial complex `Y` (Hatcher §2.C), cellular `h:Y→X`, marking `ϑ∘h_*`. |
+| sec2:230, 284, 330, 365 | non-formality criterion (II Thm 7.6 needs `ϑ*ξ≠0` and `r_1(ξ;0)≥2`) | SUPPORTED |
+| sec2:325 | Ray theorem ⇒ `M_{X,1}=O(N)` along the torsion ray | SUPPORTED (II Thm 7.1) |
+| sec5:4 | Paper I, degree-zero metric on loopless graph | SUPPORTED (I Thm 3.4) |
+| sec5:332 | Ray theorem: `c|t|^{-r}≤F_k≤C|t|^{-r}` on `0<|t|<t_0` | SUPPORTED. This is II Thm 7.1 in `F_k` form (valid if the ray is not in `D_k`). |
+| sec5:361 | "non-formality theorem of Paper II ⇒ `π_1(X)` not 1-formal" | SUPPORTED (II Thm 7.6; the extra hypothesis "ray not in `D_1`" is harmless) |
+| sec5:521 | Mann's theorem for the 20 torsion zeros | same as sec3:341: UNREADABLE (see 2.2) |
 | sec5:41, 297 | `Paper I [Theorem "Intrinsic bi-Lipschitz bridge"]` | SUPPORTED: **Thm 3.4**. Hypotheses: finite connected loopless multigraph with labelled edges, surjective `ϑ_G`. Paper III checks exactly these. **FIX (R5):** write `Theorem 3.4`. |
 | sec5:230, 349 | `Paper II [Theorem "Koszul torus"]` | SUPPORTED: **Thm 6.6**; positive singular values equal `b_1(y)`, rank `C(d−1,k)`, `F_k=1/b_1`. FIX: write `Theorem 6.6`. |
 | sec5:235, 344 | `Paper II [Theorem "Heisenberg 2-complex"]` | SUPPORTED: **Thm 8.1** (`b_1^{-2}<F_1≤√17 b_1^{-2}`, `r_1(ξ;0)=2`). FIX: `Theorem 8.1`. |
@@ -112,11 +130,12 @@ Numbers below are from the PDFs `paper1_twisted_graph_filling.pdf` and `paper2_h
 **Farber (2001).** Read arXiv:math/9811173v1 (21 pp.). The journal version was not read.
 
 - **C-F1 (sec2:154, 157), Farber's deformed de Rham complex `(Ω[[t]], d+2πi tω∧)`, "the normalization `d+tω∧` in [farber-2001]": UNSUPPORTED.**
-  I searched the text for "de Rham", "differential form" and "ω∧": no hits. Farber's deformation complex (§6.3, §9.3) is `(C^*(N)⊕C^{*-1}(V), δ_t=δ_0+tδ_1)` on cochains, built by cutting `X` along a codimension-one submanifold `V`.
-  The paper says "linear deformation", but the object is a cochain complex.
-  The spectral sequence needs `ξ∈H^1(X;Z)` and an algebraically closed field `k`: "We shall assume that N is triangulated".
+  I searched the text for "de Rham", "differential form" and "ω∧": no hits. (The paper is about closed 1-forms; what is absent is a deformation of the de Rham complex.)
+  Farber's deformation complex (§6.3, §9.3) is `(C^*(N)⊕C^{*-1}(V), δ_t=δ_0+tδ_1)` on cochains, built by cutting `X` along a codimension-one submanifold `V`; §9.1 calls it a "linear deformation".
+  The spectral sequence is built for an integral class `ξ∈H^1(X;Z)` over an algebraically closed field `k` (§2.1, §2.2: "suppose for simplicity that the class ξ is integral").
   The `d+tω∧` form may be in Farber's 2004 book (UNREADABLE, not open) or in other work; I did not find it in the cited paper.
   **FIX:** state it as the paper's own construction: "Following Farber [farber-2001, §9], we use the deformation `d+2πi tω∧` of the de Rham complex (our normalization)", or cite the place where `d+tω∧` occurs.
+  See also R2(b): the identification of the two sequences is a gap, not only an attribution.
 - **C-F2 (sec2:5, 214, 219; sec1:11), Farber's spectral sequence, `d_r` as `(r+1)`-fold Massey products:** SUPPORTED, with a limit on scope. §5.1: `d_r(v)=(−1)^{i+1}⟨v,ξ,…,ξ⟩` with `r` copies of `ξ`, i.e. `r+1` entries. `E_1=H^*(X;k)`, `d_1=` cup product with `ξ`, and `dim E_∞^i=dim H^i(X;a^ξ)` for generic `a` (§9.3).
   Paper III writes the product as `⟨u_ξ,…,u_ξ,[x_0]⟩` (class last); Farber puts `v` first. Farber assumes `ξ` integral (his `Z`-class), so the claim for real `ξ` (which the paper uses) is an extension, not Farber's statement.
 - **C-F3 (sec2:154), farber-2004 book:** UNREADABLE (AMS book, no open copy). Not used to support anything I could check.
@@ -132,10 +151,12 @@ Numbers below are from the PDFs `paper1_twisted_graph_filling.pdf` and `paper2_h
 **Sullivan (1977), numdam scan.**
 
 - sec2:169, 197, 331, 335, polynomial forms and integration: SUPPORTED. §7 (i) "polynomial forms" with integration over simplices; Thm 7.1: "form cohomology is isomorphic to ordinary cohomology". Over any field containing `Q`.
-  Wording FIX: "Sullivan's piecewise-linear integration map" → "Sullivan's integration map on polynomial forms [Thm 7.1]". The name `A_PL` is Bousfield–Gugenheim's, not Sullivan's.
+  Wording FIX: "Sullivan's piecewise-linear integration map" → "Sullivan's integration map on polynomial forms [Thm 7.1]". Sullivan's §7 calls them "polynomial forms". The symbol `A_PL` does not occur in my text extraction of the article (searched "A_PL", "piecewise"); I believe it is from later literature but did not check where it was introduced.
 - sec2:331, 335, Sullivan formality (C-S1): **FIX.** Sullivan §12 defines "formal" for nilpotent minimal algebras, and Thm 12.1 shows independence of the ground field there.
-  Theorem `all-degree Sullivan non-formality` takes an arbitrary finite CW complex, with formality defined by a zigzag of dga quasi-isomorphisms through `A_PL`. That definition is from Deligne–Griffiths–Morgan–Sullivan, *Real homotopy theory of Kähler manifolds*, Invent. Math. 29 (1975) 245–274, doi 10.1007/BF01389853, which is not in the bibliography.
-  Add DGMS for the definition and for "compact Kähler ⇒ formal ⇒ 1-formal `π_1`" (Cor. `tower-1-formal`, sec2:316).
+  Theorem `all-degree Sullivan non-formality` takes an arbitrary finite CW complex, with formality defined by a zigzag of dga quasi-isomorphisms through `A_PL`.
+  I recall that this zigzag definition comes from Deligne–Griffiths–Morgan–Sullivan, *Real homotopy theory of Kähler manifolds*, Invent. Math. 29 (1975) 245–274, doi 10.1007/BF01389853 (Crossref metadata only; **not read**, and not in the bibliography).
+  DPS §2.3 (read) says that formality "was introduced by D. Sullivan [74]", that compact Kähler manifolds are formal "[18]" (= DGMS), and that "π_1(M) is 1-formal whenever M is formal" (Sullivan [74]).
+  That supports the Kähler/1-formality chain in Cor. `tower-1-formal` (sec2:316) with DGMS as the Kähler source. **FIX:** cite DGMS there; for the zigzag definition either cite DGMS (after reading it) or define formality in the text.
 
 **Beresnevich–Velani MTP (arXiv math/0412141v3, read; journal numbering not checked).**
 
@@ -162,7 +183,7 @@ The paper says it uses the restatement in Chim–Pink–Ziegler, arXiv:1604.0471
 
 **Laurent (1984).** sec3:130, 451: UNREADABLE (Springer landing page only, paywalled full text). The statement quoted (torsion points of a subvariety lie in finitely many torsion cosets contained in it) is the standard Manin–Mumford theorem for tori, and DH §1 refers to it by that name; the use is correct for the curve.
 
-**Mann (1965).** sec3:341: UNREADABLE (403). The statement in the paper is the standard formulation, and the application (`k≤5` ⇒ `M | 30`; sizes `5` or `2+3`) is consistent with it. The classification of the 20 zeros is verified by the checker for §3 and was not rechecked here.
+**Mann (1965).** sec3:341: UNREADABLE (403). The statement in the paper is the standard formulation, and the application (`k≤5` ⇒ `M | 30`; sizes `5` or `2+3`) is consistent with it. The classification of the 20 zeros belongs to the §3 proof checkers and was not rechecked here.
 
 **Titchmarsh Thm 5.9; Graham–Kolesnik Thm 2.2; Kuipers–Niederreiter Ch. 2 Thm 2.5.** sec3:427, 432: UNREADABLE (books). The displayed inequalities are the standard second-derivative test (`λ≤|f''|≤hλ`) and Erdős–Turán; the algebra between them is correct: `Σ_{j≤L}j^{-1}(j/N)^{1/2}≪(L/N)^{1/2}`, and `L=N^{1/3}` gives `N^{-1/3}`.
 
@@ -171,12 +192,12 @@ The paper says it uses the restatement in Chim–Pink–Ziegler, arXiv:1604.0471
 **Hatcher.**
 
 - sec2:373 "the script computes the Fox differentials [hatcher]": **UNSUPPORTED.** Hatcher's book has no Fox calculus (searched the full text for "Fox", "free differential"). **FIX:** cite R. H. Fox, *Free differential calculus. I*, Ann. of Math. 57 (1953) 547–560, doi 10.2307/1969736 (Crossref record checked).
-- sec5:301 "removing finitely many points from a surface keeps `π_1` surjective [hatcher]": SUPPORTED, indirectly. Hatcher Prop. 1.26(a): attaching 2-cells gives a surjection on `π_1`; Exercise 1.2.6 there applies it to punctured spaces. Cite "Prop. 1.26(a)" explicitly.
+- sec5:301 "removing finitely many points from a surface keeps `π_1` surjective [hatcher]": **FIX.** Hatcher has no statement about punctured surfaces. Prop. 1.26(a) (attaching 2-cells gives a surjection on `π_1`) gives it after one more step: a closed surface is the punctured surface (deformation-retracted to a complement of open discs) with 2-cells attached. Hatcher's Exercise 1.2.6 is about `R^n`, `n≥3`, not surfaces. **FIX:** cite `[Prop.~1.26(a)]{hatcher}` and add that sentence.
 
 **Results that the paper uses with no citation:**
 (a) Roth's theorem (sec3:323);
 (b) transcendence of `θ=arccos(3/4)/(2π)` (sec3:323; follows from Gelfond–Schneider, since `e^{2πiθ}=(3+i√7)/4` is algebraic and `θ` is irrational);
-(c) "every knot group is 1-formal" (sec2, Example `8_20`, argued directly, fine; DPS §1.3 cites Sullivan);
+(c) "every knot group is 1-formal" (sec2, Example `8_20`, argued directly from `H_1=Z`, `H_2=0`; DPS §1.3 lists "knot groups [74]" as 1-formal, which agrees);
 (d) Kähler finite covers are Kähler (Cor. `tower-1-formal`).
 Add a citation for (a), (b), (d). Not blocking.
 
@@ -186,13 +207,13 @@ Sources checked are named. "Math not checked" means that the claim is the paper'
 
 | id | claim (location) | what the sources say | verdict |
 |---|---|---|---|
-| **N1** | `g(N)≤C N^{-4/3}` for every `N` (strict convexity, "unconditional every-level bound"; abstract; sec1:54; Thm `p3-convex`) | Barber (2023), Thm 1: "uniform bound of O(n^{-4/3}) by perturbing the vertices of a regular pentagon" for sums of five `n`-th roots of unity. §6 also treats the symmetric family `1+2cos+2cos` (and `1+e(α)+e(−α)+e(β)+e(−β)`). Cheng (2026) cites Barber for this exponent. | Same exponent, same five-term family; **not new, and not cited.** Paper III's bound is for the symmetric family `g(N)`; Barber's is for all five-term sums. The relation must be stated. |
-| **N2** | `g(N_j)≤C N_j^{-7/3}` infinitely often (curvature–tangent cancellation, golden zero; abstract, sec1:54–58) | Barber Thm 2: "improving to O(n^{-7/3}) infinitely often", using close rational approximations to the golden ratio. | Same exponent from the same zero. **Not cited.** Whether Paper III's chord argument is a new proof of the symmetric case is for the math checkers; the novelty claim cannot stand without Barber. |
+| **N1** | `g(N)≤C N^{-4/3}` for every `N` (strict convexity, "unconditional every-level bound"; abstract; sec1:54; Thm `p3-convex`) | Barber (2023) Thm 1: "uniform bound of O(n^{-4/3}) by perturbing the vertices of a regular pentagon", for `f(5,n)`, the minimum over **all** five-term sums of `n`-th roots. His witness `z5(α,β)=1+e(1/5+α)+e(−1/5−α)+e(2/5+β)+e(−2/5−β)=1+2c(1/5+α)+2c(2/5+β)` is symmetric, of the form `B(x,y)=1+2cos2πx+2cos2πy`. Paper III's `G(x+½,y+½)=−B(x,y)`. | **Related, same exponent, not cited.** Three points are open and I did not settle them: (i) For even `N` the shift by `(½,½)` preserves the `N`-grid, so `g(N)=min|B|` on that grid; for odd `N` it moves to a coset of the `2N`-grid, so `g(N)` is not a five-term sum of `N`-th roots. (ii) Barber's `α=a/5n` parametrization depends on `n mod 5`; whether every `n` gives a witness in the symmetric form on the `n`-grid needs his §3–5, which I did not read. (iii) Paper III's convexity theorem covers all `F_c`, `0<c<4`; Barber's covers one polynomial. So I do **not** say "not new". I say: Barber's theorem must be cited, and the paper must state what its Theorem adds (for example the `F_c` family, the `Fill_3` consequence, the proof by strict convexity). |
+| **N2** | `g(N_j)≤C N_j^{-7/3}` infinitely often (curvature–tangent cancellation, golden zero; abstract, sec1:54–58) | Barber Thm 2: "improving to O(n^{-7/3}) infinitely often". His abstract ties this to "close rational approximations"; his §6 mentions the golden ratio `φ` for the other configuration. I did not read §4–5. | Same exponent. **Not cited.** The same three open points as N1. Whether Paper III's chord argument is a new proof of the symmetric case is for the math checkers. |
 | **N3** | "Only the exponential bound of Thm (4) is known" (sec3:725; also sec3:159 "the only general lower bound … that we can prove") | Myerson: `k^{-N}≤f(k,N)` (exponential). Konyagin–Lev: `k^{-N/4}` for prime `N`. Cheng (2026, arXiv:2610.27231): "quasipolynomial separation outside polylogarithmically many embeddings" for exactly `1+2cos(2πx)+2cos(2πy)`. Cheng on Habegger [Selecta 24 (2018)]: "obtained polynomial lower bounds for fixed-length sums simultaneously outside a sparse set of prime orders". | Correct for a bound valid at every `N` and every grid point. **Incomplete:** add the two partial results and say that they leave the every-`N` question open. |
 | N4 | "This is a two-variable case of Myerson's question" (sec3:726) | Barber and Kalogirou state Myerson's question as the smallest nonzero `|sum of k N-th roots|`, `f(k,N)`. With `k=5`, `G` is a five-term sum. | SUPPORTED as a description (Myerson's paper itself UNREADABLE). The sentence also should say that Myerson's question is for all `k`; `k=5` is Barber's case. |
 | N5 | "The record exponent 2.8438 at `N=1249` is consistent with the model" (sec3:734) | Barber computed `f(5,n)` for all `n≤221000` and plots slopes −2 and −3 (Fig. 2). | Not a priority claim. The comparison with Barber's table would be natural. |
 | N6 | "Variable-width curved tubes need no fixed-axis rectangle mass transference" (sec1:67) | Wang–Wu (Math. Ann. 381, 2021) is in the bib but never cited or discussed. | Method claim about a theorem that the paper does not state. Math not checked; the comparison with Wang–Wu should be made or the entry deleted. |
-| N7 | "resolves these four questions" / "settles the conjecture" (sec1:17, sec2:214) | Paper II: the Farber question is "open" (not a conjecture). Farber 2001 does not contain a ray/divisor theory, so nothing in it conflicts. No other source claims it. | See C-P2a and C-F2. Qualify "Farber's spectral sequence" as "for integral `ξ`" or state that real `ξ` is the paper's extension. Math not checked. |
+| N7 | "resolves these four questions" / "settles the conjecture" (sec1:17, sec2:214) | Paper II: the Farber question is "open" (not a conjecture). Farber 2001 does not contain a ray/divisor theory, so nothing in it conflicts. No other source claims it. | See rows sec2:5, C-F2 and R2(b) (a gap). Qualify "Farber's spectral sequence" as "for integral `ξ`" or state that real `ξ` is the paper's extension. Math not checked. |
 | N8 | "fourth structural problem remained open in the broader series" (sec1:15) | Not in Paper I or Paper II. | UNSUPPORTED (see §2.1). |
 | N9 | "classical torsion-growth theorems … study the `L^0` average" (sec1:22) | SW and Lê state torsion growth equals the Mahler measure. | SUPPORTED. |
 | N10 | "exact Hausdorff dimension … no intermediate scale exceeds max(collar, bulge)" (sec1:69, abstract) | No external source asserts or denies it. | Own result; not checked. |
@@ -201,7 +222,7 @@ Sources checked are named. "Math not checked" means that the claim is the paper'
 
 | name | source | note |
 |---|---|---|
-| Crossref | `api.crossref.org/works/<doi>` and `…/works?query.bibliographic=` | all 23 DOI entries; the 3 wrong DOIs found here |
+| Crossref | `api.crossref.org/works/<doi>` and `…/works?query.bibliographic=` | the 22 DOI entries; the 3 wrong DOIs found here |
 | arXiv | `export.arxiv.org/api/query`, `arxiv.org/pdf/<id>` | math/9811173v1, 0902.1250v1, 0708.4262v3, 1909.06051v2, math/0412141v3, 1010.4199v3, math/0003127v3, 1604.04719v1, 2104.15057v2, 2610.27231, 2607.06098 |
 | Zenodo | `zenodo.org/api/records/24719014`, `…/24719021` | md5 of PDFs match the repo |
 | Coste notes | `indico.ictp.it/event/a04204/…/0.pdf` | HTTP 200, 36 pp. |
@@ -217,6 +238,6 @@ Sources checked are named. "Math not checked" means that the claim is the paper'
 3. `sec3:725–727`: add Barber and the partial results; replace "toral in their sense" as in §2.2 (DH).
 4. `sec2:154–157`: attribute `d+2πi tω∧` correctly (§2.2, C-F1). `sec2:5`, `sec2:214`: "conjectures"/"settles the conjecture" → "asks whether"/"answers the question".
 5. `sec2:373`: `\cite{hatcher}` → `\cite{fox-1953}`. `sec5:301`: `\cite[Prop.~1.26(a)]{hatcher}`.
-6. `sec2:169, 197, 331, 335`: use DGMS for the zigzag definition of formality; "piecewise-linear integration" → "integration of polynomial forms".
+6. `sec2:169, 197, 331, 335`: cite DGMS for the Kähler fact (and for the zigzag definition once read), or define formality in the text; "piecewise-linear integration" → "integration of polynomial forms".
 7. `sec1:15`: remove "remained open in the broader series" or give the place where it was posed.
 8. Paper I/II theorem labels: `Theorem 3.4` (I); `Theorem 6.6`, `7.1`, `8.1` (II).
