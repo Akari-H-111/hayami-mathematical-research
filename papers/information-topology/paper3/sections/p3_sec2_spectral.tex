@@ -294,6 +294,23 @@ Adjusting \(c>0\) covers the finitely many smaller multiples of \(n_0\) as well.
 On the knot \(8_{20}\) of \cref{ex:p3-820}, lifting to the \(6\)-fold cyclic cover \(X_6\) yields a connected complex with \(b_1(X_6)=3\).
 At \(y_0=0\), the exact Smith normal form of \(D_2^{X_6}(t)\) is \([0]^{10}\sqcup[2,2]\) (with \(\rank(d^2\colon E^2_2\to E^2_1)=2\), coming from the two primitive characters \(y_0=\pm 1/6\)), so \(r_1^{X_6}(1;0)=2\) and \(G_6=\pi_1(X_6)\) is not \(1\)-formal.
 For \(N\in\{5,\ldots,30\}\), direct SVD computation on the integer boundary matrices of \(X_N\) confirms \(\Fill_1(X_N)=\Theta(N^2)\).
+\Cref{fig:p3-820-cover} shows that passing to \(X_6\) moves the zero of order \(2\) of the smallest singular value from \(y_0=\pm1/6\) to the trivial character.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/p3_820_cover_splitting.pdf}
+\caption{The knot $8_{20}$ and its $6$-fold cyclic cover $X_6$ (\cref{ex:p3-820,thm:p3-congruence-nonformal}).
+(a)~The two singular values of $D_2(y)$ for the knot complement $X$.
+Dotted lines mark the six points $y_0$ of $\T[6]$, and each label gives the exponents $[e_1,e_2]$ of $D_2(y_0+t)$.
+The smaller singular value vanishes to order $2$ only at $y_0=\pm1/6$.
+(b)~The $12$ singular values of $D_2^{X_6}(s)$ at the character $s$ of the cover.
+By the twisted Fourier splitting, they are the singular values of $D_2(y_0+s/6)$ for the six points $y_0\in\T[6]$.
+So each shaded window of (a) is stretched over the whole axis of (b).
+The circles come from a direct SVD of the $18\times12$ cover matrix, and they lie on these curves.
+Two values vanish to order $2$ at $s=0$, so the exponents at the trivial character are $[0]^{10}\sqcup[2,2]$.
+Built by \texttt{scripts/build\_p3\_extra\_figures.py}, which asserts these numbers.}
+\label{fig:p3-820-cover}
+\end{figure}
 
 \begin{corollary}[Tower-\(1\)-formal and K\"ahler bound]\label{cor:p3-tower-formal}
 Suppose that \(G=\pi_1(X)\) is tower-\(1\)-formal, meaning that every finite-index subgroup of \(G\) is \(1\)-formal; in particular, this holds whenever \(X\) is a compact K\"ahler manifold.

@@ -602,6 +602,8 @@ The numbers \(N\) obtained in this way tend to infinity, so we can pass to a str
 The statement about \(\Fill_3\) follows from \eqref{eq:p3-fill-g}.
 \end{proof}
 
+\Cref{fig:p3-chord-window} follows Steps~1--4 of this proof for one convergent chord at the golden zero.
+
 The comparison with \(2m\) in \cref{thm:p3-chord} is exact, as the following lemma shows.
 
 \begin{lemma}\label{lem:p3-ray-on-curve}
@@ -692,6 +694,24 @@ The smallest value of \(N^{4/3}\abs G\) over \(0<\abs w\le N^{1/3}/2\) is \(9.23
 (a)~All $20$ torsion zeros of $G(y) = 0$ on $[-\tfrac{1}{2}, \tfrac{1}{2}]^2$ classified by \cref{thm:p3-mann}: four points of order~$3$ (rational tangents), eight golden points of order~$10$ (slopes $\pm 1/\varphi, \pm\varphi$), and eight points of order~$12$ (slopes $\pm 2/\sqrt{3}, \pm\sqrt{3}/2$).
 (b)~Rescaled chord values $N_j^{7/3}\abs{G(P + w_j/N_j)}$ along convergent chords from $(1/10, 3/10)$ and $(1/4, 1/6)$ up to $N_j \approx 10^{25}$, remaining strictly positive and bounded by the asymptotic rounding cap.}
 \label{fig:p3-chord-geometry}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/p3_chord_window.pdf}
+\caption{One convergent chord at the golden zero $P=(1/10,3/10)$, with $w_j=(21,-13)$ and $N=47240$ (\cref{thm:p3-chord}).
+(a)~The values $N\abs{G(P+w/N)}$ for all lattice steps $w$ with $0<\abs w\le148$.
+Along the convergent directions $\pm(-p_i,q_i)$ (circles), short steps follow the linear term $\abs{L(w)}$, which decays like $\abs w^{-1}$.
+Long steps follow the curvature term $\abs{Q(w)}/N$, which grows like $\abs w^2/N$.
+The two terms cross at $\abs w\approx24.7$, which is comparable to $N^{1/3}\approx36$ (dotted line).
+At $w_j$ the two terms have opposite signs and cancel (star); at $-w_j$ they add (the circle above the star).
+(b)~The profile $s\mapsto G(P+s\,w_j)$ and its linear and curvature parts, divided by $\abs{L(w_j)}\,s_0$.
+The profile changes sign on $[s_0/2,2s_0]$, and its root satisfies $s^*/s_0\approx1.0005$.
+(c)~The rescaled values at the levels $N'$ with $10\mid N'$ next to $1/s^*$.
+The nearest level is $N=47240$, where $N^{7/3}\abs{G(P+w_j/N)}=15.29$.
+This is below the bound $46.8$ (shaded band) that the verifier checks for all $608$ chords.
+Built by \texttt{scripts/build\_p3\_extra\_figures.py}, which asserts these numbers.}
+\label{fig:p3-chord-window}
 \end{figure}
 
 \subsection{Open problems}
