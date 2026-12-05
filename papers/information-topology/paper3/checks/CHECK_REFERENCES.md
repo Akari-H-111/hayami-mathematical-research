@@ -241,3 +241,28 @@ Sources checked are named. "Math not checked" means that the claim is the paper'
 6. `sec2:169, 197, 331, 335`: cite DGMS for the Kähler fact (and for the zigzag definition once read), or define formality in the text; "piecewise-linear integration" → "integration of polynomial forms".
 7. `sec1:15`: remove "remained open in the broader series" or give the place where it was posed.
 8. Paper I/II theorem labels: `Theorem 3.4` (I); `Theorem 6.6`, `7.1`, `8.1` (II).
+
+## Applied
+
+Appended by `claude-opus-5.5-p3fix@claude-code` on 2026-12-05. The full item list is in [APPLIED.md](APPLIED.md).
+Metadata of every new or corrected bibliography entry was fetched by the applier on 2026-12-05 (read date for all rows).
+
+| key | source fetched | metadata used |
+|---|---|---|
+| barber-2023 | https://api.crossref.org/works/10.1112/blms.12826 and https://export.arxiv.org/api/query?id_list=2104.15057 | Barber, Ben; Small sums of five roots of unity; Bull. London Math. Soc. 55(4) 1890–1906, 2023; arXiv v2 updated 2023-02-16 |
+| cheng-2026 | https://export.arxiv.org/api/query?id_list=2610.27231 | Cheng, Qi; Small sums of roots of unity: polylogarithmic exceptional sets and conditional separation; arXiv:2610.27231v1, 2026-10-19 |
+| habegger-2018 | https://api.crossref.org/works/10.1007/s00029-017-0378-7 and https://export.arxiv.org/api/query?id_list=1608.04547 | Habegger, P.; Diophantine approximations on definable sets; Selecta Math. 24(2) 1633–1675, print 2018-04 (online 2017-12-21) |
+| kalogirou-2026 | https://export.arxiv.org/api/query?id_list=2607.06098 | Kalogirou, Alexandros; Small sums of roots of unity; arXiv:2607.06098v1, 2026-07-07 |
+| chim-pink-ziegler-2017 | https://api.crossref.org/works/10.1142/S1793042117500981 | Chim, Pink, Ziegler; On a variant of Pillai's problem; Int. J. Number Theory 13(7) 1711–1727, 2017 |
+| fox-1953 | https://api.crossref.org/works/10.2307/1969736 (first page only) and https://api.zbmath.org/v1/document/_search (zbMATH 0050.25602, pages 547–560) | Fox, Ralph H.; Free differential calculus. I. Derivation in the free group ring; Ann. of Math. 57(3) 547–560, 1953 |
+| dgms-1975 | https://api.crossref.org/works/10.1007/BF01389853 | Deligne, Griffiths, Morgan, Sullivan; Real homotopy theory of Kähler manifolds; Invent. Math. 29(3) 245–274, 1975 (metadata only; the article was not read, and it is cited only for "compact Kähler manifolds are formal") |
+| baker-1975 | https://api.crossref.org/works/10.1017/CBO9780511565977 | Baker, Alan; Transcendental Number Theory; Cambridge University Press, 1975 (cited for the Gelfond–Schneider and Roth theorems; no chapter numbers given because the book was not read) |
+| farber-2001 (DOI) | https://api.crossref.org/works/10.1016/S0040-9383(99)00059-2 | Farber; Topology of closed 1-forms and their critical points; Topology 40(2) 235–258, 2001 |
+| myerson-1986 (DOI) | https://api.crossref.org/works/10.1080/00029890.1986.11971853 | Myerson; How small can a sum of roots of unity be?; Amer. Math. Monthly 93(6) 457–459, 1986 |
+
+Statements used from these sources, with the local text read (no PDF copied into the repository):
+Barber Theorems 1–2, the proof of Theorem 1 (`α=a/5n`, `a≡−n mod 5`), the proof of Theorem 2 (nearest multiple of 5), Figure 7 and Section 6 (`z_{3,±i}`, "could be used in its place");
+Habegger Theorem 7 (coefficients `a_0,…,a_n ≠ 0`, prime orders, exceptional set `≤ cT^ε`);
+Cheng Theorem 2.1 (grid count `≤ A(log 2N)^11` below `exp(−C(log 2N)^13)`, zeros included);
+Kalogirou Theorems 1–2 (upper bounds for general k).
+The parity statement of Remark 3.11 (Barber's Theorem 1 witnesses lie on `T²[N]` exactly when N is even) was checked numerically for `2 ≤ n < 400`, `|a|,|b| ≤ 20`.

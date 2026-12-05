@@ -17,8 +17,10 @@ import Mathlib.LinearAlgebra.UnitaryGroup
   that intertwine two boundary maps.
 * `conj_matrix_gram_equiv`: entrywise conjugation `A ↦ Ā` gives `Āᴴ Ā = conj(Aᴴ A)`, and
   `Ā` has exactly the same filling constants as `A` on Euclidean space. With
-  `heis_fillsWith_conj_iff` and `torus_fillsWith_conj_iff` this says `M_{X,k}(-y) = M_{X,k}(y)`
-  for these two complexes.
+  `heis_fillsWith_conj_iff` and `torus_fillsWith_conj_iff` this shows that `y` and `-y` give the
+  same filling constants, in the sense of `FillsWith`, for the one-face torus boundary and for
+  `heisD2`, which is the transpose of the Heisenberg `D₂` of Paper III. Lean does not define
+  `M_{X,k}`, so `M_{X,k}(-y) = M_{X,k}(y)` itself is not stated here.
 -/
 
 namespace InfoTop

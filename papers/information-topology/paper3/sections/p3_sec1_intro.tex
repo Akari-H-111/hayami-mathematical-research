@@ -2,9 +2,9 @@
 \label{sec:p3-intro}
 
 Paper~I \cite{hayami-paper1-2026} studied degree-zero twisted filling on marked connected graphs.
-It established an intrinsic gauge-quotient operator metric $d_{\mathrm{op}}$, a universal simultaneous-approximation dimension $\min\{d, (d+1)/(1+\alpha)\}$, and a logarithmic ergodic Mahler-measure law that averages $\log \Fill$ along an irrational orbit.
+It established an intrinsic gauge-quotient operator metric $d_{\mathrm{op}}$, a universal simultaneous-approximation dimension $\min\{d, (d+1)/(1+\alpha)\}$, and a logarithmic ergodic Mahler-measure law for Kronecker-generic orbits with homogeneous Diophantine avoidance.
 Paper~II \cite{hayami-paper2-2026} moved to higher cellular degrees $k \ge 1$.
-It proved an exact Hausdorff recurrence dimension $\min\{d, s + (c+1)/(1+\tau)\}$ for compact semialgebraic targets $S \subset \T^d$, realized distinct filling spectra on Betti-identical CW complexes $X_m$ over the curved oval $G(y) = 2\cos(2\pi y_1) + 2\cos(2\pi y_2) - 1 = 0$, linked ray elementary-divisor exponents $r_1(\xi; 0) \ge 2$ to non-$1$-formality via the Dimca--Papadima--Suciu germ isomorphism \cite{dimca-papadima-suciu-2009}, and computed regular congruence-cover growth $\Theta(N)$ on $\T^2$ and $\Theta(N^2)$ on the Heisenberg $2$-complex $X_{\mathrm{Heis}}$.
+It proved an exact Hausdorff recurrence dimension $\min\{d, s + (c+1)/(1+\tau)\}$ for nonempty compact semialgebraic targets $S \subset \T^d$ of dimension $s$ and codimension $c = d - s > 0$, realized distinct filling spectra on Betti-identical CW complexes $X_m$ over the curved oval $G(y) = 2\cos(2\pi y_1) + 2\cos(2\pi y_2) - 1 = 0$, linked ray elementary-divisor exponents $r_1(\xi; 0) \ge 2$ to non-$1$-formality via the Dimca--Papadima--Suciu germ isomorphism \cite{dimca-papadima-suciu-2009}, and computed regular congruence-cover growth $\Theta(N)$ on $\T^2$ and $\Theta(N^2)$ on the Heisenberg $2$-complex $X_{\mathrm{Heis}}$.
 
 Section~8.2 of Paper~II left three explicit open problems:
 \begin{enumerate}
@@ -12,14 +12,19 @@ Section~8.2 of Paper~II left three explicit open problems:
 \item when multivariable uniformity $M_{X,k}(y) \asymp d_{\T}(y, \mathcal D_k)^{-\rho}$ holds on a full neighborhood of the rank-drop locus $\mathcal D_k$; and
 \item how to compute exact Hausdorff recurrence dimensions when singular values vanish at different orders along curved anisotropic sublevel sets.
 \end{enumerate}
-A fourth structural problem remained open in the broader series: whether higher-degree twisted differentials support a bi-Lipschitz operator-metric bridge on $\T^d$ that also records higher-degree filling costs.
+A fourth question, which Papers~I and~II did not address, is whether higher-degree twisted differentials support a bi-Lipschitz operator-metric bridge on $\T^d$ that also records higher-degree filling costs.
 
-The present paper resolves these four questions and unifies them around a single global invariant: the \emph{extremal congruence-tower filling cost}
+The present paper addresses these four questions.
+For the first one, we compare ray exponents with the formal de Rham deformation and with its analogue on polynomial forms.
+We do not identify these models with Farber's cut-open cochain model (\cref{rem:p3-farber-scope}).
+We organize the results around a single global invariant: the \emph{extremal congruence-tower filling cost}
 \[
   \Fill_k(Y_N) = \norm{\partial_{k+1}(Y_N)^\dagger} = \max_{y \in \T^d[N]} M_{X,k}(y),
 \]
 where $Y_N \to X$ is the finite regular cover associated to $\Z^d \twoheadrightarrow (\Z/N)^d$, $\T^d[N] = (N^{-1}\Z/\Z)^d$ is the $N$-torsion grid, and $M_{X,k}(y) = \norm{D_{k+1}(y)^\dagger}$ is the reciprocal smallest positive singular value of the specialized cellular differential (set to $0$ when $D_{k+1}(y) = 0$).
-Whereas Paper~I's Mahler-measure law and classical torsion-growth theorems \cite{silver-williams-2002,le-2014} study the $L^0$ logarithmic average over torsion grids or orbits, $\Fill_k(Y_N)$ is its exact $L^\infty$ extreme.
+Paper~I averages logarithmic filling costs along a character orbit.
+Classical torsion-growth theorems \cite{silver-williams-2002,le-2014} use logarithmic averages of torsion data.
+Here the invariant takes the maximum of the finite filling costs on one torsion grid.
 On curved characteristic loci, this $L^\infty$ invariant ties together all three open questions of Paper~II: ray elementary-divisor exponents at torsion points supply lower bounds, multivariable uniformity governs whether distance controls the worst grid point, and curved anisotropy decides how grid points approach the singular locus.
 
 \subsection{Summary of main results}
@@ -29,48 +34,55 @@ On curved characteristic loci, this $L^\infty$ invariant ties together all three
 \begin{table}[htbp]
 \centering
 \small
-\begin{tabular}{@{}p{2.05cm}p{5.15cm}p{4.6cm}p{2.6cm}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.05cm}>{\raggedright\arraybackslash}p{5.0cm}>{\raggedright\arraybackslash}p{3.85cm}>{\raggedright\arraybackslash}p{3.45cm}@{}}
 \toprule
 Section & Main theorem / result & Core mechanism & Verification \\
 \midrule
-\Cref{sec:p3-spectral} & DVR / Bockstein dictionary; Sullivan $A_{\mathrm{PL}}$ / Farber comparison; torsion-cover non-$1$-formality ($8_{20}$, $X_6$); all-degree Sullivan non-formality ($r_k \le 1$) & Internal 2-term PID splitting over $\C\{t\}$; twisted integration $e^{2\pi i t f}$; twisted DFT on $X_{n_0}$ & Exact $\Q[[\epsilon]]$ SNF + Bockstein (40 checks) \\
+\Cref{sec:p3-spectral} & DVR / Bockstein dictionary; comparison with the formal de Rham and polynomial-form deformations; torsion-cover non-$1$-formality ($8_{20}$, $X_6$); all-degree Sullivan non-formality ($r_k \le 1$) & Internal 2-term PID splitting over $\C\{t\}$; twisted integration $e^{2\pi i t f}$; twisted DFT on $X_{n_0}$ & 40 finite exact and numerical checks (SNF over $\Q[[\epsilon]]$, Toeplitz ranks) \\
 \addlinespace
-\Cref{sec:p3-congruence} & Torsion-ray bound \& Vandermonde cap; Galois upper bound $C K^{\varphi(N)/2}$; $d=1$ two-sided formula \& Baker--W\"ustholz dichotomy ($5_2$ knot); Mann 20-zero classification; strict convexity $N^{4m/3}$ (all $N$); curvature--tangent $N^{7m/3}$ \& flat separation & Exponential-polynomial Vandermonde; Baker--W\"ustholz; Mann's theorem; van der Corput; convergent chord cancellation & Exact $(\Z/30)^2$, 160-digit chords ($N \le 7.6\times 10^{38}$), 26 checks, Lean \\
+\Cref{sec:p3-congruence} & Torsion-ray bound \& Vandermonde cap; Galois upper bound $C K^{\varphi(N)/2}$; $d=1$ two-sided formula \& Baker--W\"ustholz dichotomy ($5_2$ knot); Mann 20-zero classification; strict convexity and $N^{4m/3}$ at every sufficiently large level; curvature--tangent $N^{7m/3}$ (compare Barber \cite{barber-2023}) \& flat separation & Exponential-polynomial Vandermonde; Baker--W\"ustholz; Mann's theorem; van der Corput; convergent chord cancellation & 26 finite checks, including exact cyclotomic arithmetic and 160-digit chord samples; Lean (\leanid{CurvedLocus}) checks local identities and algebraic ingredients \\
 \addlinespace
-\Cref{sec:p3-anisotropic} & Uniformity criterion via $\Delta_R, \Delta_{R-1}$ and Nash arcs; exact $(G^2, GH)$ double phase transition ($\alpha = 4/3, 3$) with monotone transition scales; variable-width curved tube theorem \& finite-contact family & Cauchy--Binet + Coste curve selection; fiberwise prime covariance + 1D ball MTP + Fatou slicing & 75{,}835 symbolic / numeric checks + Lean \\
+\Cref{sec:p3-anisotropic} & Uniformity criterion via $\Delta_R, \Delta_{R-1}$ and Nash arcs; exact $(G^2, GH)$ double phase transition ($\alpha = 4/3, 3$) with monotone transition scales; variable-width curved tube theorem \& finite-contact family & Cauchy--Binet + Coste curve selection; fiberwise prime covariance + 1D ball MTP + Fatou slicing & 75{,}835 symbolic / numeric checks + Lean (\leanid{CurvedLocus}) \\
 \addlinespace
-\Cref{sec:p3-nogo} & Higher-degree gauge and H\"older no-go dichotomy (spectral collapse, diagonal voltage criterion, dual-graph surface duality, filling-faithful H\"older-$1/r$) & Weyl--Mirsky perturbation + aligned SVD; holonomy on bipartite support graph; Ray theorem & 2{,}015 checks + Lean 4.34.0 (37 new) \\
+\Cref{sec:p3-nogo} & Higher-degree gauge and H\"older no-go dichotomy (spectral collapse, diagonal voltage criterion, dual-graph surface duality, filling-faithful H\"older-$1/r$) & Weyl--Mirsky perturbation + aligned SVD; holonomy on bipartite support graph; Ray theorem & 2{,}015 checks + Lean 4.34.0 (\leanid{GaugeNoGo}, \leanid{HeisenbergSpectrum}) \\
 \bottomrule
 \end{tabular}
-\caption{Overview of the four mathematical pillars of Paper~III and their verification layers. Detailed Lean~4.34.0 declaration lists and negative-scope boundaries appear in \cref{sec:p3-verification}.}
+\caption{Overview of the four mathematical pillars of Paper~III and their verification layers. The checks cover finite instances and algebraic steps, not the asymptotic statements. Detailed Lean~4.34.0 theorem lists and negative-scope boundaries appear in \cref{sec:p3-verification}.}
 \label{tab:p3-roadmap}
 \end{table}
 
-Four headline discoveries stand out beyond the original scope of Paper~II:
+Four results go beyond the original scope of Paper~II:
 \begin{enumerate}
 \item \emph{Curvature--tangent cancellation beats every ray exponent.}
 For the curved Betti-identical family $X_m$ on $G(y) = 2\cos(2\pi y_1) + 2\cos(2\pi y_2) - 1 = 0$, every ray through every point of the oval has elementary-divisor exponent at most $2m$ (transverse rays give $m$, and tangent rays give $2m$).
 Along multiples of $3$, the vertical tangent at $(1/3, 0)$ yields $\Fill_3(X_{m,N}) \ge (N^2/(4\pi^2))^m$.
-At first sight, the $16$ irrational-tangent torsion zeros of orders $10$ and $12$---such as the golden zero $(1/10, 3/10)$ with tangent slope $-1/\varphi$---seem weaker because grid points inside a window of radius $\varepsilon N^{1/3}$ achieve only $O(N^{-4/3})$.
+At first sight, the $16$ irrational-tangent torsion zeros of orders $10$ and $12$---such as the golden zero $(1/10, 3/10)$ with tangent slope $-1/\varphi$---seem weaker.
+Indeed, the smallest nonzero value of $\abs{G}$ within a sufficiently small window of radius $\varepsilon N^{1/3}$ in lattice steps has order $N^{-4/3}$.
 However, at the edge of that window the linear term $O(1/(N\abs{w}))$ and the quadratic curvature term $O(\abs{w}^2/N^2)$ cancel along convergent chords.
+Barber found this cancellation for sums of five roots of unity near the regular pentagon, which corresponds to the golden zero \cite{barber-2023}.
+He also remarked that the configuration behind the order-$12$ zeros can be used in the same way.
+\Cref{rem:p3-barber} states what the present paper adds.
 Integer rounding then forces $0 < g(N_j) \le C N_j^{-7/3}$ infinitely often, so
 \[
   \limsup_{N \to \infty} \frac{\log \Fill_3(X_{m,N})}{\log N} \ge \frac{7}{3} m > 2m.
 \]
-Combined with an exact strict-convexity identity that gives $\Fill_3(X_{m,N}) \ge c N^{4m/3}$ for \emph{every} sufficiently large $N$, this cleanly separates curved characteristic loci from every flat rational subtorus ($\le C N^m$).
+Combined with an exact strict-convexity identity that gives $\Fill_3(X_{m,N}) \ge c N^{4m/3}$ for \emph{every} sufficiently large $N$, this separates the curved oval from flat torsion-coset loci ($\le C N^m$).
+Here the flat loci belong to the same scalar family, satisfy the same distance hypothesis and have the same $m$.
 
 \item \emph{Torsion ray exponents detect non-$1$-formality of congruence covers, not the base group.}
 The knot $8_{20}$ has a $1$-formal fundamental group (as does every knot in $S^3$), yet its cyclic Alexander module $\Lambda/(t^2 - t + 1)^2$ gives $r_1(1; 1/6) = 2$.
 Passing to the $6$-fold cyclic cover $X_6$ via twisted discrete Fourier splitting shifts the torsion character $1/6$ to the trivial character $0$, giving $r_1^{X_6}(1; 0) = 2$ and proving that $\pi_1(X_6)$ is not $1$-formal.
-In particular, every tower-$1$-formal group (including every compact K\"ahler manifold) satisfies $r_1(\xi; y_0) \le 1$ at every torsion character $y_0$.
+In particular, every tower-$1$-formal group (including the fundamental group of every compact K\"ahler manifold) satisfies $r_1(\xi; y_0) \le 1$ at every torsion character $y_0$.
 
-\item \emph{Variable-width curved tubes need no fixed-axis rectangle mass transference.}
+\item \emph{Variable-width curved tubes through one-dimensional mass transference.}
 For the anisotropic curved model $(G^2, GH)$ on $\T^2 \vee S^3$, the sublevel set around $G = 0$ widens continuously from a smooth collar of width $q^{-\alpha}$ through curved transition strips of width $q^{-\alpha}\abs{v}^{-2}$ into twin bulges at $(\pm 1/3, 0)$ of size $q^{-\alpha/2} \times q^{-\alpha/4}$.
 By integrating one-dimensional prime covariance fiberwise with arbitrary measurable curved centers $\beta_p(v) = f(pv)$ and applying one-dimensional ball mass transference \cite[Theorem~2]{beresnevich-velani-mtp} with a self-contained Fatou slicing proof, we obtain the exact Hausdorff dimension across all $\alpha > 0$ and every individual transition scale $\theta < 1$, proving that no intermediate scale exceeds $\max(\text{collar}, \text{bulge})$ while also showing that general piecewise-affine profiles can have winning interior breakpoints.
+The proof works on one-dimensional slices, so it does not use a mass transference principle for rectangles such as that of Wang and Wu \cite{wang-wu-2021}.
 
 \item \emph{Higher-degree character metrics face a sharp bi-Lipschitz versus filling-faithful dichotomy.}
 Unitary gauge distance equals $\max_j \abs{\sigma_j(D(y)) - \sigma_j(D(y'))}$ and always identifies $y$ with $-y$.
-Diagonal gauge collapse on the one-face $2$-torus is not a robust obstruction---subdividing so that the dual graph is loopless restores Paper~I's bi-Lipschitz metric $d_{\mathrm{op}}$---but any bi-Lipschitz metric fails to be filling-faithful wherever some $r_k(\xi; y_0) \ge 2$, whereas any filling-faithful metric is at best H\"older-$1/r$ (sharp H\"older-$1/2$ on $X_{\mathrm{Heis}}$).
+Diagonal gauge collapse on the one-face $2$-torus is not a robust obstruction---subdividing so that the dual graph is loopless restores Paper~I's bi-Lipschitz metric $d_{\mathrm{op}}$---but any bi-Lipschitz metric fails to be filling-faithful wherever some $r_k(\xi; y_0) \ge 2$.
+For any filling-faithful pseudometric $\delta$, the inverse estimate $d_{\T}(y, y_0) \le C\,\delta(y, y_0)^\theta$ fails for every $\theta > 1/r$; on $X_{\mathrm{Heis}}$ the exponent $1/2$ is attained.
 \end{enumerate}
 
 \subsection{Notation and conventions}
@@ -80,4 +92,4 @@ We write $\norm{\cdot}$ for the Euclidean norm on cell spaces and the operator n
 As in Paper~II, $\rho_{k+1} = \max_{y \in \T^d} \rank D_{k+1}(y)$ is the generic rank, $\mathcal D_k = \{y \in \T^d : \rank D_{k+1}(y) < \rho_{k+1}\}$ is the rank-drop locus, $M_{X,k}(y) = \norm{D_{k+1}(y)^\dagger}$ is the finite reciprocal smallest positive singular value ($0$ if $D_{k+1}(y) = 0$), and $F_k(y) = M_{X,k}(y)$ off $\mathcal D_k$ with $F_k(y) = +\infty$ on $\mathcal D_k$.
 For $y_0 \in \T^d$ and $\xi \in \R^d \setminus \{0\}$, the ray exponent $r_k(\xi; y_0)$ is the largest elementary-divisor exponent of $D_{k+1}(y_0 + t\xi)$ over $\C\{t\}$ (or $0$ if its generic ray rank $\rho_\xi$ is $0$).
 We write $A \ll B$ for $A \le C B$ with a positive constant $C$ independent of the asymptotic parameter, and $A \asymp B$ when $A \ll B$ and $B \ll A$.
-All published files in \nolinkurl{papers/information-topology/renewal-v1/} remain untouched; Paper~III sources, verification scripts, figures, and new Lean~4.34.0 modules are tracked separately and documented in \cref{sec:p3-verification}.
+All published files in \nolinkurl{papers/information-topology/renewal-v1/} remain untouched; Paper~III sources, verification scripts, figures, and the added Lean~4.34.0 modules are tracked separately and documented in \cref{sec:p3-verification}.

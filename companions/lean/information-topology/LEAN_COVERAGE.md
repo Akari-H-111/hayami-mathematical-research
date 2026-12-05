@@ -31,7 +31,7 @@ Result on 2026-12-01: **126 public theorems in 13 modules**. All 126 depend on e
 `propext`, `Classical.choice` and `Quot.sound`.
 
 Papers I and II (renewal v1) were checked with Modules 1–9, which hold 89 theorems. Modules 10–13
-were added for Paper III. They import Modules 1–9 but do not change them.
+were added for Paper III. They import only Mathlib and `HigherDegreeCore`, and they do not change Modules 1–9.
 
 Notation: `‖v‖²` means `Σ_i |v_i|²`, and `Aᴴ` is the conjugate transpose.
 Definitions are named without the `InfoTop.` prefix. Only theorems carry that prefix.
@@ -240,7 +240,8 @@ Here `G = 2cos 2πy₁ + 2cos 2πy₂ − 1` and `H = 2cos 2πy₁ + 1`.
 
 ### Module 11: `InfoTop/GaugeNoGo.lean` (14 theorems)
 
-`D₁ D₂ = 0` holds over any commutative ring. All other rows are over `ℂ`. Here `Ā` is the
+`D₁ D₂ = 0` holds over any commutative ring. All other rows are over `ℂ`, except
+`fillsWith_of_isometric_intertwine`, which holds over any nontrivially normed field. Here `Ā` is the
 entrywise conjugate of a matrix `A`, and a filling constant is meant in the sense of `FillsWith`.
 
 | Lean name | Statement |
@@ -349,9 +350,12 @@ The statements below stay on paper. A paper must not call them Lean-checked.
   gauge distances `d^𝒰_k` and `d^𝒟_k` as minima over gauge groups, the holonomy criterion on the
   support graph, the surface duality with Paper I's `d_op`, or the Hölder obstruction. The two
   `D₁ D₂ = 0` identities check a postulated `D₂`; they do not derive `D₂` by Fox calculus.
-  The statement `M_{X,k}(−y) = M_{X,k}(y)` is proved for every complex matrix through
-  `conj_matrix_gram_equiv`. The fact that `D(−y)` is the entrywise conjugate of `D(y)` is checked
-  only for the Heisenberg and one-face torus boundaries.
+  For every complex matrix `A`, `conj_matrix_gram_equiv` proves that `A` and `Ā` have the same
+  filling constants in the sense of `FillsWith`. Lean does not define `M_{X,k} = ‖D_{k+1}^†‖` and does
+  not prove that it is the least filling constant, so `M_{X,k}(−y) = M_{X,k}(y)` itself is not
+  Lean-checked. The fact that `D(−y)` is the entrywise conjugate of `D(y)` is not a listed theorem.
+  It is used only inside the proofs of `torus_fillsWith_conj_iff` and `heis_fillsWith_conj_iff`; in
+  the Heisenberg case it concerns `heisD2 = D₂ᵀ`.
 - `CoverFourier` proves character orthogonality, Parseval, the convolution identity and the
   block-diagonal filling criterion separately. It does not identify the cellular complex of the
   cover `Y_N` with `ℂ[(ℤ/N)^d] ⊗ C_*(X)`, and it does not assemble the pieces into the statement

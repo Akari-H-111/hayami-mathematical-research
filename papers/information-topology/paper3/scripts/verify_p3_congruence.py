@@ -331,8 +331,8 @@ def cont_frac_convergents(x, n):
     return a, out
 
 
-def section_F():
-    print("\n== F. chords at the 16 irrational-tangent torsion zeros (160 digits) ==")
+def chord_scan():
+    """Run the chords of section F; return the counts and extremes (also used by the figure builders)."""
     mp.mp.dps = 160
     pts = sorted(p for p in ZEROS if frac_order(p) in (10, 12))
     worst, maxN, allok, nchords, cf_ok = mp.mpf(0), 0, True, 0, True
@@ -380,6 +380,14 @@ def section_F():
                 worst = max(worst, ratio)
                 maxN = max(maxN, N)
                 maxN_by_order[n0] = max(maxN_by_order[n0], N)
+    return dict(nchords=nchords, worst=worst, maxN=maxN, allok=allok, cf_ok=cf_ok, maxN_by_order=maxN_by_order)
+
+
+def section_F():
+    print("\n== F. chords at the 16 irrational-tangent torsion zeros (160 digits) ==")
+    r = chord_scan()
+    nchords, worst, maxN, allok, cf_ok, maxN_by_order = (
+        r["nchords"], r["worst"], r["maxN"], r["allok"], r["cf_ok"], r["maxN_by_order"])
     check("tangent slopes at all 16 points have partial quotients <= 6 (quadratic irrationals)", cf_ok)
     check(f"{nchords} chords: sign change on [s0/2, 2 s0], n0 | N, 0 < N^(7/3)|G| <= 50, N up to > 1e24",
           allok and min(maxN_by_order.values()) > 10 ** 24, f"max N^(7/3)|G| = {mp.nstr(worst, 5)}, max N = {mp.nstr(mp.mpf(maxN), 4)}")

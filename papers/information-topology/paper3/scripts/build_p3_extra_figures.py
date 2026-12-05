@@ -10,6 +10,8 @@ Outputs into papers/information-topology/paper3/figures/:
 
 Every number in the captions is recomputed here and asserted (see CAPTION). The 8_20 boundary matrix is
 built with the Fox-calculus helpers of verify_p3_spectral.py, so the figure uses the verified complex.
+The band in the chord figure is the largest value of verify_p3_congruence.chord_scan() (608 chords).
+The PDF files carry no creation date, so a rebuild with the same library versions gives the same bytes.
 Run without -O:  ~/mamba/envs/arithscope/bin/python -B scripts/build_p3_extra_figures.py
 """
 import math
@@ -29,6 +31,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import verify_p3_spectral as vs  # noqa: E402
+import verify_p3_congruence as vc  # noqa: E402
 
 OUT_DIR = HERE.parent / "figures"
 PDF_META = {"CreationDate": None, "ModDate": None}
@@ -71,12 +74,14 @@ CAPTION = {
     "chord_N": 47240,
     "chord_w": (21, -13),
     "chord_scaled": 15.29,       # N^{7/3} |G(P + w/N)|, two decimals
-    "chord_cap": 46.8,           # bound checked by verify_p3_congruence.py
+    "chord_cap": 46.734,         # largest N^{7/3}|G| in verify_p3_congruence.chord_scan(), three decimals
+    "verifier_cap": 50,          # cap asserted by verify_p3_congruence.py
+    "barber_range": (46500, 48000),  # n-range of Barber's Figure 7 (chord z5(13/n, -21/n)); contains chord_N
     "chord_cuberoot": 36,        # N^{1/3}, rounded
     "window_radius": 148,        # lattice steps 0 < |w| <= 148 in panel (a)
     "crossing": 24.7,            # |w| where the two Taylor terms cross
     "root_ratio": 1.0005,        # s*/s0
-    "chords_checked": 608,       # chords run by verify_p3_congruence.py (quoted only)
+    "chords_checked": 608,       # chords run by verify_p3_congruence.chord_scan()
 }
 
 
@@ -171,7 +176,7 @@ def fig_820_cover():
     ax1.set_xticks([k / 6 for k in range(-3, 4)])
     ax1.set_xticklabels([r"$-\frac{1}{2}$", r"$-\frac{1}{3}$", r"$-\frac{1}{6}$", r"$0$",
                          r"$\frac{1}{6}$", r"$\frac{1}{3}$", r"$\frac{1}{2}$"])
-    ax1.set_xlabel(r"Character $y$ of the knot complement $X$ (dotted: $\mathbb{T}[6]$)")
+    ax1.set_xlabel(r"Character $y$ of the presentation complex $X$ (dotted: $\mathbb{T}[6]$)")
     ax1.set_ylabel(r"Singular value")
     ax1.set_title(r"(a) Knot $8_{20}$: exponents $[e_1,e_2]$ at $\mathbb{T}[6]$")
     ax1.grid(True, which="major", ls=":", lw=0.5, alpha=0.5)
@@ -216,6 +221,13 @@ def fig_820_cover():
 # --------------------------------------------------------------------------- Section 3: one chord
 
 def fig_chord_window():
+    scan = vc.chord_scan()
+    assert scan["allok"] and scan["nchords"] == CAPTION["chords_checked"]
+    assert round(float(scan["worst"]), 3) == CAPTION["chord_cap"] and scan["worst"] <= CAPTION["verifier_cap"]
+    lo_b, hi_b = CAPTION["barber_range"]
+    assert lo_b <= CAPTION["chord_N"] <= hi_b
+    # Barber's chord z5(13/n, -21/n) is w = (-beta n, -alpha n) = (21, -13) in the coordinates of G
+    assert CAPTION["chord_w"] == (21, -13)
     mp.mp.dps = 60
     pi = mp.pi
     P = (mp.mpf(1) / 10, mp.mpf(3) / 10)
@@ -373,7 +385,7 @@ def fig_chord_window():
     ax3.plot([0], [ysN[i_best]], "s", color=CRIMSON, mec="black", mew=0.6, ms=6.5, zorder=6,
              label=r"nearest level $N=47240$")
     ax3.plot([xroot], [0], "o", color=CRIMSON, ms=4.5, zorder=6, label=r"root $1/s^*$")
-    ax3.text(offs[0] + 2, -CAPTION["chord_cap"] - 12, r"band $\pm 46.8$", fontsize=7.8, color=SLATE, va="top")
+    ax3.text(offs[0] + 2, -CAPTION["chord_cap"] - 12, r"band $\pm %.3f$" % CAPTION["chord_cap"], fontsize=7.8, color=SLATE, va="top")
     ax3.set_xlim(offs[0] - 4, offs[-1] + 4)
     ax3.set_ylim(-1.5 * max(abs(y) for y in ysN), 1.5 * max(abs(y) for y in ysN))
     ax3.set_xlabel(r"Level offset $N'-N$")
