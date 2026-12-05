@@ -27,7 +27,7 @@ The verifier runs the following checks, and it stops at the first failure:
 5. It checks that four lists of theorem names are equal: the sources, `Audit.lean`, the
    audit output and the theorem names written in backticks with the prefix InfoTop in this file.
 
-Result on 2026-12-01: **126 public theorems in 13 modules**. All 126 depend on exactly
+Result on 2026-12-01, and again on 2026-12-05 after the comment-only change to `InfoTop/GaugeNoGo.lean`: **126 public theorems in 13 modules**. All 126 depend on exactly
 `propext`, `Classical.choice` and `Quot.sound`.
 
 Papers I and II (renewal v1) were checked with Modules 1–9, which hold 89 theorems. Modules 10–13
