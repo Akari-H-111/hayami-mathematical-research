@@ -33,7 +33,7 @@ archived byte-identical as historical precursors.
   ([Zenodo 10.5281/zenodo.24719021](https://doi.org/10.5281/zenodo.24719021) ·
   [ResearchGate](https://www.researchgate.net/publication/418623747) ·
   [PDF](papers/information-topology/renewal-v1/paper2_higher_degree_filling_spectra.pdf)).
-- **Paper III — Congruence-Tower Filling Growth, Spectral-Sequence Divisors, and Variable-Width Curved Spectra (45 pp., repository preprint; no Zenodo DOI yet):**
+- **Paper III — Congruence-Tower Filling Growth, Spectral-Sequence Divisors, and Variable-Width Curved Spectra (46 pp., repository preprint; no Zenodo DOI yet):**
   DVR/Bockstein spectral-sequence dictionary and Sullivan $A_{\mathrm{PL}}$/Farber comparison,
   congruence-cover non-$1$-formality ($8_{20}$, $X_6$) and all-degree Sullivan non-formality,
   general torsion-ray/Galois bounds and $d=1$ Baker–Wüstholz dichotomy ($5_2$ knot),
