@@ -103,6 +103,9 @@ while `λ₋ < 101`). Replace the bullet with:
 \item \leanid{InfoTop.lamMinus_pos} and \leanid{InfoTop.lamMinus_bounds}: $\lambda_->0$ for $s>0$, and $s^4/17\le\lambda_-\le s^4$ if $0\le s^2\le8$. By \leanid{InfoTop.heisS2_le_eight}, $s^2\le8$ when $\abs u=\abs v=1$. These bounds enter \eqref{eq:p3-heis-unitary}.
 ```
 
+This text replaces Terra's replacement for the same bullet (`CHECK_TERRA.md`, item 1). It also cites
+`heisS2_le_eight`, which is why the hypothesis holds on the unit torus. Apply only one of the two.
+
 **F2 (should fix). `sections/p3_sec5_nogo_and_lean.tex:522` and `LEAN_COVERAGE.md:353-354`.**
 "The identity `D(−y) = conj D(y)` is checked only for the Heisenberg and one-face torus boundaries."
 No listed declaration states this identity. It appears only as a local `have` inside the proofs of
@@ -130,8 +133,8 @@ The same overstatement is in the module docstring at `InfoTop/GaugeNoGo.lean:19-
 `M_{X,k}(-y) = M_{X,k}(y)` for these two complexes"). For Heisenberg, that sentence also concerns
 `D₂ᵀ`. A comment does not affect the proofs; correct it the next time the module is edited.
 
-**F4 (wording). `sections/p3_sec5_nogo_and_lean.tex:405`.** "explicit diagonal unitaries" — the Lean
-statement is existential. Replace with:
+**F4 (wording). `sections/p3_sec5_nogo_and_lean.tex:405`.** The sentence says "explicit diagonal
+unitaries". The Lean statement only says that they exist. Replace with:
 
 ```latex
 \item \leanid{InfoTop.one_face_torus_diag_collapse}: for every $y$ there are diagonal unitaries $U$ ($2\times2$) and $V$ ($1\times1$) with $D_2(-y)=UD_2(y)V^*$ for the one-face torus.
@@ -146,6 +149,8 @@ supports Sections 3–4, and `CoverFourier` (9) supports the cover lemma. Replac
 ```
 
 The caption at `sec1:45` already points to \cref{sec:p3-verification} for the full list.
+The bare "Lean" in rows `sec1:38` and `sec1:40` is acceptable, because `sec5:521-525` limits it.
+For parallel wording, use "Lean (\leanid{CurvedLocus})" in both rows.
 
 **F6 (optional). `sections/p3_sec5_nogo_and_lean.tex:386`.** To match `LEAN_COVERAGE.md`
 ("one character and one direction"), replace "at one character" with "at one character and in one
@@ -158,11 +163,15 @@ meaning; `G_sub_H` holds for all real `y₁`, `y₂`. Replace with "For its Lean
 - `LEAN_COVERAGE.md:243`: "All other rows are over `ℂ`" is wrong for `fillsWith_of_isometric_intertwine`, which holds over any nontrivially normed field. Replace with "All other rows are over `ℂ`, except `fillsWith_of_isometric_intertwine`, which holds over any nontrivially normed field."
 - `paper3_congruence_anisotropic_filling.tex:31` ("37 new declarations"): the four modules add 37 theorems and also 9 definitions (`torusCol`, `matCLM`, `euclConj`, `dft`, `dftVec`, `symbolAt`, `groupRingApply`, `blockDiag`, `heisPaperD2`). Replace "declarations" with "theorems".
 - `README.md:55`: replace "Only the 126 declarations listed" with "Only the 126 theorems listed".
+- `LEAN_COVERAGE.md:34`: "They import Modules 1–9" is not accurate. `CurvedLocus` imports only Mathlib, and the other three import `HigherDegreeCore` (and Mathlib). Replace with "They import only Mathlib and `HigherDegreeCore`, and they do not change Modules 1–9." 
 
 ## MISSING
 
-None. I inventoried every `Lean`/`InfoTop` occurrence in the main `.tex` file, the preamble, `sections/*.tex`
-and `README.md` (103 lines), with no filter. The prose claims are at `sec4:171`, `sec5:386`, `sec5:400-410`,
+None. I listed every `Lean`/`InfoTop` occurrence in the main `.tex` file, the preamble, `sections/*.tex`
+and `README.md` (103 lines). I read the Lean subsections `sec5:398-529` directly. A recursive search of
+`papers/information-topology/paper3/` (without `checks/`) finds no other file with a claim: the hits in
+`SHA256SUMS.txt` are file names, and the hit in `scripts/build_p3_figures.py` is the word "clean".
+The main file inputs only the preamble and the five section files; figures are included as PDF or PNG. The prose claims are at `sec4:171`, `sec5:386`, `sec5:400-410`,
 `sec5:516-525`, the overview table `sec1:38-42`, the abstract and the README. Each one is backed by a
 listed declaration. The claim at `sec5:524` ("`0<λ₋<λ₊` when `s²>0`") combines
 `heisPaperGram_charDet_eq_zero_iff`, `lamMinus_pos` and `lamMinus_lt_lamPlus` with `s2 := heisS2 u v`;
