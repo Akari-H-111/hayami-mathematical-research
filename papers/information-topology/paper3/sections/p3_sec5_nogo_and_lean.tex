@@ -38,7 +38,7 @@ Hence $d^{\mathcal H}_k$ is symmetric, and
 gives the triangle inequality.
 So $d^{\mathcal H}_k$ is a pseudometric on $\T^d$.
 It vanishes exactly on pairs whose boundaries lie in the same gauge orbit.
-In degree $k=0$ on a loopless graph, $d^{\mathcal G_{\mathrm{diag}}}_0$ is the metric $d_{\mathrm{op}}$ of Paper~I~\cite[Theorem ``Intrinsic bi-Lipschitz bridge'']{hayami-paper1-2026}.
+In degree $k=0$ on a loopless graph, $d^{\mathcal G_{\mathrm{diag}}}_0$ is the metric $d_{\mathrm{op}}$ of Paper~I~\cite[Theorem~3.4]{hayami-paper1-2026}.
 
 \begin{definition}[Bi-Lipschitz and filling-faithful pseudometrics]\label{def:p3-faithful}
 Let $\delta$ be a pseudometric on $\T^d$, and let $y_0\in\T^d$.
@@ -189,8 +189,9 @@ The threshold $r_k\ge2$ is sharp: for the Koszul torus $K_d$ at $y_0=0$, where e
 (a)~The one-face cell structure of $\T^2$ (opposite sides identified, dual graph dashed); its dual graph is a bouquet of two loops, and the diagonal-gauge distance collapses the four points $(\pm y_1,\pm y_2)$ to one class (\cref{thm:p3-nogo}(2d)).
 (b)~The $2\times2$ grid; its dual graph has no loops (dashed edges cross the identified sides), and the diagonal-gauge distance is bi-Lipschitz (\cref{thm:p3-nogo}(2c)).
 (c)~Distances to $0$ for $X_{\mathrm{Heis}}$ along the ray $y=(t,0)$, in log--log scale.
-The flat distance and the lower bound $b_1/\sqrt2$ for the diagonal-gauge distance have slope $1$.
-The filling-faithful distance $\delta_\sigma=\sqrt{\lambda_-(b_1)}$ has slope $2$.
+The flat distance and the lower bound $b_1/\sqrt2$ for the diagonal-gauge distance have asymptotic log--log slope $1$ at $t=0$.
+The filling-faithful distance $\delta_\sigma=\sqrt{\lambda_-(b_1)}$ has asymptotic log--log slope $2$ at $t=0$.
+Only the flat distance is an exact power of $t$ on the whole plotted interval.
 The curves are computed by \texttt{pgfplots} from the closed formulas, with $b_1(t,0)=2\sin\pi t$ and $\sqrt{\lambda_-}=b_1^2/\sqrt{\lambda_+}$.}
 \label{fig:p3-nogo}
 \end{figure}
@@ -227,12 +228,12 @@ A Hermitian matrix and its entrywise conjugate have the same characteristic poly
 Hence $D(-y)$ and $D(y)$ have the same singular values, and $d^{\mathcal U}_k(y,-y)=0$.
 
 Let $X=K_d$ and $0\le k<d$.
-For $y\ne0$, Paper~II~\cite[Theorem ``Koszul torus'']{hayami-paper2-2026} shows that the positive singular values of $D_{k+1}(y)$ all equal $b_1(y)$, with multiplicity $\binom{d-1}{k}$.
+For $y\ne0$, Paper~II~\cite[Theorem~6.6]{hayami-paper2-2026} shows that the positive singular values of $D_{k+1}(y)$ all equal $b_1(y)$, with multiplicity $\binom{d-1}{k}$.
 It also shows that $D_{k+1}(0)=0$.
 So the singular value list of $D_{k+1}(y)$ is $(b_1(y),\dots,b_1(y),0,\dots,0)$ with a fixed number of copies of $b_1(y)$, also at $y=0$.
 Then \eqref{eq:p3-unitary-gauge} gives $\abs{b_1(y)-b_1(y')}$.
 
-For $X_{\mathrm{Heis}}$, Paper~II~\cite[Theorem ``Heisenberg 2-complex'']{hayami-paper2-2026} gives the singular values $(\sqrt{\lambda_+(s)},\sqrt{\lambda_-(s)},0)$ with $s=b_1(y)$.
+For $X_{\mathrm{Heis}}$, Paper~II~\cite[Theorem~8.1]{hayami-paper2-2026} gives the singular values $(\sqrt{\lambda_+(s)},\sqrt{\lambda_-(s)},0)$ with $s=b_1(y)$.
 This also holds at $y=0$, where $\lambda_+(0)=1$, $\lambda_-(0)=0$, and $D_2(0)$ has the single nonzero entry $-1$.
 So $d^{\mathcal U}_1(y,y')$ depends only on $s=b_1(y)$ and $s'=b_1(y')$.
 For $y'=0$ we get $d^{\mathcal U}_1(y,0)=\max\{\sqrt{\lambda_+(s)}-1,\sqrt{\lambda_-(s)}\}$.
@@ -294,11 +295,13 @@ It turns column $e$ into $1$ in row $f$ and $-h_e(y)$ in row $f'$, with $h_e(y)=
 This is the twisted boundary $\partial_1^y$ of Paper~I for the graph $\Sigma^*$, with edge $e$ directed from $f'$ to $f$ and voltage $g_{e,f'}-g_{e,f}$.
 The diagonal-gauge orbit of a matrix contains every column rescaling, so $d^{\mathcal G_{\mathrm{diag}}}_1(y,y')=d_{\mathrm{op}}([y],[y'])$ for $\Sigma^*$.
 
-It remains to check the hypotheses of Paper~I~\cite[Theorem ``Intrinsic bi-Lipschitz bridge'']{hayami-paper1-2026}.
+It remains to check the hypotheses of Paper~I~\cite[Theorem~3.4]{hayami-paper1-2026}.
 The graph $\Sigma^*$ is connected because $\Sigma$ is connected, it has no loops by assumption, and its edges are labelled by the $1$-cells.
 The voltage $g_{e,f'}-g_{e,f}$ is the translation in $\Z^d$ between the lifts of $f'$ and $f$ that meet along a lift of $e$ in the $\Z^d$-cover of $\Sigma$.
 So the voltage of a closed walk in $\Sigma^*$ is $\vartheta$ of the loop in $\Sigma$ that it traces.
-The surface minus its $0$-cells deformation retracts onto an embedded copy of $\Sigma^*$, and removing finitely many points from a surface keeps $\pi_1$ surjective~\cite{hatcher}.
+The surface minus its $0$-cells deformation retracts onto an embedded copy of $\Sigma^*$.
+The inclusion of the punctured surface induces a surjection on $\pi_1$.
+Indeed, the punctured surface deformation retracts onto the complement of small open discs around the $0$-cells, and the closed surface is obtained from this complement by attaching $2$-cells, which induces a surjection on $\pi_1$~\cite[Proposition~1.26(a)]{hatcher}.
 Hence the voltage map of $\Sigma^*$ is surjective, and Paper~I gives the bi-Lipschitz bounds.
 For the $n\times n$ grid with $n\ge2$, the two sides of every edge are different squares, so $\Sigma^*$ is the loopless $n\times n$ grid on the torus.
 \end{proof}
@@ -329,7 +332,7 @@ Each of them has modulus at most $\delta=d^{\mathcal G_{\mathrm{diag}}}_1(y,0)$,
 \end{proof}
 
 \begin{proof}[Proof of \cref{thm:p3-nogo}(3) and (4)]
-By the Ray theorem of Paper~II~\cite[Theorem ``Ray theorem'']{hayami-paper2-2026}, there are $t_0>0$ and $0<c_0\le C_0$ such that $\rank D(y_0+t\xi)=\rho_\xi=\rho$ and $c_0\abs t^{-r}\le F_k(y_0+t\xi)\le C_0\abs t^{-r}$ for $0<\abs t<t_0$.
+By the Ray theorem of Paper~II~\cite[Theorem~7.1]{hayami-paper2-2026}, there are $t_0>0$ and $0<c_0\le C_0$ such that $\rank D(y_0+t\xi)=\rho_\xi=\rho$ and $c_0\abs t^{-r}\le F_k(y_0+t\xi)\le C_0\abs t^{-r}$ for $0<\abs t<t_0$.
 In particular, $y_0+t\xi\notin\mathcal D_k$ for these $t$.
 Choose $t_1\le t_0$ so small that $y_0+t\xi$ lies in the neighborhood $W$ of \cref{def:p3-faithful} and $\abs t\abs\xi\le1/2$.
 Filling-faithfulness then gives \eqref{eq:p3-holder-ray}, with $c'=c/C_0$ and $C'=C/c_0$.
@@ -341,12 +344,12 @@ Since $r\theta>1$, the right side is smaller than the left side for small $\abs 
 The case $\theta=1$ shows that $\delta$ is not bi-Lipschitz at $y_0$.
 This proves the first part of (3) and the mutual exclusion in (4).
 
-For $X_{\mathrm{Heis}}$ at $y_0=0$, Paper~II~\cite[Theorem ``Heisenberg 2-complex'']{hayami-paper2-2026} gives $\mathcal D_1=\{0\}$ and $b_1(y)^{-2}\le F_1(y)\le\sqrt{17}\,b_1(y)^{-2}$ for every $y\ne0$.
+For $X_{\mathrm{Heis}}$ at $y_0=0$, Paper~II~\cite[Theorem~8.1]{hayami-paper2-2026} gives $\mathcal D_1=\{0\}$ and $b_1(y)^{-2}\le F_1(y)\le\sqrt{17}\,b_1(y)^{-2}$ for every $y\ne0$.
 With $4d_\T\le b_1\le2\pi d_\T$, every filling-faithful $\delta$ satisfies $\delta(y,0)\asymp d_\T(y,0)^2$ on a punctured neighborhood of $0$.
 Then $d_\T(y,0)\le C''\delta(y,0)^{1/2}$ holds there, and no $\theta>1/2$ works by the first part, since $r_1(\xi;0)=2$.
 
 For (4), the flat metric $d_\T$ is bi-Lipschitz, and \cref{ex:p3-sigma-metric} gives a filling-faithful pseudometric.
-For $K_d$ at $y_0=0$ we have $\mathcal D_k=\{0\}$ and $F_k(y)=1/b_1(y)$ for $y\ne0$ and $0\le k<d$, by Paper~II~\cite[Theorem ``Koszul torus'']{hayami-paper2-2026}.
+For $K_d$ at $y_0=0$ we have $\mathcal D_k=\{0\}$ and $F_k(y)=1/b_1(y)$ for $y\ne0$ and $0\le k<d$, by Paper~II~\cite[Theorem~6.6]{hayami-paper2-2026}.
 With $4d_\T\le b_1\le2\pi d_\T$, the metric $d_\T$ is filling-faithful at $0$.
 \end{proof}
 
@@ -383,7 +386,7 @@ A loop in the dual graph produces an entry $1-t^g$ of $D_2$, which is the loop e
 Subdividing to the $2\times2$ grid removes all loops of the dual graph, and then (2c) gives a bi-Lipschitz metric.
 The two cell structures give chain homotopy equivalent complexes.
 By the homotopy comparison of Paper~II, their filling profiles therefore satisfy $1+M_{X,1}\asymp1+M_{X',1}$ uniformly in $y$.
-The Lean theorem \leanid{InfoTop.fillsWith_of_homotopy} checks the algebraic step of that comparison at one character.
+The Lean theorem \leanid{InfoTop.fillsWith_of_homotopy} checks the algebraic step of that comparison at one character and in one direction.
 So a change of cell structure can turn a collapsing gauge distance into a bi-Lipschitz one, while it changes the filling profile only by bounded factors in this sense.
 This is why the robust parts of the theorem are the spectral collapse (1) and the dichotomy (4).
 \end{remark}
@@ -402,10 +405,10 @@ The Lean companion checks the algebraic inputs of this section and nothing more;
 \item \leanid{InfoTop.conj_matrix_gram_equiv}: entrywise conjugation conjugates the Gram matrix and preserves every filling constant.
 \item \leanid{InfoTop.heis_fillsWith_conj_iff} and \leanid{InfoTop.torus_fillsWith_conj_iff}: the sign flip $y\mapsto-y$ preserves the filling constants of the one-face torus boundary.
 It also preserves those of the companion's Heisenberg matrix \leanid{heisD2}. That matrix is the transpose of the $D_2$ of this paper, so the Heisenberg statement concerns $D_2^{\mathsf T}$; Lean does not transfer it to $D_2$.
-\item \leanid{InfoTop.one_face_torus_diag_collapse}: explicit diagonal unitaries $U$, $V$ with $D_2(-y)=UD_2(y)V^*$ for the one-face torus.
+\item \leanid{InfoTop.one_face_torus_diag_collapse}: for every $y$ there are diagonal unitaries $U$ ($2\times2$) and $V$ ($1\times1$) with $D_2(-y)=UD_2(y)V^*$ for the one-face torus.
 \item \leanid{InfoTop.heis_D1_mul_D2} and \leanid{InfoTop.torus_D1_mul_D2}: $D_1D_2=0$ in the orientation of this paper.
 \item \leanid{InfoTop.heisPaperGram_charDet_eq_zero_iff}: the real roots of $\det(t-D_2^*D_2)$ for $X_{\mathrm{Heis}}$ are $0$, $\lambda_+$ and $\lambda_-$.
-\item \leanid{InfoTop.lamMinus_pos} and \leanid{InfoTop.lamMinus_bounds}: $\lambda_->0$ for $s>0$, and $s^4/17\le\lambda_-\le s^4$, which enters \eqref{eq:p3-heis-unitary}.
+\item \leanid{InfoTop.lamMinus_pos} and \leanid{InfoTop.lamMinus_bounds}: $\lambda_->0$ for $s>0$, and $s^4/17\le\lambda_-\le s^4$ if $0\le s^2\le8$. By \leanid{InfoTop.heisS2_le_eight}, $s^2\le8$ when $\abs u=\abs v=1$. These bounds enter \eqref{eq:p3-heis-unitary}.
 \end{itemize}
 Weyl's inequality, the gauge distances, the holonomy argument, the surface duality and the H\"older obstruction are not formalized.
 
@@ -413,7 +416,7 @@ Weyl's inequality, the gauge distances, the holonomy argument, the surface duali
 \label{sec:p3-verification}
 
 This section records what was checked by machine for Paper~III, how to repeat each check, and what the checks do not cover.
-All results below are from runs on 1~December~2026.
+The Lean and Python results below are from runs on 5~December~2026.
 
 \subsection{The Lean~4.34.0 companion}
 
@@ -519,10 +522,10 @@ A statement in this paper is Lean-checked only if it appears in \cref{tab:p3-lea
 The following parts stay on paper.
 \begin{itemize}
 \item \emph{Curved locus.} Lean proves single identities at three torsion points of $G=0$. It does not prove that $G=0$ has exactly $20$ torsion points; that classification uses Mann's theorem~\cite{mann-1965}. The bounds of order $N^{-4/3}$ and $N^{-7/3}$, the curvature formula that contains the bracket of \leanid{InfoTop.curvature_bracket_pos}, and all Hausdorff-dimension statements are not formalized.
-\item \emph{Gauge no-go.} Lean does not formalize Weyl's inequality or the gauge distances as minima over gauge groups. The holonomy criterion, the surface duality with Paper~I and the H\"older obstruction are also not formalized. The two identities $D_1D_2=0$ check a given $D_2$; Lean does not derive $D_2$ by Fox calculus. The identity $D(-y)=\overline{D(y)}$ is checked only for the Heisenberg and one-face torus boundaries.
+\item \emph{Gauge no-go.} Lean does not formalize Weyl's inequality or the gauge distances as minima over gauge groups. The holonomy criterion, the surface duality with Paper~I and the H\"older obstruction are also not formalized. The two identities $D_1D_2=0$ check a given $D_2$; Lean does not derive $D_2$ by Fox calculus. The identity $D(-y)=\overline{D(y)}$ is not a listed theorem. It is used only inside the proofs of \leanid{InfoTop.torus_fillsWith_conj_iff} and \leanid{InfoTop.heis_fillsWith_conj_iff}, and in the Heisenberg case only for \leanid{heisD2}$=D_2^{\mathsf T}$.
 \item \emph{Covers.} Lean proves character orthogonality, Parseval's identity for scalar functions, the convolution identity and the block-diagonal criterion as separate theorems. It does not identify the cellular chain complex of a cover with $\C[(\Z/N)^d]\otimes C_\bullet(X)$, and it does not assemble these facts into $\Fill_k(Y_N)=\max_{y\in\T^d[N]}M_{X,k}(y)$.
 \item \emph{Heisenberg spectrum.} Lean proves that the real roots of $\det(t-D_2^*D_2)$ are $0<\lambda_-<\lambda_+$ when $s^2>0$. It does not connect this to Mathlib's singular values or to the norm of the minimum-norm filler. So the identity $F_1=\lambda_-^{-1/2}$ is not Lean-checked.
-\item \emph{Sections~2--4.} The DVR dictionary, the comparison with Farber and Sullivan, and the non-formality theorems are not formalized. The same holds for the torsion-ray bounds, the Baker--W\"ustholz dichotomy and the anisotropic dimension formulas.
+\item \emph{Sections~2--4.} The DVR dictionary, the comparison with the formal de Rham and polynomial-form deformations, and the non-formality theorems are not formalized. The same holds for the torsion-ray bounds, the Baker--W\"ustholz dichotomy and the anisotropic dimension formulas.
 \end{itemize}
 
 \subsection{Python verifiers}
@@ -531,6 +534,7 @@ Each script below runs with \nolinkurl{~/mamba/envs/arithscope/bin/python -B} fr
 Each one exits with a nonzero status if any check fails.
 The scripts check finite algebra and sampled numerics.
 They do not prove asymptotic or measure-theoretic statements.
+In particular, they do not establish the every-level or infinitely-often conclusions of \cref{sec:p3-congruence}, the general dictionary or comparison theorems of \cref{sec:p3-spectral}, or the gauge and H\"older theorems of \cref{sec:p3-nogo}.
 
 \begin{table}[htbp]
 \centering
@@ -539,13 +543,13 @@ They do not prove asymptotic or measure-theoretic statements.
 \toprule
 Script & Section & What it checks & Result \\
 \midrule
-\leanid{verify_p3_spectral.py} & \ref{sec:p3-spectral} & exact Smith normal forms over $\Q[[\epsilon]]$ against Toeplitz Bockstein ranks; Borromean, Whitehead, filiform and $\mathrm{Heis}\vee\T^2$ examples; $8_{20}$ and its $6$-fold cover; a degree-$3$ example & 40/40 \\
-\leanid{verify_p3_congruence.py} & \ref{sec:p3-congruence} & the $20$ torsion zeros of $G$ by exact cyclotomic arithmetic; the curvature identity; the $5_2$ knot; $g(N)$ for $N\le1500$; chords at the $16$ irrational-tangent zeros; the window at the golden zero & 26/26 \\
+\leanid{verify_p3_spectral.py} & \ref{sec:p3-spectral} & exact truncated Smith normal forms over $\Q[[\epsilon]]$ against Toeplitz Bockstein ranks on selected examples; Borromean, Whitehead, filiform (invariant model) and $\mathrm{Heis}\vee\T^2$ examples; $8_{20}$ and its $6$-fold cover; a degree-$3$ example; sampled singular values & 40/40 \\
+\leanid{verify_p3_congruence.py} & \ref{sec:p3-congruence} & exhaustive cyclotomic enumerations on $(\Z/30)^2$ and $(\Z/60)^2$ and exact zero tests for $N\le200$; the curvature identity; the $5_2$ knot; numerical $g(N)$ for $N\le1500$; $608$ chords at 160 digits (cap $50$); the window at the golden zero for $20$ levels & 26/26 \\
 \leanid{verify_p3_anisotropic.py} & \ref{sec:p3-anisotropic} & exact identities and rational grids for the $(G^2,GH)$ model, separated from high-precision diagnostics & 75{,}835 \\
 \leanid{verify_p3_nogo.py} & \ref{sec:p3-nogo} & $D_1D_2=0$; $D(-y)=\overline{D(y)}$; dual graphs and voltages of the grids; the Heisenberg tree and characteristic polynomial; Weyl's inequality and its equality case; formula \eqref{eq:p3-one-face}; Koszul and Heisenberg singular values & 2{,}015 \\
 \bottomrule
 \end{tabular}
-\caption{Python verifiers for Paper~III and the number of passed checks on 1~December~2026.}
+\caption{Python verifiers for Paper~III and the number of passed checks on 5~December~2026.}
 \label{tab:p3-python}
 \end{table}
 
@@ -553,7 +557,7 @@ The script \leanid{verify_p3_nogo.py} has fourteen check groups.
 Six groups are exact SymPy computations:
 \begin{itemize}
 \item $D_1D_2=0$ and $D(-y)=\overline{D(y)}$ for four complexes;
-\item the rows of the $n\times n$ grid boundary have two monomial entries exactly when $n\ge2$;
+\item for the tested grid sizes $n=1,2,3$, the rows of the $n\times n$ grid boundary have two monomial entries exactly when $n\ge2$; the statement for every $n\ge2$ comes from the surface argument of \cref{thm:p3-nogo}(2c);
 \item the cycle voltages of the grids for $n=2,3$ have Smith normal form $\operatorname{diag}(1,1)$;
 \item the support of the Heisenberg boundary is a tree, and $\det(t-D_2^*D_2)$ has the stated form.
 \end{itemize}
@@ -562,13 +566,21 @@ The brute-force check of \eqref{eq:p3-one-face} minimizes over $720$ phases per 
 
 \subsection{Figures}
 
-The figures of Sections~\ref{sec:p3-congruence} and~\ref{sec:p3-anisotropic} are produced by \leanid{scripts/build_p3_figures.py}.
-Each of its four functions writes one file:
+Two scripts build the figure files.
+The script \leanid{scripts/build_p3_figures.py} writes four of them:
 \begin{itemize}
-\item \leanid{fig1_congruence_growth} writes \leanid{p3_congruence_growth.pdf};
-\item \leanid{fig2_chord_geometry} writes \leanid{p3_chord_geometry.pdf};
-\item \leanid{fig3_anisotropic_bulge} writes \leanid{p3_3d_anisotropic_bulge.png};
-\item \leanid{fig4_phase_transition} writes \leanid{p3_phase_transition.pdf}.
+\item \leanid{fig1_congruence_growth} writes \leanid{p3_congruence_growth.pdf} (\cref{fig:p3-congruence-growth});
+\item \leanid{fig2_chord_geometry} writes \leanid{p3_chord_geometry.pdf} (\cref{fig:p3-chord-geometry});
+\item \leanid{fig3_anisotropic_bulge} writes \leanid{p3_3d_anisotropic_bulge.pdf} (\cref{fig:p3-3d-anisotropic});
+\item \leanid{fig4_phase_transition} writes \leanid{p3_phase_transition.pdf} (\cref{fig:p3-phase-transition}).
 \end{itemize}
-All four files go to \nolinkurl{papers/information-topology/paper3/figures/}, and their SHA-256 digests are recorded in \nolinkurl{papers/information-topology/paper3/SHA256SUMS.txt} alongside all Paper~III TeX, bibliography, and script sources.
+The script \leanid{scripts/build_p3_extra_figures.py} writes the other two:
+\begin{itemize}
+\item \leanid{fig_820_cover} writes \leanid{p3_820_cover_splitting.pdf} (\cref{fig:p3-820-cover});
+\item \leanid{fig_chord_window} writes \leanid{p3_chord_window.pdf} (\cref{fig:p3-chord-window}).
+\end{itemize}
+Both scripts recompute selected caption numbers and check them, together with some prescribed values, by assertions.
+Quoted inputs, such as the range of Barber's Figure~7, are not recomputed.
+The scripts write files without creation dates, so a rebuild with the same library versions gives the same bytes.
+All six files go to \nolinkurl{papers/information-topology/paper3/figures/}, and their SHA-256 digests are recorded in \nolinkurl{papers/information-topology/paper3/SHA256SUMS.txt} alongside all Paper~III TeX, bibliography, and script sources.
 \Cref{fig:p3-nogo} is drawn by TikZ and \texttt{pgfplots} inside this source file, from the closed formulas in its caption.

@@ -91,7 +91,7 @@ def main():
         renewal_paths.add(relative)
         assert sha256(path.read_bytes()).hexdigest() == digest, f'Renewal hash mismatch: {relative}'
     paper3_manifest = (PAPER3 / 'SHA256SUMS.txt').read_text().splitlines()
-    assert len(paper3_manifest) == 19, 'Unexpected paper3 inventory'
+    assert len(paper3_manifest) == 22, 'Unexpected paper3 inventory'
     paper3_paths = set()
     for line in paper3_manifest:
         digest, relative = line.split('  ', 1)
@@ -102,7 +102,7 @@ def main():
         assert sha256(path.read_bytes()).hexdigest() == digest, f'Paper3 hash mismatch: {relative}'
     print(
         f'PASS: {len(GUIDES)} reading guides, {links} local links, ten current papers, '
-        f'35 legacy source hashes, 31 renewal-v1 hashes, 19 paper3 hashes and TeX inputs.'
+        f'35 legacy source hashes, 31 renewal-v1 hashes, 22 paper3 hashes and TeX inputs.'
     )
     print('Scope: local navigation and source integrity; no live DOI or mathematical certification.')
 

@@ -33,22 +33,24 @@ archived byte-identical as historical precursors.
   ([Zenodo 10.5281/zenodo.24719021](https://doi.org/10.5281/zenodo.24719021) ·
   [ResearchGate](https://www.researchgate.net/publication/418623747) ·
   [PDF](papers/information-topology/renewal-v1/paper2_higher_degree_filling_spectra.pdf)).
-- **Paper III — Congruence-Tower Filling Growth, Spectral-Sequence Divisors, and Variable-Width Curved Spectra (45 pp., repository preprint; no Zenodo DOI yet):**
-  DVR/Bockstein spectral-sequence dictionary and Sullivan $A_{\mathrm{PL}}$/Farber comparison,
+- **Paper III — Congruence-Tower Filling Growth, Spectral-Sequence Divisors, and Variable-Width Curved Spectra (50 pp., repository preprint; no Zenodo DOI yet):**
+  DVR/Bockstein spectral-sequence dictionary and its comparison with the formal de Rham and Sullivan $A_{\mathrm{PL}}$ deformations
+  (the identification with Farber's cut-open model is not established),
   congruence-cover non-$1$-formality ($8_{20}$, $X_6$) and all-degree Sullivan non-formality,
   general torsion-ray/Galois bounds and $d=1$ Baker–Wüstholz dichotomy ($5_2$ knot),
-  Mann 20-torsion-zero classification and unconditional $N^{4m/3}$ and $N^{7m/3}$ curvature--tangent bounds separating curved ovals from flat subtori,
+  Mann 20-torsion-zero classification, $N^{4m/3}$ growth at every large level and $N^{7m/3}$ curvature--tangent growth infinitely often
+  (Barber 2023 found the same exponents for sums of five roots of unity), separating the curved oval from flat torsion-coset loci,
   Nash-arc uniformity criterion and exact $(G^2, GH)$ double phase-transition dimension across all transition scales,
   and the higher-degree gauge and Hölder no-go dichotomy
   ([Guide](papers/information-topology/paper3/README.md) ·
   [PDF](papers/information-topology/paper3/paper3_congruence_anisotropic_filling.pdf)).
 - **Verification and scope:** Papers I–II include 10 deterministic 3D figures
   ([receipt](papers/information-topology/renewal-v1/figures/engine3d/ENGINE3D_RECEIPT.json))
-  and Paper III adds 5 publication figures and 4 self-contained Python verifiers
+  and Paper III adds 7 publication figures and 4 self-contained Python verifiers
   (77,916 checks). The shared Lean 4.34.0 companion verifies 126 named algebraic
   and finite-dimensional theorems across 13 modules
   ([coverage map](companions/lean/information-topology/LEAN_COVERAGE.md);
-  70 for Paper I, 19 for Paper II, 37 new for Paper III). None of the three
+  70 for Paper I, 19 for Paper II, 37 added for Paper III). None of the three
   papers is Lean-formalized as a whole, and external human mathematical review
   of Papers II–III remains open.
 
