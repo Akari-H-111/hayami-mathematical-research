@@ -14,11 +14,12 @@
 \maketitle
 
 \begin{abstract}
-Paper~I proved a logarithmic ergodic Mahler-measure law ($L^0$ average along Kronecker-generic character orbits) for degree-zero twisted filling on marked graphs, and Paper~II established exact Hausdorff recurrence dimensions for higher-degree filling near uniform semialgebraic loci while leaving open three structural problems: the relation of ray exponents to Farber's spectral sequence, multivariable uniformity, and anisotropic sublevel geometry.
+Paper~I proved a logarithmic ergodic Mahler-measure law ($L^0$ average along Kronecker-generic character orbits with homogeneous Diophantine avoidance) for degree-zero twisted filling on marked graphs, and Paper~II established exact Hausdorff recurrence dimensions for higher-degree filling near uniform semialgebraic loci while leaving open three structural problems: the relation of ray exponents to Farber's spectral sequence, multivariable uniformity, and anisotropic sublevel geometry.
 In this paper we address those problems and develop the $L^\infty$ counterpart of the theory: extremal filling growth $\Fill_k(Y_N)$ along finite congruence towers $Y_N \to X$.
 
 First, over the discrete valuation ring $\C\{t\}$ (or $\C[[t]]$), internal two-term block splitting proves that the positive elementary-divisor exponents of $D_{k+1}(y_0 + t\xi)$ match the ranks of the differentials $d^r \colon E^r_{k+1} \to E^r_k$ in the twisted cellular Bockstein spectral sequence page by page, including along rays that suffer a rank drop or carry mixed exponents.
-For $y_0 = 0$, twisted integration gives a filtered quasi-isomorphism to the formal de Rham deformation $(\Omega^\bullet(M)[[t]], d + 2\pi i\,t\,\omega\wedge\cdot)$ on smooth manifolds and to its analogue on Sullivan's polynomial forms $A_{\mathrm{PL}}^\bullet(K)[[t]]$ on arbitrary finite CW complexes.
+For $y_0 = 0$, twisted integration gives a filtered quasi-isomorphism from the formal de Rham deformation $(\Omega^\bullet(M)[[t]], d + 2\pi i\,t\,\omega\wedge\cdot)$ of a closed smooth manifold with a smooth triangulation to its twisted cellular cochains.
+It also gives one from the analogue on Sullivan's polynomial forms $A_{\mathrm{PL}}^\bullet(K)[[t]]$, for a simplicial replacement $K$ of an arbitrary finite CW complex.
 We do not identify these models with Farber's cut-open cochain construction for integral classes.
 Twisted discrete Fourier splitting shows that a ray exponent $r_1(\xi; y_0) \ge 2$ at a nonzero torsion point $y_0 \in \T^d[n_0]$ does not obstruct $1$-formality of $\pi_1(X)$ itself---witnessed by the $1$-formal knot $8_{20}$ at $y_0 = 1/6$---but forces the finite-index congruence subgroup $G_{n_0} = \vartheta^{-1}(n_0\Z^d)$ to be non-$1$-formal; in arbitrary degree $k \ge 0$, Sullivan formality forces $r_k(\xi; 0) \le 1$.
 
@@ -30,7 +31,7 @@ This exceeds every ray exponent on the curve and separates the oval from flat to
 For sums of five roots of unity, Barber obtained the exponents $4/3$ and $7/3$ by perturbing the regular pentagon, which corresponds to the golden zero \cite{barber-2023}; we explain how his witnesses relate to these bounds and what our arguments add.
 
 Third, we give a necessary and sufficient criterion for uniform distance comparability $M_{X,k}(y) \asymp \dist(y, \mathcal D_k)^{-\rho}$ in terms of determinantal minors and Nash arcs, prove the exact double phase-transition Hausdorff dimension of the anisotropic curved complex $(G^2, GH)$ across all intermediate transition scales using one-dimensional ball mass transference and Fatou slicing, and generalize this to a sharp variable-width curved tube theorem and a finite-contact family.
-Finally, we prove a higher-degree gauge and H\"older no-go dichotomy separating bi-Lipschitz character metrics from filling-faithful metrics whenever any ray exponent satisfies $r_k \ge 2$.
+Finally, we prove a higher-degree gauge and H\"older no-go dichotomy: at a point $y_0 \in \mathcal D_k$, no pseudometric on $\T^d$ is both bi-Lipschitz and filling-faithful there when some ray through $y_0$ that is not contained in $\mathcal D_k$ has $r_k \ge 2$.
 Four self-contained Python verification scripts ($77{,}916$ passed checks on finite instances) and an extended zero-\texttt{sorry} Lean~4.34.0 companion ($126$ public theorems across $13$ modules, including $37$ theorems added for Paper~III) accompany this paper.
 \end{abstract}
 

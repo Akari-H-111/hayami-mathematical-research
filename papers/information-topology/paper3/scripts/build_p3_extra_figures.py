@@ -8,7 +8,8 @@ Outputs into papers/information-topology/paper3/figures/:
   p3_chord_window.pdf         Section 3. One convergent chord at the golden zero P = (1/10, 3/10):
                               N |G(P + w/N)| over the lattice window, and the profile G(P + s w) along the chord.
 
-Every number in the captions is recomputed here and asserted (see CAPTION). The 8_20 boundary matrix is
+The computed numbers in CAPTION are recomputed here and checked by assertions; these are selected checks.
+The range of Barber's Figure 7 is a quoted input, checked only to contain chord_N. The 8_20 boundary matrix is
 built with the Fox-calculus helpers of verify_p3_spectral.py, so the figure uses the verified complex.
 The band in the chord figure is the largest value of verify_p3_congruence.chord_scan() (608 chords).
 The PDF files carry no creation date, so a rebuild with the same library versions gives the same bytes.
@@ -64,7 +65,7 @@ CRIMSON = "#A62C2B"
 AMBER = "#B86B11"
 SLATE = "#5C6B73"
 
-# Numbers quoted in the two captions; each one is asserted below.
+# Numbers quoted in the two captions; each one enters an assertion below (barber_range is quoted from Barber).
 CAPTION = {
     "cover_degree": 6,
     "base_exponents": {1: [0, 2], 5: [0, 2], 0: [0, 0], 2: [0, 0], 3: [0, 0], 4: [0, 0]},  # y0 = k/6
@@ -79,6 +80,8 @@ CAPTION = {
     "barber_range": (46500, 48000),  # n-range of Barber's Figure 7 (chord z5(13/n, -21/n)); contains chord_N
     "chord_cuberoot": 36,        # N^{1/3}, rounded
     "window_radius": 148,        # lattice steps 0 < |w| <= 148 in panel (a)
+    "window_points": 68776,      # lattice steps in panel (a)
+    "above_ylim": 64567,         # of these, values N|G| above the upper axis limit 10^2 (not shown)
     "crossing": 24.7,            # |w| where the two Taylor terms cross
     "root_ratio": 1.0005,        # s*/s0
     "chords_checked": 608,       # chords run by verify_p3_congruence.chord_scan()
@@ -335,6 +338,9 @@ def fig_chord_window():
     ax1.text(N ** (1 / 3) * 1.06, 1.5e-6, r"$|w|=N^{1/3}$", fontsize=8, color=SLATE)
     ax1.set_xlim(0.9, R * 1.1)
     ax1.set_ylim(1e-7, 1e2)
+    # panel (a) shows only the values inside the axis range; the caption states how many lie above it
+    assert len(Y) == CAPTION["window_points"] and int(np.sum(Y > 1e2)) == CAPTION["above_ylim"]
+    assert Y.min() > 1e-7
     ax1.set_xlabel(r"Lattice step length $|w|$")
     ax1.set_ylabel(r"$N\,|G(P+w/N)|$")
     ax1.set_title(r"(a) Window at $P$, $N=47240$")
@@ -405,4 +411,4 @@ def fig_chord_window():
 if __name__ == "__main__":
     fig_820_cover()
     fig_chord_window()
-    print("Both added Paper III figures built; all caption numbers asserted.")
+    print("Both added Paper III figures built; the CAPTION numbers are asserted.")

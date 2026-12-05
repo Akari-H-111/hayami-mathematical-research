@@ -57,10 +57,12 @@ Four results go beyond the original scope of Paper~II:
 For the curved Betti-identical family $X_m$ on $G(y) = 2\cos(2\pi y_1) + 2\cos(2\pi y_2) - 1 = 0$, every ray through every point of the oval has elementary-divisor exponent at most $2m$ (transverse rays give $m$, and tangent rays give $2m$).
 Along multiples of $3$, the vertical tangent at $(1/3, 0)$ yields $\Fill_3(X_{m,N}) \ge (N^2/(4\pi^2))^m$.
 At first sight, the $16$ irrational-tangent torsion zeros of orders $10$ and $12$---such as the golden zero $(1/10, 3/10)$ with tangent slope $-1/\varphi$---seem weaker.
-Indeed, the smallest nonzero value of $\abs{G}$ within a sufficiently small window of radius $\varepsilon N^{1/3}$ in lattice steps has order $N^{-4/3}$.
-However, at the edge of that window the linear term $O(1/(N\abs{w}))$ and the quadratic curvature term $O(\abs{w}^2/N^2)$ cancel along convergent chords.
+Indeed, fix such a zero of order $n_0$ and a sufficiently small window of radius $\varepsilon N^{1/3}$ in lattice steps around it.
+For every sufficiently large $N$ with $n_0 \mid N$, the smallest nonzero value of $\abs{G}$ in that window has order $N^{-4/3}$ (\cref{prop:p3-window}).
+Throughout that window, the linear term dominates.
+However, at lattice distance comparable to $N^{1/3}$ outside the window, the linear term $O(1/(N\abs{w}))$ and the quadratic curvature term $O(\abs{w}^2/N^2)$ can cancel along convergent chords.
 Barber found this cancellation for sums of five roots of unity near the regular pentagon, which corresponds to the golden zero \cite{barber-2023}.
-He also remarked that the configuration behind the order-$12$ zeros can be used in the same way.
+He also proposed using the configuration behind the order-$12$ zeros in the same way.
 \Cref{rem:p3-barber} states what the present paper adds.
 Integer rounding then forces $0 < g(N_j) \le C N_j^{-7/3}$ infinitely often, so
 \[
@@ -79,10 +81,10 @@ For the anisotropic curved model $(G^2, GH)$ on $\T^2 \vee S^3$, the sublevel se
 By integrating one-dimensional prime covariance fiberwise with arbitrary measurable curved centers $\beta_p(v) = f(pv)$ and applying one-dimensional ball mass transference \cite[Theorem~2]{beresnevich-velani-mtp} with a self-contained Fatou slicing proof, we obtain the exact Hausdorff dimension across all $\alpha > 0$ and every individual transition scale $\theta < 1$, proving that no intermediate scale exceeds $\max(\text{collar}, \text{bulge})$ while also showing that general piecewise-affine profiles can have winning interior breakpoints.
 The proof works on one-dimensional slices, so it does not use a mass transference principle for rectangles such as that of Wang and Wu \cite{wang-wu-2021}.
 
-\item \emph{Higher-degree character metrics face a sharp bi-Lipschitz versus filling-faithful dichotomy.}
+\item \emph{Higher-degree character metrics face a sharp bi-Lipschitz versus filling-faithful dichotomy at rank-drop points.}
 Unitary gauge distance equals $\max_j \abs{\sigma_j(D(y)) - \sigma_j(D(y'))}$ and always identifies $y$ with $-y$.
-Diagonal gauge collapse on the one-face $2$-torus is not a robust obstruction---subdividing so that the dual graph is loopless restores Paper~I's bi-Lipschitz metric $d_{\mathrm{op}}$---but any bi-Lipschitz metric fails to be filling-faithful wherever some $r_k(\xi; y_0) \ge 2$.
-For any filling-faithful pseudometric $\delta$, the inverse estimate $d_{\T}(y, y_0) \le C\,\delta(y, y_0)^\theta$ fails for every $\theta > 1/r$; on $X_{\mathrm{Heis}}$ the exponent $1/2$ is attained.
+Diagonal gauge collapse on the one-face $2$-torus is not a robust obstruction---subdividing so that the dual graph is loopless restores Paper~I's bi-Lipschitz metric $d_{\mathrm{op}}$---but at a point $y_0 \in \mathcal D_k$, no bi-Lipschitz pseudometric is filling-faithful if some ray through $y_0$ that is not contained in $\mathcal D_k$ has $r_k(\xi; y_0) \ge 2$.
+For such a ray with $r = r_k(\xi; y_0)$ and any filling-faithful pseudometric $\delta$ at $y_0$, the inverse estimate $d_{\T}(y, y_0) \le C\,\delta(y, y_0)^\theta$ fails on every neighborhood of $y_0$ for every $\theta > 1/r$; on $X_{\mathrm{Heis}}$ the exponent $1/2$ is attained.
 \end{enumerate}
 
 \subsection{Notation and conventions}

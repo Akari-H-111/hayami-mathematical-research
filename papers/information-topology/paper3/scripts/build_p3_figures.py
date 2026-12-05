@@ -12,8 +12,9 @@ Outputs into papers/information-topology/paper3/figures/ (figure numbers as in t
                                        (b) the shell threshold D_alpha(theta).
 Figures 1 and 4 are built by build_p3_extra_figures.py.
 
-Every number quoted in the four captions is recomputed here and asserted. The cap in Fig. 3(b) is the
-largest value found by verify_p3_congruence.chord_scan(), the chord scan of that verifier.
+The computed numbers and prescribed values in CAPTION are checked by assertions; they are selected checks, not
+a proof of every caption statement. Fig. 2(a) plots every level 2 <= N <= 2000, and the full level sequence is
+asserted. The cap in Fig. 3(b) is the largest value found by verify_p3_congruence.chord_scan().
 The files carry no creation date, so a rebuild with the same library versions gives the same bytes.
 Run without -O:  ~/mamba/envs/arithscope/bin/python -B scripts/build_p3_figures.py [--preview DIR]
 """
@@ -73,9 +74,10 @@ CRIMSON = "#A62C2B"
 AMBER = "#B86B11"
 SLATE = "#5C6B73"
 
-# Numbers quoted in the captions of Figures 2, 3, 5 and 6; each one is asserted below.
+# Numbers quoted in the captions of Figures 2, 3, 5 and 6; each one enters an assertion below.
 CAPTION = {
-    "g_range": (2, 2000),          # Fig. 2(a): 2 <= N <= 2000
+    "g_range": (2, 2000),          # Fig. 2(a): 2 <= N <= 2000, every level plotted
+    "small_levels": {2: 1, 3: 3},  # Fig. 2(a): g(2) = 1 and the minimum g(3) = 3
     "record_N": 1249,              # Fig. 2(a): record level
     "record_exp": 2.844,           # Fig. 2(a): -log g(N) / log N at the record, three decimals
     "tangent_env": 4 * math.pi**2, # Fig. 2(a): 3 | N envelope 4 pi^2 N^-2
@@ -96,39 +98,33 @@ CAPTION = {
 }
 
 
-def compute_g_values(Nmax: int = 2000):
+def compute_g_values(Nmin: int = 2, Nmax: int = 2000):
+    """g(N) for every level Nmin <= N <= Nmax, by full enumeration of the half grid.
+
+    G depends only on (|a|, |b|) mod N, so 0 <= a, b <= N // 2 covers T^2[N]. The exact zeros are the
+    classified torsion zeros vc.ZEROS (the Mann classification of Section 3); they are removed by exact rational membership, and
+    every other value must stay well away from 0 in double precision. No level is skipped.
+    """
     Ns = []
     gs = []
-    for N in range(2, Nmax + 1):
+    for N in range(Nmin, Nmax + 1):
         a = np.arange(0, N // 2 + 1)
         ca = 2.0 * np.cos(2.0 * np.pi * a / N)
-        ca_asc = ca[::-1]
-        targets = 1.0 - ca_asc
-        mask = (targets >= -2.1) & (targets <= 2.1)
-        t_sub = targets[mask]
-        idx = np.searchsorted(ca_asc, t_sub)
-        m = len(ca_asc)
-        d0 = np.abs(ca_asc[np.clip(idx - 1, 0, m - 1)] - t_sub)
-        d1 = np.abs(ca_asc[np.clip(idx, 0, m - 1)] - t_sub)
-        d2 = np.abs(ca_asc[np.clip(idx + 1, 0, m - 1)] - t_sub)
-        dists = np.minimum(np.minimum(d0, d1), d2)
-        nz = dists[dists > 1e-12]
-        if len(nz) == 0:
-            continue
-        gN = float(nz.min())
-        tiny_pos = np.where(dists <= 1e-12)[0]
-        if len(tiny_pos) > 0:
-            a_asc_idx = np.arange(N // 2, -1, -1)[mask]
-            for pos in tiny_pos:
-                ai = int(a_asc_idx[pos])
-                for off in (-1, 0, 1):
-                    jj = int(np.clip(idx[pos] + off, 0, m - 1))
-                    bi = N // 2 - jj
-                    val = abs(2 * mp.cos(2 * mp.pi * ai / N) + 2 * mp.cos(2 * mp.pi * bi / N) - 1)
-                    if val > mp.mpf("1e-40") and float(val) < gN:
-                        gN = float(val)
+        vals = np.abs(ca[:, None] + ca[None, :] - 1.0)
+        zero = np.zeros_like(vals, dtype=bool)
+        for (u, v) in vc.ZEROS:
+            if (u * N).denominator == 1 and (v * N).denominator == 1:
+                au, bv = int(u * N), int(v * N)
+                if au <= N // 2 and bv <= N // 2:
+                    zero[au, bv] = True
+        assert np.all(vals[zero] < 1e-12), N                # the classified zeros are zeros
+        rest = vals[~zero]
+        assert rest.size > 0 and rest.min() > 1e-11, N      # no other value is a numerical zero
+        ia, ib = np.unravel_index(np.argmin(np.where(zero, np.inf, vals)), vals.shape)
+        gN = abs(2 * mp.cos(2 * mp.pi * int(ia) / N) + 2 * mp.cos(2 * mp.pi * int(ib) / N) - 1)
+        assert abs(float(gN) / rest.min() - 1) < 1e-6, N
         Ns.append(N)
-        gs.append(gN)
+        gs.append(float(gN))
     return np.array(Ns, dtype=float), np.array(gs, dtype=float)
 
 
@@ -144,8 +140,14 @@ def convergent_denominators(x, n):
 
 def fig1_congruence_growth():
     lo, hi = CAPTION["g_range"]
-    Ns, gs = compute_g_values(hi)
-    assert Ns[0] == lo and Ns[-1] == hi and np.all(gs > 0)
+    Ns, gs = compute_g_values(lo, hi)
+    # the full level sequence lo, lo + 1, ..., hi, with g(N) > 0 at every level
+    assert Ns.astype(int).tolist() == list(range(lo, hi + 1)) and np.all(gs > 0)
+    # small levels by brute force over the whole grid: g(2) = 1 (values 3, -1, -5), g(3) = 3 (values 3, 0, -3)
+    for N, expected in CAPTION["small_levels"].items():
+        grid = (2 * mp.cos(2 * mp.pi * x / N) + 2 * mp.cos(2 * mp.pi * y / N) - 1 for x in range(N) for y in range(N))
+        brute = min(abs(v) for v in grid if abs(v) > mp.mpf(10) ** -40)
+        assert abs(brute - expected) < mp.mpf(10) ** -40 and abs(gs[N - lo] - expected) < 1e-12, (N, gs[N - lo])
     mod3 = (Ns.astype(int) % 3 == 0)
     # 3 | N: g(N) <= |G(1/3, 1/N)| = 4 sin^2(pi/N) <= 4 pi^2 / N^2
     assert np.all(gs[mod3] <= CAPTION["tangent_env"] / Ns[mod3] ** 2 * (1 + 1e-9))
@@ -200,8 +202,11 @@ def fig1_congruence_growth():
     ax1.set_xlabel(r"Congruence level $N$")
     ax1.set_ylabel(r"$g(N) = \mathrm{Fill}_3(X_{1,N})^{-1}$")
     ax1.set_title(r"(a) Curved oval $G=0$: $g(N)$ for $N \leq 2000$")
-    ax1.set_xlim(5, 2300)
+    ax1.set_xlim(1.8, 2300)
     ax1.set_ylim(5e-10, 5.0)
+    # the axes show every plotted level and value
+    assert ax1.get_xlim()[0] < lo and ax1.get_xlim()[1] > hi
+    assert ax1.get_ylim()[0] < gs.min() and ax1.get_ylim()[1] > gs.max()
     ax1.grid(True, which="major", ls=":", lw=0.5, alpha=0.6)
     ax1.legend(loc="lower left", frameon=True, framealpha=0.92)
 
@@ -410,7 +415,7 @@ def fig3_anisotropic_bulge():
     ax1.view_init(elev=34, azim=-50)
     ax1.set_xlabel(r"$y_1$", labelpad=4)
     ax1.set_ylabel(r"$y_2$", labelpad=4)
-    ax1.set_zlabel(r"$\ln(1+M)$", labelpad=3)
+    ax1.set_zlabel(r"$\min\{%.1f,\ \ln(1+M)\}$" % cap, labelpad=3)
     ax1.set_title(r"(a) $(G^2, GH)$ 3D filling surface", pad=2)
     ax1.set_xlim(-0.5, 0.5)
     ax1.set_ylim(-0.5, 0.5)
@@ -535,4 +540,4 @@ if __name__ == "__main__":
     fig2_chord_geometry()
     fig3_anisotropic_bulge()
     fig4_phase_transition()
-    print("All four Paper III figures of this script built; all caption numbers asserted.")
+    print("All four Paper III figures of this script built; the CAPTION numbers are asserted.")

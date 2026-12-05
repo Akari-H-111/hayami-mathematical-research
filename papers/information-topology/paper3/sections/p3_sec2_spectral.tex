@@ -228,7 +228,7 @@ The twisted cellular differential uses exponentials of the deck shifts.
 Multiplication by \(e^{2\pi i t f}\) conjugates the lifted deformed differential to \(d\), and Stokes' theorem transfers it to twisted cellular cochains.
 \item \emph{Univariate Massey products only.} Suppose that \(x_0+tx_1+\cdots+t^{r-1}x_{r-1}\) solves \((d+2\pi i\,t\,\omega\wedge\cdot)(x_0+tx_1+\cdots+t^{r-1}x_{r-1})\equiv 0\pmod{t^r}\).
 For \(r\ge2\), \(d_r[x_0]\) is the page class represented by \(2\pi i\,\omega\wedge x_{r-1}\).
-This has the form of the higher Massey operations that Farber identifies with the differentials of his spectral sequence for an integral class~\cite[\S\S5.1, 9.3]{farber-2001}, where the repeated class is written on the right, up to the conventions for signs and the uniformizer.
+This has the form of the operations \(\langle x_0,\xi,\ldots,\xi\rangle\) that Farber uses as the higher differentials of his spectral sequence for an integral class~\cite[\S\S5.1, 9.3]{farber-2001}, up to the conventions for signs and for the parameter (\cref{rem:p3-farber-scope}).
 We do not prove that the two spectral sequences coincide (\cref{rem:p3-farber-scope}).
 A single ray cannot detect mixed multivariable Massey products \(\langle u_1,u_2,x_0\rangle\).
 In a different direction, Papadima and Suciu~\cite{papadima-suciu-2010} study an \(I\)-adic spectral sequence on the group ring, which uses a multivariable augmentation filtration rather than the \(t\)-adic ray filtration.
@@ -241,9 +241,19 @@ It does not detect \(e_j=0\) factors, the metric constants \(c,C\) in the singul
 \begin{remark}[Scope of the comparison with Farber's construction]\label{rem:p3-farber-scope}
 Farber builds his spectral sequence for an integral class \(\xi\) on a closed manifold~\cite[\S\S6.3, 9.1, 9.3]{farber-2001}.
 He cuts the manifold along a regular level of a circle-valued representative, and he deforms the cochains of the cut-open manifold linearly in a parameter.
-His first page is \(H^*(M)\), his first differential is the cup product with \(\xi\), and his higher differentials are the higher Massey operations of boundary~2.
-We do not prove a filtered comparison between this cut-open model and the complexes of \cref{prop:p3-farber-sullivan}.
-Such a comparison would need a filtered quasi-isomorphism over \(\C[[t]]\) from the cut-open model to the cellular local-system complex, after Farber's parameter is replaced by the uniformizer \(e^{2\pi i t}-1\), with matching conventions for the monodromy.
+With complex coefficients, his first page is \(H^*(M;\C)\).
+His first differential is \(d_1(v)=(-1)^{i+1}v\smile\xi\) for \(v\in H^i(M;\C)\)~\cite[(5-1)]{farber-2001}.
+His higher differentials \(d_r(v)=(-1)^{i+1}\langle v,\xi,\ldots,\xi\rangle\), with \(r\) copies of \(\xi\), are operations that he defines in his own model, through the defining systems of~\cite[(5-3), (9-20)]{farber-2001}.
+Boundary~2 above compares only the form of these operations with ours.
+
+His parameter enters as follows.
+The cylinder differential~\cite[(6-6)]{farber-2001} has a coefficient \(\tau\), and specializing at \(\tau=a\in\C^*\) computes the cohomology of the flat line bundle \(a^{-\xi}\), whose monodromy along a loop \(\gamma\) is \(a^{-\inner{\xi}{\gamma}}\)~\cite[(6-7)]{farber-2001}.
+In~\cite[(9-19)]{farber-2001} the coefficient is written \(1+t_{\mathrm F}\), so the trivial character corresponds to \(t_{\mathrm F}=a-1=0\).
+For the target monodromy \(e^{2\pi i t\inner{\xi}{\gamma}}\), one needs \(a=e^{-2\pi i t}\), that is, \(t_{\mathrm F}=e^{-2\pi i t}-1\).
+With the inverse monodromy convention, the sign in the exponent changes.
+We do not prove a comparison between this cut-open model and the complexes of \cref{prop:p3-farber-sullivan}.
+One sufficient way to prove it would be a filtered quasi-isomorphism over \(\C[[t]]\) from Farber's complex, completed at \(t_{\mathrm F}=0\) and with \(t_{\mathrm F}\) replaced as above, to the cellular local-system complex.
+By \cref{prop:p3-farber-sullivan}(2), such a map would also identify all the Bockstein pages.
 So the results of this section concern the formal de Rham and polynomial-form deformations.
 For a real class \(\xi\), Farber's construction does not apply as stated, and only these deformations are used.
 \end{remark}
@@ -331,7 +341,7 @@ By the twisted Fourier splitting, they are the singular values of $D_2(y_0+s/6)$
 So each shaded window of (a) is stretched over the whole axis of (b).
 The circles come from a direct SVD of the $18\times12$ cover matrix, and they lie on these curves.
 Two values vanish to order $2$ at $s=0$, so the exponents at the trivial character are $[0]^{10}\sqcup[2,2]$.
-Built by \texttt{scripts/build\_p3\_extra\_figures.py}, which asserts these numbers.}
+Built by \texttt{scripts/build\_p3\_extra\_figures.py}, which asserts the numbers in this caption.}
 \label{fig:p3-820-cover}
 \end{figure}
 
@@ -399,7 +409,11 @@ This corresponds to the nonzero page-\(2\) repeated-class Massey operation on th
 
 The script \texttt{scripts/verify\_p3\_spectral.py} runs \(40\) finite checks on selected matrices and examples.
 It compares exact truncated series and Toeplitz ranks, and it samples singular values numerically.
-For each complex, the script computes the Fox differentials~\cite{fox-1953} (or the Chevalley--Eilenberg deformation complex of the invariant model on the closed \(5\)-manifold \(M_5\)), checks \(D_j D_{j+1}=0\), computes the exact Smith normal form over \(\Q[[\epsilon]]\) or \(\Q(\zeta_6)[[\epsilon]]\), and independently computes \(\rank(d^r\colon E^r_{k+1}\to E^r_k)\) from lower-triangular block Toeplitz matrices without invoking Smith normal form.
+For the presentation complexes, including the wedge \(\mathrm{Heis}\vee\T^2\), the script computes the Fox differentials~\cite{fox-1953}.
+For \((\T^2\vee S^3)\cup e^4_{(t_1-1)^2}\), it enters the cellular boundary matrices directly.
+For the cover \(X_6\), it lifts the matrices of the knot \(8_{20}\) to the cover.
+For the closed \(5\)-manifold \(M_5\), it uses the invariant Chevalley--Eilenberg matrices.
+For each complex, it checks \(D_j D_{j+1}=0\), computes the exact Smith normal form over \(\Q[[\epsilon]]\) or \(\Q(\zeta_6)[[\epsilon]]\), and independently computes \(\rank(d^r\colon E^r_{k+1}\to E^r_k)\) from lower-triangular block Toeplitz matrices without invoking Smith normal form.
 These finite computations supply inputs to the theorems above.
 They do not prove the general dictionary, the filtered quasi-isomorphism or either formality implication, and the script never evaluates integration of polynomial forms.
 The results are summarized in \cref{tab:p3-spectral-verify}.
@@ -414,10 +428,11 @@ The Magnus check uses the normalized longitude \(wa^{-1}\): its expansion has no
 On generic rays, \(\mathrm{SNF}=[3]\) and \(d^3_{2\to 1}=1\).
 For the \(4\)-step filiform nilpotent presentation \(X_{\mathrm{fil},4}^{(2)}\), the exceptional ray \(\xi=(1,0)\) yields \(\mathrm{SNF}=[0,0,0,4]\) and \(d^4_{2\to 1}=1\), whereas generic rays yield \([0,0,0,2]\).
 On the Chevalley--Eilenberg deformation complex \((\Lambda^\bullet\mathfrak f_4^*[[t]],d_{\mathrm{CE}}+t\omega_\xi\wedge\cdot)\) of the closed \(5\)-manifold \(M_5\), all degrees \(k=0,\ldots,4\) match the Bockstein dictionary, and degree \(2\to 3\) along \(\xi=(1,0)\) exhibits a mixed fifth-page jump with positive exponents \([1,5]\).
-The filiform Lie algebra has a rational structure, so its simply connected group admits a cocompact lattice.
-Nomizu's theorem gives a quasi-isomorphism from invariant forms to de Rham forms.
-The invariant representative stays invariant under the deformation, so reduction modulo \(t\) identifies all Bockstein pages.
-The exact computation is on the invariant model.
+The filiform Lie algebra has rational structure constants, so by Malcev's criterion~\cite{malcev-1949} its simply connected group admits a cocompact lattice.
+Nomizu's theorem~\cite{nomizu-1954} shows that the inclusion of invariant forms into all de Rham forms is a quasi-isomorphism.
+We take a closed invariant representative \(\omega_\xi\), so the deformation \(d+t\,\omega_\xi\wedge\cdot\) preserves the invariant forms.
+The inclusion is then a filtered chain map that is a quasi-isomorphism modulo \(t\), and this identifies all later Bockstein pages.
+The exact computation is on the invariant model, with the parameter rescaled by a unit.
 \item \emph{Wedge additivity on \(\mathrm{Heis}\vee\T^2\).} In degrees \(j\ge2\), \(D_j\) of the marked wedge is block diagonal on the cell spaces of the two summands.
 The summands share the degree-zero vertex, so their twisted \(D_1\) maps have a common target.
 The degree-one Betti count uses this common target, while the exponents come from the direct sum for \(D_2\).

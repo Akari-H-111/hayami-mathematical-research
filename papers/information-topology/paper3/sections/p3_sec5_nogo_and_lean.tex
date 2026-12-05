@@ -189,8 +189,9 @@ The threshold $r_k\ge2$ is sharp: for the Koszul torus $K_d$ at $y_0=0$, where e
 (a)~The one-face cell structure of $\T^2$ (opposite sides identified, dual graph dashed); its dual graph is a bouquet of two loops, and the diagonal-gauge distance collapses the four points $(\pm y_1,\pm y_2)$ to one class (\cref{thm:p3-nogo}(2d)).
 (b)~The $2\times2$ grid; its dual graph has no loops (dashed edges cross the identified sides), and the diagonal-gauge distance is bi-Lipschitz (\cref{thm:p3-nogo}(2c)).
 (c)~Distances to $0$ for $X_{\mathrm{Heis}}$ along the ray $y=(t,0)$, in log--log scale.
-The flat distance and the lower bound $b_1/\sqrt2$ for the diagonal-gauge distance have slope $1$.
-The filling-faithful distance $\delta_\sigma=\sqrt{\lambda_-(b_1)}$ has slope $2$.
+The flat distance and the lower bound $b_1/\sqrt2$ for the diagonal-gauge distance have asymptotic log--log slope $1$ at $t=0$.
+The filling-faithful distance $\delta_\sigma=\sqrt{\lambda_-(b_1)}$ has asymptotic log--log slope $2$ at $t=0$.
+Only the flat distance is an exact power of $t$ on the whole plotted interval.
 The curves are computed by \texttt{pgfplots} from the closed formulas, with $b_1(t,0)=2\sin\pi t$ and $\sqrt{\lambda_-}=b_1^2/\sqrt{\lambda_+}$.}
 \label{fig:p3-nogo}
 \end{figure}
@@ -556,7 +557,7 @@ The script \leanid{verify_p3_nogo.py} has fourteen check groups.
 Six groups are exact SymPy computations:
 \begin{itemize}
 \item $D_1D_2=0$ and $D(-y)=\overline{D(y)}$ for four complexes;
-\item the rows of the $n\times n$ grid boundary have two monomial entries exactly when $n\ge2$;
+\item for the tested grid sizes $n=1,2,3$, the rows of the $n\times n$ grid boundary have two monomial entries exactly when $n\ge2$; the statement for every $n\ge2$ comes from the surface argument of \cref{thm:p3-nogo}(2c);
 \item the cycle voltages of the grids for $n=2,3$ have Smith normal form $\operatorname{diag}(1,1)$;
 \item the support of the Heisenberg boundary is a tree, and $\det(t-D_2^*D_2)$ has the stated form.
 \end{itemize}
@@ -578,6 +579,8 @@ The script \leanid{scripts/build_p3_extra_figures.py} writes the other two:
 \item \leanid{fig_820_cover} writes \leanid{p3_820_cover_splitting.pdf} (\cref{fig:p3-820-cover});
 \item \leanid{fig_chord_window} writes \leanid{p3_chord_window.pdf} (\cref{fig:p3-chord-window}).
 \end{itemize}
-Both scripts recompute and assert the numbers quoted in the captions, and they write files without creation dates, so a rebuild with the same library versions gives the same bytes.
+Both scripts recompute selected caption numbers and check them, together with some prescribed values, by assertions.
+Quoted inputs, such as the range of Barber's Figure~7, are not recomputed.
+The scripts write files without creation dates, so a rebuild with the same library versions gives the same bytes.
 All six files go to \nolinkurl{papers/information-topology/paper3/figures/}, and their SHA-256 digests are recorded in \nolinkurl{papers/information-topology/paper3/SHA256SUMS.txt} alongside all Paper~III TeX, bibliography, and script sources.
 \Cref{fig:p3-nogo} is drawn by TikZ and \texttt{pgfplots} inside this source file, from the closed formulas in its caption.

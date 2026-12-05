@@ -473,7 +473,7 @@ The values at \(N=3\) and \(N=6\) are \(12.98\) and \(10.90\).
 
 The bound \(N^{-4/3}\) is attained near the points where the tangent slope is badly approximable.
 But it is not the end of the story.
-At the edge of a window of size \(N^{1/3}\), the linear term and the curvature term have the same size.
+At lattice distance comparable to \(N^{1/3}\), just outside the small windows of \cref{prop:p3-window}, the linear term and the curvature term can have the same size.
 A suitable choice of \(N\) makes them cancel, and this gives the exponent \(7/3\).
 Barber used this cancellation near the regular pentagon \cite[Theorem~2]{barber-2023}; \cref{rem:p3-barber} compares the two arguments.
 
@@ -612,19 +612,49 @@ The statement about \(\Fill_3\) follows from \eqref{eq:p3-fill-g}.
 \begin{remark}[Relation to Barber's theorems]\label{rem:p3-barber}
 Barber studied the smallest nonzero modulus \(f(5,n)\) of a sum of five \(n\)-th roots of unity \cite{barber-2023}.
 By perturbing the regular pentagon, he proved \(f(5,n)\le Cn^{-4/3}\) for every \(n\) (his Theorem~1) and \(f(5,n)\le Cn^{-7/3}\) for infinitely many \(n\) (his Theorem~2).
-His witnesses are the real sums \(z_5(\alpha,\beta)=1+2\cos(2\pi(1/5+\alpha))+2\cos(2\pi(2/5+\beta))\), and \(G(P+(-\beta,-\alpha))=-z_5(\alpha,\beta)\) for \(P=(1/10,3/10)\).
-For even \(N\), the value \(G(y)\) at \(y\in\T^2[N]\) is itself a sum of five \(N\)-th roots of unity, so \(g(N)\ge f(5,N)\).
-This inequality bounds \(g\) from below, so upper bounds on \(g\) come only from the witnesses.
-For even \(N\), the witnesses of Barber's proof of Theorem~1 at level \(N\) lie on \(\T^2[N]\) after this change of coordinates, so his argument gives \(g(N)\le CN^{-4/3}\) for even \(N\).
-For odd \(N\), \(-1\) is not an \(N\)-th root of unity, and his witness at level \(N\) corresponds to a point of a coset of \(\T^2[2N]\), not to a point of \(\T^2[N]\).
-His proof of Theorem~2 balances the linear and quadratic terms and rounds the level to a multiple of \(5\).
-His Figure~7 shows the bound from \(z_5(13/n,-21/n)\), which is the chord direction \(w=(21,-13)\) of \cref{fig:p3-chord-window}.
-In his Section~6 he also remarks that the configuration of an equilateral triangle and two opposite points, which gives our zeros of order \(12\), could replace the pentagon, with rational approximations of \(\sqrt3/2\).
+His witnesses are the real sums \(z_5(\alpha,\beta)=1+2\cos(2\pi x)+2\cos(2\pi z)\) with \(x=1/5+\alpha\) and \(z=2/5+\beta\).
+Since \(\cos(2\pi(1/2-u))=-\cos(2\pi u)\), the translated point \((1/2-z,1/2-x)=P+(-\beta,-\alpha)\), where \(P=(1/10,3/10)\), satisfies \(G(P+(-\beta,-\alpha))=-z_5(\alpha,\beta)\).
+For even \(N\), the number \(-1\) is an \(N\)-th root of unity.
+So every nonzero value of \(G\) on \(\T^2[N]\) is a nonzero sum of five \(N\)-th roots of unity, and \(g(N)\ge f(5,N)\).
+This inequality bounds \(g\) from below, so an upper bound on \(g\) must come from the witnesses themselves.
 
-The present section adds three things.
-First, \cref{thm:p3-convex} gives \(g_c(N)\le A_cN^{-4/3}\) at every large level \(N\), odd or even, for the whole family \(F_c\) with \(0<c<4\); its proof uses strict convexity, van der Corput's estimate and the Erd\H{o}s--Tur\'an inequality.
-Second, \cref{thm:p3-chord} writes out the chord argument at all sixteen irrational-tangent torsion zeros of \(G\), including the eight zeros of order \(12\), with levels rounded to multiples of \(10\) or \(12\).
+In his proof of Theorem~1, Barber takes \(\alpha=a/(5N)\) and \(\beta=b/(5N)\) with \(a\equiv-N\) and \(b\equiv-2N\pmod5\).
+Then \(x=(N+a)/(5N)\) and \(z=(2N+b)/(5N)\) lie in \(\T[N]\).
+The translated point lies in \(\T^2[N]\) exactly when \(N\) is even, whatever the witness.
+For odd \(N\), it lies in the coset \((1/2,1/2)+\T^2[N]\).
+This coset equals \((1/(2N),1/(2N))+\T^2[N]\), because \((N-1)/(2N)\) is a multiple of \(1/N\).
+It lies in \(\T^2[2N]\) and is disjoint from \(\T^2[N]\).
+His witnesses have \(\abs a,\abs b\asymp N^{1/3}\), so for large \(N\) their translates differ from \(P\) and lie within \(O(N^{-2/3})\) of \(P\).
+By \cref{thm:p3-mann}, no other torsion zero of \(G\) lies that close to \(P\).
+So for large even \(N\) these grid points satisfy \(0<\abs G\le CN^{-4/3}\).
+Since \(g(N)\le\abs{G(0,0)}=3\), a larger \(C\) gives \(g(N)\le CN^{-4/3}\) for every even \(N\).
+
+His proof of Theorem~2 first notes that cancelling the linear and quadratic terms alone leaves a larger cubic error.
+He therefore uses the cubic Taylor truncation of \(z_5(a/n,b/n)\), whose numerator over \(n^3\) is a quadratic polynomial in \(n\).
+He takes a positive real root \(n_0\asymp\abs a^3\) of this numerator and rounds it to the nearest multiple of \(5\).
+He then bounds the rounded numerator by \(O(a^2)\) and the fourth-order remainder by \(O(a^4/n^4)\).
+He states that the argument works in the other residue classes modulo \(5\) with Lemma~7.
+Rounding to the nearest multiple of \(10\) also keeps the rounding error bounded, so the same estimate holds at levels in \(10\Z\), where the witnesses lie on \(\T^2[N]\).
+As above, \cref{thm:p3-mann} keeps these values nonzero for large \(\abs a\).
+\Cref{thm:p3-chord} rounds a different number: the reciprocal of an exact second intersection \(s^*\) of the chord with the curve.
+His Figure~7 plots \(f(5,n)\) and \(\log f(5,n)\) for the multiples of \(5\) in \(46500\le n\le48000\).
+He attributes the dip in these minima to the witness \(z_5(13/n,-21/n)\), which corresponds to the chord direction \(w=(21,-13)\) at \(P\).
+The level \(N=47240\) of \cref{fig:p3-chord-window} lies in this range.
+In his Section~6, he proposes to replace the pentagon by an equilateral triangle and two opposite points, \(z_{3,\pm i}(\alpha,\beta)\), with rational approximations of \(\sqrt3/2\).
+He notes that the analogue of his Theorem~1 would need a version of Lemma~7.
+The point \((1/4-\beta,1/6-\alpha)\) gives \(G=-z_{3,\pm i}(\alpha,\beta)\) near the zero \((1/4,1/6)\) of order \(12\).
+His other symmetric configuration \(z_{3,\pm1}\) gives the zeros of order \(3\) after the same half-period shift and an exchange of the coordinates.
+With \(\alpha=0\), it is the configuration behind his bound \(O(n^{-2})\) for \(6\mid n\).
+
+So the parity statement and the golden chord direction transfer Barber's bounds and examples to \(G\).
+The present section adds the following.
+First, \cref{thm:p3-convex} gives \(g_c(N)\le A_cN^{-4/3}\) at every large level \(N\), odd or even, for the whole family \(F_c\) with \(0<c<4\).
+Its proof differs from Barber's: it uses strict convexity, van der Corput's estimate and the Erd\H{o}s--Tur\'an inequality.
+Second, the exact chord-root argument of \cref{thm:p3-chord} covers all sixteen irrational-tangent torsion zeros of \(G\) and keeps track of their orders.
+At the zeros of order \(10\), it recovers Barber's exponent \(7/3\) by a variant of his mechanism.
+At the zeros of order \(12\), it proves the analogue of his Theorem~2 that he proposed.
 Third, \eqref{eq:p3-fill-g} turns these bounds into lower bounds for \(\Fill_3(X_{m,N})\), and \cref{lem:p3-ray-on-curve,cor:p3-separation} compare them with ray exponents and with flat loci.
+These consequences use the complexes \(X_m\) of Paper~II, whose filling cost is \(\abs G^{-m}\), the Fourier formula \eqref{eq:p3-fourier} for the maximum over the grid, and the distance hypothesis \cite[Equation~(3.1)]{hayami-paper2-2026}.
 \end{remark}
 
 The comparison with \(2m\) in \cref{thm:p3-chord} is exact, as the following lemma shows.
@@ -711,6 +741,7 @@ The scripts do not establish the every-level or infinitely-often conclusions, th
 \includegraphics[width=\linewidth]{figures/p3_congruence_growth.pdf}
 \caption{Measured congruence-tower filling growth.
 (a)~The minimum $g(N) = \min\{\abs{G(y)} : y \in \T^2[N],\ G(y) \ne 0\} = \Fill_3(X_{1,N})^{-1}$ for $2 \le N \le 2000$, for the curved characteristic oval $G(y) = 0$, $G(y) = 2\cos(2\pi y_1) + 2\cos(2\pi y_2) - 1$.
+Every level in this range is plotted, including $g(2)=1$ and $g(3)=3$.
 Grey dots mark levels with $3 \nmid N$ and dark crosses mark levels with $3 \mid N$.
 The reference lines are the bound $C N^{-4/3}$ at every large level (\cref{thm:p3-convex}), the $3 \mid N$ tangent envelope $4\pi^2 N^{-2}$, and the chord slope $N^{-7/3}$ (\cref{thm:p3-chord}); the record level $N = 1249$ attains exponent $2.844$.
 (b)~One-variable oscillation of $\Fill_1(Y_N)$ for the $5_2$ knot ($\Delta(t) = 2t^2 - 3t + 2$) and $\theta = \arccos(3/4)/(2\pi)$, between $\liminf$ exponent $1$ and Dirichlet lower $\limsup$ exponent $2$ (\cref{ex:p3-knot52}).
@@ -735,8 +766,10 @@ These plots are finite diagnostics.}
 \centering
 \includegraphics[width=\linewidth]{figures/p3_chord_window.pdf}
 \caption{One convergent chord at the golden zero $P=(1/10,3/10)$, with $w_j=(21,-13)$ and $N=47240$ (\cref{thm:p3-chord}).
-Barber's Figure~7 plots the bound from the same chord direction, $z_5(13/n,-21/n)$, for $46500\le n\le48000$, a range that contains $N$ \cite{barber-2023}.
-(a)~The values $N\abs{G(P+w/N)}$ for all lattice steps $w$ with $0<\abs w\le148$.
+Barber's Figure~7 plots the minima $f(5,n)$ and their logarithms for the multiples of $5$ in $46500\le n\le48000$, a range that contains $N$ \cite{barber-2023}.
+He attributes a dip in these minima to the witness $z_5(13/n,-21/n)$, which has the same chord direction.
+(a)~The values $N\abs{G(P+w/N)}$ for the $68{,}776$ lattice steps $w$ with $0<\abs w\le148$.
+The vertical axis stops at $10^2$, so the $64{,}567$ values above $10^2$ are not shown.
 The two reference curves are comparisons along the plotted convergent directions $\pm(-p_i,q_i)$ (circles).
 Along these directions, short steps follow the linear term $\abs{L(w)}$, which decays like $\abs w^{-1}$.
 Long steps follow the curvature term $\abs{Q(w)}/N$, which grows like $\abs w^2/N$.
@@ -747,7 +780,7 @@ The profile changes sign on $[s_0/2,2s_0]$, and its root satisfies $s^*/s_0\appr
 (c)~The rescaled values at the levels $N'$ with $10\mid N'$ next to $1/s^*$.
 The nearest level is $N=47240$, where $N^{7/3}\abs{G(P+w_j/N)}=15.29$.
 This is below $46.734$ (shaded band), the largest value that the verifier found among its $608$ chords; the verifier asserts the cap $50$.
-Built by \texttt{scripts/build\_p3\_extra\_figures.py}, which asserts these numbers.}
+Built by \texttt{scripts/build\_p3\_extra\_figures.py}, which asserts the computed numbers in this caption; the range of Barber's Figure~7 is quoted from his paper.}
 \label{fig:p3-chord-window}
 \end{figure}
 
@@ -765,10 +798,15 @@ For even \(N\), the value of \(G\) at a point of \(\T^2[N]\) is a sum of five \(
 Kalogirou proved upper bounds of the form \(N^{-\alpha_k}\) for general \(k\) \cite{kalogirou-2026}.
 Two partial lower bounds are known.
 Habegger \cite[Theorem~7]{habegger-2018} allows the coefficients \((-1,1,1,1,1)\).
-It gives \(g(p)\ge c^{-1}p^{-\lambda}\) for all primes \(p\) outside a set that has at most \(cT^\epsilon\) elements below \(T\).
-Cheng \cite[Theorem~2.1]{cheng-2026} counts the points of the \(N\)-grid at which \(1+2\cos(2\pi x)+2\cos(2\pi y)\) is smaller than \(\exp(-C(\log 2N)^{13})\); there are at most \(A(\log 2N)^{11}\) of them.
-Since \(G(y+(1/2,1/2))=-(1+2\cos2\pi y_1+2\cos2\pi y_2)\), this applies to \(G\) on \(\T^2[N]\) for even \(N\), and on \(\T^2[2N]\supset\T^2[N]\) for odd \(N\).
-These results leave the minimum over the whole grid uncontrolled, so a uniform polynomial bound for the minimum remains open.
+For each fixed \(\epsilon>0\), it gives constants \(c\) and \(\lambda\) such that \(g(p)\ge c^{-1}p^{-\lambda}\) for all primes \(p\) outside a set that has at most \(cT^\epsilon\) elements below \(T\).
+At these nonexceptional primes, the bound holds on the whole grid \(\T^2[p]\).
+Cheng \cite[Theorem~2.1]{cheng-2026} proves that, for every \(N\ge2\), at most \(A(\log 2N)^{11}\) points \(y\in\T^2[N]\) satisfy \(\abs{1+2\cos(2\pi y_1)+2\cos(2\pi y_2)}<\exp(-C(\log 2N)^{13})\).
+The exact zeros are among the points counted.
+Since \(G(y+(1/2,1/2))=-(1+2\cos2\pi y_1+2\cos2\pi y_2)\), this bound applies to \(G\) on \(\T^2[N]\) for even \(N\).
+For odd \(N\), the translate \((1/2,1/2)+\T^2[N]\) lies in \(\T^2[2N]\).
+So the theorem at conductor \(2N\) leaves at most \(A(\log4N)^{11}\) points of \(\T^2[N]\) where \(\abs G<\exp(-C(\log4N)^{13})\).
+Neither result gives a polynomial lower bound for \(g(N)\) at every level.
+Habegger's bound holds only at the nonexceptional primes, and Cheng's threshold is not polynomial and leaves a few grid points without any bound.
 Dimitrov and Habegger studied Galois orbits of torsion points near essentially atoral sets \cite{dimitrov-habegger-2024}.
 Our \(F\) is not essentially atoral in the sense of \cite[\S1.1]{dimitrov-habegger-2024}, because the Zariski closure of its zero set on \(\T^2\) is the curve \(F=0\), which has codimension \(1\) and is not a torsion coset.
 Their Theorem~1.1 is an equidistribution statement, not a lower bound for the minimum.

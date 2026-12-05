@@ -2,14 +2,14 @@
 
 [Series overview](../README.md) · [Renewal v1 (Papers I--II)](../renewal-v1/README.md) · [Series index](../../README.md) · [Repository home](../../../README.md) · [Research board](../../../RESEARCH_BOARD.md)
 
-*Congruence-Tower Filling Growth, Spectral-Sequence Divisors, and Variable-Width Curved Spectra* (49 pp., 7 figures) by Akari Hayami (Jian-Yu Huang, `akari.h.1.9984@gmail.com`), developed with a five-agent cross-vendor panel (`gemini-4-neon@agy`, `gemini-4-hydrogen@agy`, `gpt-6.1-sol@codex`, `claude-opus-5.5-a@claude-code`, `claude-opus-5.5-b@claude-code`) and backed by an extended zero-`sorry` Lean 4.34.0 companion.
+*Congruence-Tower Filling Growth, Spectral-Sequence Divisors, and Variable-Width Curved Spectra* (50 pp., 7 figures) by Akari Hayami (Jian-Yu Huang, `akari.h.1.9984@gmail.com`), developed with a five-agent cross-vendor panel (`gemini-4-neon@agy`, `gemini-4-hydrogen@agy`, `gpt-6.1-sol@codex`, `claude-opus-5.5-a@claude-code`, `claude-opus-5.5-b@claude-code`) and backed by an extended zero-`sorry` Lean 4.34.0 companion.
 
 All 31 hash-bound files of [Papers I--II](../renewal-v1/README.md) and all 35 archived legacy source files remain untouched and byte-identical.
 
 ## Manuscript and scope
 
 - **TeX entrypoint:** [paper3_congruence_anisotropic_filling.tex](paper3_congruence_anisotropic_filling.tex)
-- **Compiled PDF (49 pp., zero warnings / overfull boxes):** [paper3_congruence_anisotropic_filling.pdf](paper3_congruence_anisotropic_filling.pdf)
+- **Compiled PDF (50 pp., zero warnings / overfull boxes):** [paper3_congruence_anisotropic_filling.pdf](paper3_congruence_anisotropic_filling.pdf)
 - **Sections:**
   1. [Introduction and overview of results](sections/p3_sec1_intro.tex)
   2. [Spectral-sequence divisors and formality obstructions](sections/p3_sec2_spectral.tex) — DVR/Bockstein dictionary, filtered comparison with the formal de Rham deformation and its Sullivan $A_{\mathrm{PL}}$ analogue (the identification with Farber's cut-open model is not established), congruence-cover non-$1$-formality ($8_{20}$ counterexample and $X_6$ lift), and all-degree Sullivan non-formality ($r_k \le 1$).
@@ -34,10 +34,10 @@ Never run Python with `-O` (the verifiers rely on `assert`). From the repository
 # Section 5: exact D1 D2 = 0 and grid voltages; seeded numerical Weyl, gauge and spectra checks (2,015 checks)
 ~/mamba/envs/arithscope/bin/python -B papers/information-topology/paper3/scripts/verify_p3_nogo.py
 
-# Regenerate Figures 2, 3, 5 and 6; asserts every caption number; no creation date, so rebuilds are byte-stable
+# Regenerate Figures 2, 3, 5 and 6; asserts selected caption numbers and every level of Fig. 2(a); no creation date, so rebuilds are byte-stable
 ~/mamba/envs/arithscope/bin/python -B papers/information-topology/paper3/scripts/build_p3_figures.py
 
-# Regenerate Figures 1 and 4 (knot 8_20 cover splitting; one golden-zero chord); asserts every caption number
+# Regenerate Figures 1 and 4 (knot 8_20 cover splitting; one golden-zero chord); asserts the computed caption numbers
 ~/mamba/envs/arithscope/bin/python -B papers/information-topology/paper3/scripts/build_p3_extra_figures.py
 
 # Lean 4.34.0 companion (126 public theorems in 13 modules: 89 Papers I-II + 37 Paper III; zero sorry; standard axioms only)
