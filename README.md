@@ -11,6 +11,7 @@ Hayami (Jian-Yu Huang).
 **Independent studies (outside the ten-paper count):**
 [Heegner level-five golden fibre](research/heegner-golden-level-five/README.md) ·
 [Zero-strip height quotients](research/zero-strip-height-quotients/README.md) ·
+[Arithmetic and reconstruction notes](research/arithmetic-notes/README.md) ·
 [index](research/README.md)
 
 ## Latest: December 2026 Information Topology renewal (Papers I–III)
@@ -73,14 +74,11 @@ file lists exactly what is machine-checked and what remains a written proof.
 
 ## Independent studies
 
-Two further research notes live under `research/`. They are **not** part of the
-nine-paper catalogue below: neither has a DOI, a Zenodo record, a `releases/`
-package or a recorded external human reading. Each is a single study whose earlier
-versions are kept as checkpoints, not a numbered series. Both are public research
-archives, and their Lean layers cover named modules only, not the whole note.
+The research directory includes two longer studies and a collection of short formal proofs. Each guide gives the scope and the replay commands.
 
 | Study | What it shows | Read |
 | --- | --- | --- |
+| Arithmetic and reconstruction notes | Exact scalar action pairs, a criterion for controller rescue, and formal results on cyclotomic weights, finite orders, cubic descent and period coefficients. | [Proofs and replay](research/arithmetic-notes/README.md) |
 | Heegner level-five fibre and the golden parameter of the ruled surface: *Golden Coordinates at Level Five* (v0.2) | For τ₁₆₃ = (1+i√163)/2 and t = r(τ₁₆₃)⁵, the number √5 lies in ℚ(t). Hence φ and the constant c₀ = φ⁻² of the orthogonal-circle ruled surface are reconstructed exactly from a level-five CM value, conditional on the classical CM value and Klein's level-five equation. | [Article, 10 pp.](research/heegner-golden-level-five/paper/output/pdf/golden_coordinates_level_five_v0_2.pdf) · [Supplement, 14 pp.](research/heegner-golden-level-five/paper/output/pdf/golden_coordinates_level_five_v0_2_supplement.pdf) · [Study guide](research/heegner-golden-level-five/README.md) |
 | Zero-strip height quotients: *Height Quotients* (guided reader v0.3) | No fixed positive vertical period can preserve the full multiplicity divisor of the nontrivial zeta zeros. Cylinder and Möbius height quotients exist for the ambient strip, not as periodic quotients of the zero divisor. A worked synthesis of a classical consequence. | [Reader, 12 pp.](research/zero-strip-height-quotients/paper/revision-v0.3/output/pdf/height-quotients-v0.3.pdf) · [Study guide](research/zero-strip-height-quotients/README.md) |
 

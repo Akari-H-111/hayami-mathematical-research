@@ -10,7 +10,8 @@ ROOT = Path(__file__).resolve().parents[1]
 GUIDES = (
     'README.md', 'AGENTS.md', 'RESEARCH_BOARD.md', 'ESTABLISHED_WORKS.md',
     'docs/REPOSITORY_GUIDE.md', 'verification/README.md', 'papers/README.md',
-    'research/README.md',
+    'research/README.md', 'research/arithmetic-notes/README.md',
+    'research/arithmetic-notes/cyclotomic-extension.md',
     'research/heegner-golden-level-five/README.md',
     'research/heegner-golden-level-five/FORMALIZATION.md',
     'research/zero-strip-height-quotients/README.md',

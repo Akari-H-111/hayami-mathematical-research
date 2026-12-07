@@ -22,3 +22,8 @@ not recovered historical matrices. Paper II's naturality requires the stated
 resonance-faithful marking; it is not bare quasi-isomorphism invariance. Paper
 III's marks and maps are supplied data, not automatic consequences of a bare
 filtration. The general filtered-complex/Diophantine bridge is a separate problem.
+
+The later Paper IV draft asks when a single additional control can reach every
+target. The recovered formal study proves the detector criterion in both
+directions and gives the unique coefficient of the new control.
+[Arithmetic and reconstruction notes](../../research/arithmetic-notes/README.md#recovering-actions-and-controls)
