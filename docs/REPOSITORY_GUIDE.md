@@ -80,3 +80,5 @@ papers. The shared Zenodo source archive contains the 29 non-PDF entries of
 uploaded as separate files on their respective Zenodo records. Publication
 details and open review boundaries are recorded in
 [information-topology-renewal-v1-publication.json](../releases/candidates/information-topology-renewal-v1-publication.json).
+Information Topology Paper III was published separately on 2026-12-07 as Zenodo
+`10.5281/zenodo.24921416`, with its own PDF and source ZIP; see `RESEARCH_BOARD.md`.

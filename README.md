@@ -1,6 +1,6 @@
 # Hayami Mathematical Research
 
-Ten current papers in three research families (nine published Zenodo preprints plus Information Topology Paper III), with sources,
+Ten current papers in three research families (ten published Zenodo preprints), with sources,
 computation, formalization and historical evidence kept distinct. By Akari
 Hayami (Jian-Yu Huang).
 
@@ -34,7 +34,7 @@ archived byte-identical as historical precursors.
   ([Zenodo 10.5281/zenodo.24719021](https://doi.org/10.5281/zenodo.24719021) ·
   [ResearchGate](https://www.researchgate.net/publication/418623747) ·
   [PDF](papers/information-topology/renewal-v1/paper2_higher_degree_filling_spectra.pdf)).
-- **Paper III — Congruence-Tower Filling Growth, Spectral-Sequence Divisors, and Variable-Width Curved Spectra (50 pp., repository preprint; no Zenodo DOI yet):**
+- **Paper III — Congruence-Tower Filling Growth, Spectral-Sequence Divisors, and Variable-Width Curved Spectra (50 pp., Zenodo preprint [10.5281/zenodo.24921416](https://doi.org/10.5281/zenodo.24921416) · [ResearchGate](https://www.researchgate.net/publication/418903642), 2026-12-07):**
   DVR/Bockstein spectral-sequence dictionary and its comparison with the formal de Rham and Sullivan $A_{\mathrm{PL}}$ deformations
   (the identification with Farber's cut-open model is not established),
   congruence-cover non-$1$-formality ($8_{20}$, $X_6$) and all-degree Sullivan non-formality,
@@ -106,9 +106,8 @@ how to read their process records.
 
 ## Paper catalogue
 
-Nine of the ten current items below are published preprints on Zenodo;
-Information Topology Paper III is a compiled repository preprint with no Zenodo
-DOI asserted yet. The three
+All ten current items below are published preprints on Zenodo; Information
+Topology Paper III appeared on 2026-12-07 (version 1.0). The three
 earlier September 2026 Information Topology drafts (*Foundations*, *Arithmetic*,
 and *Minimal Response*) remain archived byte-identical in
 `papers/information-topology/` as historical precursors and are not counted as
@@ -122,7 +121,7 @@ additional papers in this count.
 | Inverse-Leibniz III | *General Spectral Floors from Marked Deformation Presentations* | [Paper](https://doi.org/10.5281/zenodo.22668633) | [v0.09](releases/current/paper-03-illustrated-v0.09/README.md) |
 | Information Topology I | *Twisted Filling on Graphs: Intrinsic Gauge Metrics, Rigidity, Deck Responses, and Mahler Averages* | [Paper](https://doi.org/10.5281/zenodo.24719014) | [Renewal v1 guide](papers/information-topology/renewal-v1/README.md) · [Lean map](companions/lean/information-topology/LEAN_COVERAGE.md) |
 | Information Topology II | *Higher-Degree Twisted Filling Spectra: Curved Characteristic Loci, Non-Formality Exponents, and Homotopy Invariance* | [Paper](https://doi.org/10.5281/zenodo.24719021) | [Renewal v1 guide](papers/information-topology/renewal-v1/README.md) · [Lean map](companions/lean/information-topology/LEAN_COVERAGE.md) |
-| Information Topology III | *Congruence-Tower Filling Growth, Spectral-Sequence Divisors, and Variable-Width Curved Spectra* | [PDF](papers/information-topology/paper3/paper3_congruence_anisotropic_filling.pdf) | [Paper III guide](papers/information-topology/paper3/README.md) · [Lean map](companions/lean/information-topology/LEAN_COVERAGE.md) |
+| Information Topology III | *Congruence-Tower Filling Growth, Spectral-Sequence Divisors, and Variable-Width Curved Spectra* | [Paper](https://doi.org/10.5281/zenodo.24921416) | [Paper III guide](papers/information-topology/paper3/README.md) · [Lean map](companions/lean/information-topology/LEAN_COVERAGE.md) |
 | Geometry: Ruled surface | *The Orthogonal-Circle Ruled Surface: A Boundary Atlas, Five Rank Singularities, and Conditional Fold-Signal Recurrence* | [v5 paper](https://zenodo.org/records/23073642) | [Guide](papers/legacy-geometry/orthogonal-circle-ruled-surface/README.md) |
 | Geometry: Stokes caustic | *Observation Discriminant and Spherical Fold Image of the Orthogonal-Circle Ruled Surface* | [v5 paper](https://doi.org/10.5281/zenodo.22728902) | [Guide](papers/legacy-geometry/stokes-caustic/README.md) |
 | Geometry: Bicomplex 1 | *Realization Limits of the Bicomplex Signal Surface: Analytic Rigidity, Smooth Flexibility and Observation Monodromy* | [Paper](https://doi.org/10.5281/zenodo.23103026) | [Guide](papers/legacy-geometry/bicomplex-signal-manifolds/README.md) |
