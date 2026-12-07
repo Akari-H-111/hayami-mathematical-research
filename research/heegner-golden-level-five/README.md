@@ -6,9 +6,8 @@
 **Agent entry point:** [HANDOVER.md](HANDOVER.md).
 **Navigation:** [Repository home](../../README.md) · [Research index](../README.md).
 
-**Archive status.** A public research archive on GitHub. It is outside the
-repository's ten-paper catalogue: no DOI, Zenodo record or `releases/` package
-exists, and no external human reading is recorded. The sentence "Local draft; no
+**Publication status.** The v0.2 preprint is available on [Zenodo](https://doi.org/10.5281/zenodo.23555522) and [ResearchGate](https://www.researchgate.net/publication/416539064).
+Both records identify the same work and list CC BY 4.0. This independent study sits outside the repository's ten-paper catalogue. No external human reading is recorded. The sentence "Local draft; no
 commit, upload, or publication" in the v0.2 packet records its state at
 completion and describes its sealed bytes; it is not the current repository
 state. Several packets under `studies/` carry similar completion-time lines (for
