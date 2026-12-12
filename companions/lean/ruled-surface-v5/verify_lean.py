@@ -22,10 +22,13 @@ def main():
         source = re.sub(r"--[^\n]*", "", source)
         if re.search(r"\b(sorry|sorryAx|admit|axiom|unsafe|native_decide)\b", source):
             raise SystemExit(f"FAIL proof boundary: {path.name}")
-        names.update(re.findall(r"(?m)^theorem\s+(\w+)", source))
+        names.update(re.findall(r"(?m)^(?:theorem|lemma)\s+(\w+)", source))
     declared = re.findall(r"#print axioms RuledV5\.(\w+)", (ROOT / "RuledV5/Audit.lean").read_text())
     if len(declared) != len(set(declared)) or set(declared) != names:
         raise SystemExit(f"FAIL audit inventory: missing {names-set(declared)}, extra {set(declared)-names}")
+    checked = re.findall(r"#check RuledV5\.(\w+)", (ROOT / "RuledV5/Status.lean").read_text())
+    if len(checked) != len(set(checked)) or set(checked) != names:
+        raise SystemExit(f"FAIL status inventory: missing {names-set(checked)}, extra {set(checked)-names}")
     logs = ROOT / ".lake/build/verification"
     logs.mkdir(parents=True, exist_ok=True)
     (logs / "build.txt").write_text(run("lake", "-q", "build", "RuledV5"))
@@ -41,7 +44,7 @@ def main():
     found.update(re.findall(r"'RuledV5\.(\w+)' does not depend on any axioms", output))
     if found != names:
         raise SystemExit(f"FAIL audit output: missing {names-found}, extra {found-names}")
-    print(f"PASS {len(names)} public named theorems; build/status/full axiom audit/proof-hole scan")
+    print(f"PASS {len(names)} public theorems and lemmas; build/status/full axiom audit/proof-hole scan")
 
 
 if __name__ == "__main__":

@@ -1,5 +1,14 @@
 # Bicomplex successors: partial formal coverage
 
+## Working extension of 12 December 2026
+
+The [operator and realization extension](../../../research/geometry-extensions/Operators.md) adds one explicit
+realization theorem, five results on smooth bumps and 21 operator theorems.
+The operator results assume the indicated trace and reference resolvents.
+The geometric estimates and the Weyl law have written proofs.
+
+## Earlier coverage
+
 > **Status (2026-10-16).** Partial coverage of 105 selected statements; build/status/full axiom audit/proof-hole scan PASS. The published 33-statement checkpoint is preserved below.
 
 2026-10-01. Lean `leanprover/lean4:v4.33.1`; Mathlib commit

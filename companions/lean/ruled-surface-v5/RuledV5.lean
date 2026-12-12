@@ -15,3 +15,7 @@ import RuledV5.Degree
 import RuledV5.DegreeApplication
 import RuledV5.SelfIntersection
 import RuledV5.DoubleNormalization
+import RuledV5.DoubleRegularity
+import RuledV5.ClosedFibers
+import RuledV5.DoubleArc
+import RuledV5.ArcAtlas

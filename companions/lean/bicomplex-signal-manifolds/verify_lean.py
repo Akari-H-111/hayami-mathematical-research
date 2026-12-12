@@ -26,6 +26,9 @@ def main():
     declared = re.findall(r"#print axioms Bicomplex\.(\w+)", (ROOT / "Bicomplex/Audit.lean").read_text())
     if len(declared) != len(set(declared)) or set(declared) != names:
         raise SystemExit(f"FAIL audit inventory: missing {names-set(declared)}, extra {set(declared)-names}")
+    checked = re.findall(r"#check Bicomplex\.(\w+)", (ROOT / "Bicomplex/Status.lean").read_text())
+    if len(checked) != len(set(checked)) or set(checked) != names:
+        raise SystemExit(f"FAIL status inventory: missing {names-set(checked)}, extra {set(checked)-names}")
     logs = ROOT / ".lake/build/verification"
     logs.mkdir(parents=True, exist_ok=True)
     (logs / "build.txt").write_text(run("lake", "-q", "build", "Bicomplex"))

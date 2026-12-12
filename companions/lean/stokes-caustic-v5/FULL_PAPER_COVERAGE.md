@@ -1,5 +1,13 @@
 # Stokes v5: manuscript-to-Lean coverage
 
+## Working extension of 12 December 2026
+
+The [quintic extension](../../../research/geometry-extensions/Quintic.md) adds ten Lean certificates for the
+critical traces and their derivatives. The marked versality theorem uses
+smooth division and flows in the written proof.
+
+## Earlier coverage
+
 2026-09-30. Authority: the unchanged ten-page final-v5 PDF, SHA-256
 `4e48c805c1550dbaee9171a56264bf4ff5275ef5ff5b64f9cd116803283c11c0`.
 The recovered TeX is content-aligned, not the lost original source.

@@ -31,6 +31,9 @@ def main():
     declared = re.findall(r"#print axioms StokesV5\.(\w+)", audit)
     if len(declared) != len(set(declared)) or set(declared) != names:
         raise SystemExit(f"FAIL audit coverage: missing {names - set(declared)}, extra {set(declared) - names}")
+    checked = re.findall(r"#check StokesV5\.(\w+)", (ROOT / "StokesV5/Status.lean").read_text())
+    if len(checked) != len(set(checked)) or set(checked) != names:
+        raise SystemExit(f"FAIL status inventory: missing {names-set(checked)}, extra {set(checked)-names}")
     run("lake", "-q", "build", "StokesV5")
     run("lake", "-q", "env", "lean", "StokesV5/Status.lean")
     output = run("lake", "-q", "env", "lean", "StokesV5/Audit.lean")

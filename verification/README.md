@@ -63,6 +63,13 @@ This checks historical PDF hashes and reconstructed finite/exact statements.
 Expected counterexamples and boundary-scope findings are preserved; a passing
 baseline does not validate every historical claim.
 
+## Geometry extensions of 12 December 2026
+
+Use [the current replay sequence](../research/geometry-extensions/README.md#replay)
+for the closed Ruled classification, the odd Stokes identities, and Bicomplex
+realization and operator statements. Run the three sibling projects in order.
+The versioned replays below describe earlier checkpoints.
+
 ## Bicomplex successors
 
 ```sh

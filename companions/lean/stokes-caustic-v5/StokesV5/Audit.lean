@@ -273,3 +273,13 @@ import StokesV5
 #print axioms StokesV5.exceptional_equivariant_charts
 #print axioms StokesV5.exceptional_hasFoldOfFoldNormalFormAt
 #print axioms StokesV5.quotient_hasWhitneyNormalFormAt
+#print axioms StokesV5.oddSecond_hasDerivAt_y
+#print axioms StokesV5.oddSecond_hasDerivAt_x
+#print axioms StokesV5.oddCritical_base_derivative
+#print axioms StokesV5.oddCritical_base_value
+#print axioms StokesV5.oddCritical_trace_generators
+#print axioms StokesV5.oddCritical_perturbed_value
+#print axioms StokesV5.oddCritical_ratio_identity
+#print axioms StokesV5.oddCritical_target_trace_factor
+#print axioms StokesV5.oddCritical_trace_jet
+#print axioms StokesV5.oddCritical_restricted_trace_jet

@@ -1,5 +1,14 @@
 # Ruled surface v5: full claimwise mathematical coverage
 
+## Working extension of 12 December 2026
+
+The [self-intersection extension](../../../research/geometry-extensions/README.md#ruled-surface) adds the closed-rectangle
+classification, the compact quotient and the regular arcs. It introduces
+62 theorems and makes three existing lemmas available across modules.
+The explicit analytic surface charts have a written proof.
+
+## Earlier coverage
+
 2026-10-01 (Asia/Taipei). The corrected illustrated article is
 `papers/legacy-geometry/orthogonal-circle-ruled-surface/revision_v5/working_fullproof/Orthogonal_Circle_Ruled_Surface_v5_fullproof_working.tex`.
 Its standalone companion is `Ruled_Surface_v5_Companion_v0_03.tex`.

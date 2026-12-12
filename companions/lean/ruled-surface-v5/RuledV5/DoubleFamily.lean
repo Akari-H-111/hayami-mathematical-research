@@ -29,7 +29,7 @@ private def familyYsq (v : ℝ) : ℝ :=
 private def familyZsq (v : ℝ) : ℝ :=
   8*v^2*(1+v)*(v^2+3)/((1-v)*doubleFamilyH v^2)
 
-private lemma family_bounds {v : ℝ} (hv0 : 0 ≤ v) (hv : v ≤ Real.sqrt 5-2) :
+lemma family_bounds {v : ℝ} (hv0 : 0 ≤ v) (hv : v ≤ Real.sqrt 5-2) :
     v < 1/4 ∧ 0 < 1-v ∧ 0 < doubleFamilyH v ∧ 0 ≤ 1-4*v-v^2 := by
   have hs := Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 5)
   have hs0 := Real.sqrt_nonneg (5:ℝ)
@@ -40,7 +40,7 @@ private lemma family_bounds {v : ℝ} (hv0 : 0 ≤ v) (hv : v ≤ Real.sqrt 5-2)
   · unfold doubleFamilyH; positivity
   · nlinarith [mul_nonneg hm hp]
 
-private lemma family_identities {v : ℝ} (h0 : doubleFamilyH v ≠ 0) (h1 : 1-v ≠ 0) :
+lemma family_identities {v : ℝ} (h0 : doubleFamilyH v ≠ 0) (h1 : 1-v ≠ 0) :
     doubleFamilyDelta v =
       16*(1+v)^3*(1+v^2)*(1-4*v-v^2)/((1-v)*doubleFamilyH v^2) ∧
     1-doubleFamilyX v+doubleFamilyY v = 4*v^2*(v^2+3)/((1-v)*doubleFamilyH v) ∧
@@ -94,7 +94,7 @@ private lemma root_bounds {x y L a : ℝ} (hx : 0 < x) (hy : 0 < y)
     have hp : 0 < (L-a)*(x-a-L) := mul_pos (by linarith) (by linarith)
     nlinarith
 
-private lemma family_root_bounds {v ε : ℝ} (hv0 : 0 ≤ v) (hv : v ≤ Real.sqrt 5-2)
+lemma family_root_bounds {v ε : ℝ} (hv0 : 0 ≤ v) (hv : v ≤ Real.sqrt 5-2)
     (he : ε=1 ∨ ε= -1) :
     0 < doubleFamilyA v ε ∧ doubleFamilyA v ε ≤ 1 ∧
       doubleFamilyL v ≤ doubleFamilyA v ε := by
