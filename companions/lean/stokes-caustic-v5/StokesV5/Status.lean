@@ -87,6 +87,7 @@ end StokesV5
 #check StokesV5.oddCritical_trace_generators
 #check StokesV5.oddCritical_perturbed_value
 #check StokesV5.oddCritical_ratio_identity
+#check StokesV5.oddPower_pivot
 #check StokesV5.oddCritical_target_trace_factor
 #check StokesV5.oddCritical_trace_jet
 #check StokesV5.oddCritical_restricted_trace_jet

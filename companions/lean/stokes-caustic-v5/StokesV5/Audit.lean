@@ -280,6 +280,7 @@ import StokesV5
 #print axioms StokesV5.oddCritical_trace_generators
 #print axioms StokesV5.oddCritical_perturbed_value
 #print axioms StokesV5.oddCritical_ratio_identity
+#print axioms StokesV5.oddPower_pivot
 #print axioms StokesV5.oddCritical_target_trace_factor
 #print axioms StokesV5.oddCritical_trace_jet
 #print axioms StokesV5.oddCritical_restricted_trace_jet

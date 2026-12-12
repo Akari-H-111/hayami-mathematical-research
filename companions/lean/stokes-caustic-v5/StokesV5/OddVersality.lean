@@ -1,4 +1,5 @@
 import Mathlib.Algebra.Polynomial.Coeff
+import Mathlib.Algebra.Ring.GeomSum
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.Deriv.Mul
@@ -64,6 +65,18 @@ theorem oddCritical_ratio_identity (y H Hx Hv : ℝ) :
       y ^ 3 * (-(1 / 4) * H - (1 / 2) * y ^ 2 * Hv + tSq * Hx) := by
   dsimp
   ring
+
+theorem oddPower_pivot {R : Type*} [CommRing R] (u y : R) (k : ℕ) :
+    let x := -2 * u
+    let m : R := 2 * k + 1
+    let h := x * y ^ 2 + y ^ 4 + y ^ (2 * k + 1)
+    let hy := 2 * x * y + 4 * y ^ 3 + m * y ^ (2 * k)
+    let Q := ∑ i ∈ Finset.range k, (y ^ 2) ^ i * u ^ (k - 1 - i)
+    16 * h = 8 * x * y ^ 2 + (4 * y + (4 - m) * Q) * hy +
+      4 * (4 - m) * u ^ k * y - (4 - m) * m * y ^ (2 * k) * Q := by
+  dsimp only
+  rw [pow_succ y (2 * k), pow_mul y 2 k]
+  linear_combination -4 * (4 - (2 * (k : R) + 1)) * y * geom_sum₂_mul (y ^ 2) u k
 
 open Polynomial
 
