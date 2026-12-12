@@ -61,12 +61,13 @@ theorem arc_embeddings :
   exact ⟨hc.isClosedEmbedding hi, hm.isClosedEmbedding fun s t h =>
     Subtype.ext (arc_mirror_injective (in_arc.mp s.property) (in_arc.mp t.property) h)⟩
 
+private lemma arc_unique_diff : UniqueDiffOn ℝ arcInterval :=
+  uniqueDiffOn_Icc (neg_lt_self (Real.sqrt_pos.mpr arc_c_pos))
+
 private lemma arc_nonzero {s : ℝ} (hs : s ∈ arcInterval)
     (ha : HasDerivWithinAt arcA 0 arcInterval s)
     (hu : HasDerivAt (fun x => (arcLabel x).2) 0 s) : False := by
-  have hp := Real.sqrt_pos.mpr arc_c_pos
-  have hd : UniqueDiffWithinAt ℝ arcInterval s := uniqueDiffOn_Icc (by linarith :
-    -Real.sqrt arcC < Real.sqrt arcC) s hs
+  have hd := arc_unique_diff s hs
   have hs' := in_arc.mp hs
   by_cases he : s = 0
   · subst s
@@ -133,6 +134,35 @@ theorem mirror_completed_regular {s : ℝ} (hs : s ∈ arcInterval)
       deriv arcEdgeQ s ≠ 0 := by
   have he : (arcLabel s).1 = Real.pi/2 := neg_injective hedge
   simpa [arcMirror,qChart,qSq] using arc_completed_regular hs he
+
+def IsRegularClosedArc (f : ℝ → ℝ × ℝ) : Prop :=
+  Topology.IsClosedEmbedding (fun s : arcInterval => f s) ∧
+  ContDiffOn ℝ ∞ f arcInterval ∧
+  ∀ s ∈ arcInterval, Function.Injective (fderivWithin ℝ f arcInterval s)
+
+private lemma regular_closed_arc {f : ℝ → ℝ × ℝ}
+    (he : Topology.IsClosedEmbedding (fun s : arcInterval => f s))
+    (hc : ∀ {s : ℝ}, s^2 ≤ arcC → ContDiffAt ℝ ∞ f s)
+    (hr : ∀ {s : ℝ}, s ∈ arcInterval →
+      ¬ (HasDerivAt (fun x => (f x).1) 0 s ∧ HasDerivAt (fun x => (f x).2) 0 s)) :
+    IsRegularClosedArc f := by
+  refine ⟨he, fun _ hs => (hc (in_arc.mp hs)).contDiffWithinAt, ?_⟩
+  intro s hs
+  have hd := (hc (in_arc.mp hs)).differentiableAt (by simp)
+  have hn : deriv f s ≠ 0 := by
+    intro h
+    have d := hd.hasFDerivAt
+    exact hr hs ⟨d.fst.hasDerivAt.congr_deriv (congrArg Prod.fst h),
+                 d.snd.hasDerivAt.congr_deriv (congrArg Prod.snd h)⟩
+  rw [fderivWithin_eq_fderiv (arc_unique_diff s hs) hd]
+  intro a b hab
+  simp only [fderiv_eq_smul_deriv] at hab
+  exact smul_left_injective ℝ hn hab
+
+theorem arc_regular_closed_embeddings :
+    IsRegularClosedArc arcLabel ∧ IsRegularClosedArc arcMirror :=
+  ⟨regular_closed_arc arc_embeddings.1 arc_label_smooth arc_angular_regular,
+   regular_closed_arc arc_embeddings.2 arc_mirror_smooth mirror_angular_regular⟩
 
 theorem arc_ordinary_fold :
     deriv (fun s => (doubleFamilyImage (arcV s)).1) 0 = 0 ∧

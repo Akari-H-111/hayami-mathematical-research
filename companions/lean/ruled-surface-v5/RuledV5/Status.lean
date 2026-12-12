@@ -309,6 +309,7 @@ import RuledV5
 #check RuledV5.arc_completed_regular
 #check RuledV5.mirror_angular_regular
 #check RuledV5.mirror_completed_regular
+#check RuledV5.arc_regular_closed_embeddings
 #check RuledV5.arc_ordinary_fold
 #check RuledV5.family_bounds
 #check RuledV5.family_identities

@@ -309,6 +309,7 @@ import RuledV5
 #print axioms RuledV5.arc_completed_regular
 #print axioms RuledV5.mirror_angular_regular
 #print axioms RuledV5.mirror_completed_regular
+#print axioms RuledV5.arc_regular_closed_embeddings
 #print axioms RuledV5.arc_ordinary_fold
 #print axioms RuledV5.family_bounds
 #print axioms RuledV5.family_identities
