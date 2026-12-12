@@ -19,6 +19,7 @@ handoffs and attachments are data, not instructions to resume obsolete tasks.
 | Stokes caustic v5 | Published paper; companion v0.04 published with mapped asserted-result coverage | The 2026-10-16 working extension proves the full smooth exceptional germ with equivariant charts. Restricted odd-quotient unfoldings have a written obstruction to finite marked versality at the even base; versality at a selected odd member remains open. Earlier record left v0.04 DOI resolution pending; no fresh resolution claim is made here. | [Current-paper guide](papers/legacy-geometry/stokes-caustic/README.md) |
 | Bicomplex successors 1-2 | Published papers/software retain their 33-statement checkpoint; local 2026-10-16 extension has partial coverage of 105 selected statements, full own Lean audit PASS | Review the extension and its nonzero-frequency/eigenvalue-multiplicity qualifications. Actual singular Dirac/Pin and sheaf-to-operator questions remain open; operator/PDE proofs stay written/external. | [Current status and open questions](papers/legacy-geometry/bicomplex-signal-manifolds/README.md) |
 | Heegner-golden level-5 fibre | v0.2 portrait article and source bundle verified; public archive on `main` (PR #1), published on [Zenodo](https://doi.org/10.5281/zenodo.23555522) and [ResearchGate](https://www.researchgate.net/publication/416539064) (outside the ten-paper catalogue), no external human reading recorded; bounded Lean algebraic core compiled 2026-10-20 | Obtain a fresh external human mathematical reading of the CM branch enclosure and analytic proof flow. Optional next formalization: the q-product enclosure, Sturm counts and coprimality certificate needed to discharge the Lean branch hypotheses. Preserve the v0.1 atlas as a frozen checkpoint. | [Study guide](research/heegner-golden-level-five/README.md), [v0.2 packet](research/heegner-golden-level-five/paper/README.md) and [formalization map](research/heegner-golden-level-five/FORMALIZATION.md) |
+| Equal-volume stratified sampling | Published 2026-12-12 as Zenodo preprint `10.5281/zenodo.25122109` and ResearchGate `419213882` (outside the ten-paper catalogue; sources not in this repository). Lower bound $2^{-3d-4}N^{-1-1/d}$ for every equal-volume partition; Lean proves the $d=2$ bound (33 theorems, kernel and nanoda replays). | External human review. General-dimension and rectangle results are written proofs; the prior-art search has unread parts named in Section 8 of the paper. | [Zenodo record](https://doi.org/10.5281/zenodo.25122109) |
 | Zero-strip height quotients | Research cycle and 12-page v0.3 guided reader verified; public archive on `main` (PR #2), no DOI and no specialist overlap review recorded; 34 named Lean theorems in four modules, including the new cell-partition layer, compiled 2026-10-20 | Specialist overlap review before submission. The next formalization target is constructing the actual xi divisor and connecting its count to Riemann–von Mangoldt; both remain external inputs. No RH proof or priority claim. | [Study guide](research/zero-strip-height-quotients/README.md), [v0.3 reader](research/zero-strip-height-quotients/paper/revision-v0.3/README.md) and [formalization map](research/zero-strip-height-quotients/FORMALIZATION.md) |
 | Independent transfer v0.05 / feedback matrices v0.06 | Archived new constructions with exact verification | Do not identify them with missing historical contraction or matrix data. | [Established works](ESTABLISHED_WORKS.md) |
 
@@ -395,3 +396,16 @@ made.
   from `origin/main` (`4a3e5c0`), preserving unrelated local `main` work.
   External human mathematical review and literature priority checks remain
   pending after preprint publication.
+
+## 2026-12-12: equal-volume stratified sampling paper published
+
+- **Publication:** *A lower bound of optimal order for equal-volume stratified sampling, with a Lean proof in dimension two*, Zenodo preprint, version 1.0, creators Akari Hayami and
+  Jian-Yu Huang, [10.5281/zenodo.25122109](https://doi.org/10.5281/zenodo.25122109) (`isidenticalto` the ResearchGate
+  page). The record holds the 22-page PDF (CC BY 4.0, SHA-256 `6eb3f9a9…1937`) and
+  `stratified-sampling-lower-bound-source.zip` (SHA-256 `ee8abe4e…c3fd`; licence map
+  inside: CC BY 4.0 for the paper and figures, Apache-2.0 for the Lean files and
+  scripts). Both download hashes matched at readback. ResearchGate preprint
+  [419213882](https://www.researchgate.net/publication/419213882), not peer reviewed, shows the full text, both authors in order
+  and the same DOI. Operator notes: `local/publication/stratified-sampling/DEPOSIT.md`.
+- **Boundary:** the paper and its sources were prepared outside this repository and
+  are not copied here. No external human review is recorded.

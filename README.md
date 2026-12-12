@@ -14,6 +14,9 @@ Hayami (Jian-Yu Huang).
 [Arithmetic and reconstruction notes](research/arithmetic-notes/README.md) ·
 [index](research/README.md)
 
+**Other published preprint (outside the ten-paper count):**
+[Equal-volume stratified sampling](https://doi.org/10.5281/zenodo.25122109) (Zenodo, December 2026)
+
 ## Latest: December 2026 Information Topology renewal (Papers I–III)
 
 Three flagship manuscripts supersede the three September 2026 Information Topology
@@ -103,6 +106,23 @@ The research directory includes two longer studies and a collection of short for
 
 See the [research index](research/README.md) for all independent constructions and
 how to read their process records.
+
+## Other published preprint
+
+*A lower bound of optimal order for equal-volume stratified sampling, with a Lean proof in dimension two* (22 pp., Zenodo preprint [10.5281/zenodo.25122109](https://doi.org/10.5281/zenodo.25122109) ·
+[ResearchGate](https://www.researchgate.net/publication/419213882), 2026-12-12). For every partition of $[0,1]^d$ into $N$ measurable
+cells of volume $1/N$, the stratified sample has expected squared $L_2$ discrepancy at least
+$2^{-3d-4}N^{-1-1/d}$, with the constant $1/512$ in dimension two. So jittered sampling has the
+optimal order among equal-volume stratified samples, which answers the order part of a problem of
+Kiderlen and Pausinger. The paper also gives the ratio bound $(16m-3)/(18m-3)$ and the limit $8/9$
+for rectangle partitions.
+
+- **Evidence and status:** Lean 4 with Mathlib proves the two-dimensional bound (33 theorems,
+  standard axioms only). Lean's kernel and the independent checker nanoda both replayed the proof.
+  The bound in general dimension and the rectangle results are written proofs. The Zenodo record
+  holds the PDF and a source archive (LaTeX, figure scripts in exact arithmetic, the Lean project);
+  the sources are not in this repository. Some prior-art sources were not fully read, as the paper's
+  Section 8 states. No external human review is recorded.
 
 ## Paper catalogue
 

@@ -20,6 +20,16 @@ record when using its formalization or reproducibility package. Concept and
 collection DOIs are not interchangeable with paper DOIs. See
 [CITATION.cff](CITATION.cff) for repository citation metadata.
 
+## Other published preprint
+
+- *A lower bound of optimal order for equal-volume stratified sampling, with a Lean proof in dimension two*, Zenodo preprint [`10.5281/zenodo.25122109`](https://doi.org/10.5281/zenodo.25122109) (version 1.0, 2026-12-12;
+  ResearchGate [`419213882`](https://www.researchgate.net/publication/419213882)). Outside the ten-paper catalogue; its sources are
+  not in this repository. The record holds the 22-page PDF (CC BY 4.0) and a source
+  archive (Apache-2.0 for the Lean files and scripts). Lean 4 with Mathlib proves the
+  two-dimensional bound (33 theorems), replayed by Lean's kernel and by nanoda; the
+  general-dimension bound and the rectangle theorems are written proofs. No external
+  human review is recorded.
+
 ## Historical and independent evidence
 
 The [research index](research/README.md) lists the independent studies and
