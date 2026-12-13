@@ -14,6 +14,7 @@ import Bicomplex.RomanJets
 import Bicomplex.RomanSymmetry
 import Bicomplex.BoundaryPlanes
 import Bicomplex.CapacityModel
+import Bicomplex.CrosscapShell
 import Bicomplex.OperatorExtension
 import Bicomplex.RealizationExtension
 import Bicomplex.SmoothCapacity

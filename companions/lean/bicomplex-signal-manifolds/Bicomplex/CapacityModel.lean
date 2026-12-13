@@ -54,6 +54,49 @@ theorem logarithmic_cutoff_energy_tends_to_zero :
 
 open Real
 
+/-- The positive-radius profile extended through the center by its inner value. -/
+def smoothLogCutoff (ε ρ : ℝ) : ℝ :=
+  if 0 < ρ then smoothTransition (logarithmicCutoff ε ρ) else 1
+
+theorem smooth_log_cutoff_agrees {ε ρ : ℝ} (hρ : 0 < ρ) :
+    smoothLogCutoff ε =ᶠ[𝓝 ρ] smoothTransition ∘ logarithmicCutoff ε := by
+  filter_upwards [Ioi_mem_nhds hρ] with x hx
+  exact if_pos (show 0 < x from hx)
+
+theorem smooth_log_cutoff_inner {ε ρ : ℝ} (he : 0 < ε) (he1 : ε < 1) (hi : ρ ≤ ε^2) :
+    smoothLogCutoff ε ρ = 1 := by
+  unfold smoothLogCutoff
+  split
+  · rename_i hp
+    apply smoothTransition.one_of_one_le
+    apply (one_le_div (log_pos ((one_lt_div he).mpr he1))).mpr
+    apply log_le_log (one_div_pos.mpr he)
+    rw [div_le_div_iff₀ he hp, one_mul, ← sq]
+    exact hi
+  · rfl
+
+theorem smooth_log_cutoff_outer {ε ρ : ℝ} (he : 0 < ε) (he1 : ε < 1) (ho : ε ≤ ρ) :
+    smoothLogCutoff ε ρ = 0 := by
+  have hp := he.trans_le ho
+  rw [smoothLogCutoff, if_pos hp]
+  exact smoothTransition.zero_of_nonpos (div_nonpos_of_nonpos_of_nonneg
+    (log_nonpos (div_pos he hp).le ((div_le_one hp).mpr ho))
+    (log_pos ((one_lt_div he).mpr he1)).le)
+
+theorem smooth_log_cutoff_contDiff {ε : ℝ} (he : 0 < ε) (he1 : ε < 1) :
+    ∀ k : ℕ, ContDiff ℝ k (smoothLogCutoff ε) := by
+  intro k
+  apply contDiff_iff_contDiffAt.mpr
+  intro ρ
+  by_cases hp : 0 < ρ
+  · apply ContDiffAt.congr_of_eventuallyEq _ (smooth_log_cutoff_agrees hp)
+    apply smoothTransition.contDiffAt.comp
+    exact ((contDiffAt_const.div contDiffAt_id hp.ne').log
+      (div_pos he hp).ne').div_const _
+  · apply (contDiffAt_const (c := (1 : ℝ))).congr_of_eventuallyEq
+    filter_upwards [Iio_mem_nhds ((not_lt.mp hp).trans_lt (sq_pos_of_pos he))] with x hx
+    exact smooth_log_cutoff_inner he he1 (le_of_lt hx)
+
 theorem smooth_model_energy_bound : ∃ C : ℝ, ∀ ε : ℝ, 0 < ε → ε < 1 →
     (∫ ρ in ε^2..ε, (deriv (smoothTransition ∘ logarithmicCutoff ε) ρ)^2 * (2*Real.pi*ρ)) ≤
       C * (2*Real.pi / log (1/ε)) := by

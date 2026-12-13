@@ -1,5 +1,6 @@
 import Bicomplex.Geometry
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 
 namespace Bicomplex
 noncomputable section
@@ -94,17 +95,68 @@ theorem crosscap_gram_defect (x y : ℝ) :
   unfold crosscapEnergy
   ring
 
+theorem crosscap_gram_bound (x y : ℝ) :
+    crosscapEnergy x y (2*y*(x^2+2*y^2)) (-(2*x*(1+y^2))) /
+      (4*(x^2*(1+y^2)+y^4)*(x^2+4*y^2+4*y^4)) ≤ 1 := by
+  apply div_le_one_of_le₀ _ (by positivity)
+  apply sub_nonneg.mp
+  rw [crosscap_gram_defect]
+  positivity
+
 theorem crosscap_radial_defect (x y : ℝ) :
     (x^2+y^4)*(x^2+4*y^2+4*y^4) - crosscapEnergy x y (2*y^3) (-x) = 9*x^2*y^4 := by
   unfold crosscapEnergy
   ring
 
+-- Off the origin, the identification with |∇ρ|² for ρ = √(x²+y⁴) is by hand:
+-- no inverse metric or gradient is defined here. At zero, division by zero gives 0.
 theorem crosscap_radial_bound (x y : ℝ) :
     crosscapEnergy x y (2*y^3) (-x) / ((x^2+y^4)*(x^2+4*y^2+4*y^4)) ≤ 1 := by
   apply div_le_one_of_le₀ _ (by positivity)
   apply sub_nonneg.mp
   rw [crosscap_radial_defect]
   positivity
+
+open MeasureTheory
+
+def crosscapRadius (p : ℝ × ℝ) : ℝ := Real.sqrt (p.1^2 + p.2^4)
+
+def crosscapAreaDensity (p : ℝ × ℝ) : ℝ := Real.sqrt (p.1^2 + 4*p.2^2 + 4*p.2^4)
+
+theorem crosscap_sublevel_area_bound {r : ℝ} (hr : 0 ≤ r) (hr1 : r ≤ 1) :
+    (∫⁻ p in {p | crosscapRadius p ≤ r}, ENNReal.ofReal (crosscapAreaDensity p)) ≤
+      ENNReal.ofReal (12*r^2) := by
+  let ball := {p | crosscapRadius p ≤ r}
+  let box := Set.Icc (-r) r ×ˢ Set.Icc (-Real.sqrt r) (Real.sqrt r)
+  have h : ∀ p ∈ ball, p ∈ box ∧ crosscapAreaDensity p ≤ 3*Real.sqrt r := by
+    rintro ⟨x,y⟩ hp
+    change Real.sqrt (x^2+y^4) ≤ r at hp
+    have hs := (Real.sqrt_le_iff.mp hp).2
+    have hx : |x| ≤ r := by
+      rw [← Real.sqrt_sq_eq_abs]
+      exact Real.sqrt_le_iff.mpr ⟨hr, by nlinarith [sq_nonneg (y^2)]⟩
+    have hy : y^2 ≤ r := by
+      nlinarith [sq_nonneg x, sq_nonneg (y^2-r)]
+    refine ⟨⟨abs_le.mp hx, abs_le.mp ?_⟩, ?_⟩
+    · exact Real.le_sqrt_of_sq_le (by rw [sq_abs]; exact hy)
+    · change Real.sqrt (x^2+4*y^2+4*y^4) ≤ 3*Real.sqrt r
+      refine Real.sqrt_le_iff.mpr ⟨by positivity, ?_⟩
+      rw [mul_pow, Real.sq_sqrt hr]
+      nlinarith [sq_nonneg x]
+  calc
+    _ ≤ ∫⁻ _ in ball, ENNReal.ofReal (3*Real.sqrt r) :=
+      setLIntegral_mono measurable_const fun p hp => ENNReal.ofReal_le_ofReal (h p hp).2
+    _ ≤ ∫⁻ _ in box, ENNReal.ofReal (3*Real.sqrt r) :=
+      lintegral_mono_set fun p hp => (h p hp).1
+    _ = _ := by
+      unfold box
+      rw [setLIntegral_const, Measure.volume_eq_prod, Measure.prod_prod,
+        Real.volume_Icc, Real.volume_Icc, sub_neg_eq_add, sub_neg_eq_add,
+        ← ENNReal.ofReal_mul (by positivity), ← ENNReal.ofReal_mul (by positivity)]
+      congr 1
+      calc
+        _ = 12*r*(Real.sqrt r)^2 := by ring
+        _ = _ := by rw [Real.sq_sqrt hr]; ring
 
 end
 end Bicomplex
