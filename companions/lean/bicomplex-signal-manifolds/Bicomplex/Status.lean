@@ -97,6 +97,8 @@ import Bicomplex
 #check Bicomplex.logarithmic_cutoff_derivative
 #check Bicomplex.logarithmic_cutoff_energy
 #check Bicomplex.logarithmic_cutoff_energy_tends_to_zero
+#check Bicomplex.smooth_model_energy_bound
+#check Bicomplex.smooth_model_energy_tends_to_zero
 
 -- 2026-10-16: DensityReadouts.
 #check Bicomplex.rank_one_density_phase_invariant
@@ -154,3 +156,6 @@ import Bicomplex
 #check Bicomplex.quadrature_readout
 #check Bicomplex.pure_state_bloch_norm
 #check Bicomplex.actual_crosscap_energy_upper
+#check Bicomplex.crosscap_gram_defect
+#check Bicomplex.crosscap_radial_defect
+#check Bicomplex.crosscap_radial_bound

@@ -88,5 +88,23 @@ theorem actual_crosscap_energy_upper (x y ξ η : ℝ) (hy : y^2 ≤ 1/2) :
   dsimp [crosscapEnergy]
   nlinarith
 
+theorem crosscap_gram_defect (x y : ℝ) :
+    4*(x^2*(1+y^2)+y^4)*(x^2+4*y^2+4*y^4) -
+      crosscapEnergy x y (2*y*(x^2+2*y^2)) (-(2*x*(1+y^2))) = 4*x^2*y^4 := by
+  unfold crosscapEnergy
+  ring
+
+theorem crosscap_radial_defect (x y : ℝ) :
+    (x^2+y^4)*(x^2+4*y^2+4*y^4) - crosscapEnergy x y (2*y^3) (-x) = 9*x^2*y^4 := by
+  unfold crosscapEnergy
+  ring
+
+theorem crosscap_radial_bound (x y : ℝ) :
+    crosscapEnergy x y (2*y^3) (-x) / ((x^2+y^4)*(x^2+4*y^2+4*y^4)) ≤ 1 := by
+  apply div_le_one_of_le₀ _ (by positivity)
+  apply sub_nonneg.mp
+  rw [crosscap_radial_defect]
+  positivity
+
 end
 end Bicomplex

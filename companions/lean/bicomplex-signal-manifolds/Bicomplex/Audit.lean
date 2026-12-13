@@ -33,6 +33,9 @@ import Bicomplex
 #print axioms Bicomplex.pure_state_bloch_norm
 #print axioms Bicomplex.actual_crosscap_energy_lower
 #print axioms Bicomplex.actual_crosscap_energy_upper
+#print axioms Bicomplex.crosscap_gram_defect
+#print axioms Bicomplex.crosscap_radial_defect
+#print axioms Bicomplex.crosscap_radial_bound
 
 -- 2026-10-16: RealizationLimits.
 #print axioms Bicomplex.norm_sq_derivative_at_zero
@@ -123,6 +126,8 @@ import Bicomplex
 #print axioms Bicomplex.logarithmic_cutoff_derivative
 #print axioms Bicomplex.logarithmic_cutoff_energy
 #print axioms Bicomplex.logarithmic_cutoff_energy_tends_to_zero
+#print axioms Bicomplex.smooth_model_energy_bound
+#print axioms Bicomplex.smooth_model_energy_tends_to_zero
 
 -- 2026-10-16: DensityReadouts.
 #print axioms Bicomplex.rank_one_density_phase_invariant
