@@ -9,7 +9,7 @@ See [OperatorExtension.lean](../../companions/lean/bicomplex-signal-manifolds/Bi
 - The reference operator has a normed domain `D` and a Hilbert space `H`. Inclusion, action and trace are continuous complex-linear maps. The inclusion is injective and the action is symmetric.
 - The trace onto `K` is surjective. Its kernel is dense under inclusion into `H`. For the paper, `D` is the graph-norm domain of the Friedrichs operator, `H` is the metric `L²` space, and `K = ℂᵏ`.
 - Every reference resolvent used in a statement supplies a bounded inverse between `H` and `D` for the indicated shift. The anchor is real. The Dirichlet kernel and buckling results use the inverse at zero.
-- Defect surjectivity, the resolvent criterion and compactness use finite-dimensional `K`. Compactness also assumes the reference resolvent is compact on `H`.
+- `pointTrace_defect_eq_range`, `pointTrace_adjoint_coordinates` and `pointTrace_buckling_eigenspace_eq_map` no longer assume finite-dimensional `K`. The resolvent criterion, compactness and buckling multiplicity still use finite-dimensional `K`. Compactness also assumes the reference resolvent is compact on `H`.
 
 ## Findings
 
@@ -40,4 +40,4 @@ written proof.
 - OPEN IN LEAN. Construct the Friedrichs operator for the Whitney metric and establish the compact embedding, point traces, trace surjectivity and density of the restricted domain.
 - OPEN IN LEAN. Prove the Green asymptotic and construct the regular-part matrix `B_η`. In the paper's geometric boundary condition `b=Ca`, the Lean input is `Θ=C−B_η`. The formula then uses `Θ−M_z=C−B_η−M_z` and `τR_z=G_{z̄}^*`.
 - OPEN IN LEAN. Prove the self-adjoint classification of all extensions, the Krein–von Neumann extremal characterization, and the counting bound. The zero-anchor results use the domain and action that the paper obtains from the abstract Krein–von Neumann theorem.
-- OPEN IN LEAN. For the free outer boundary, formalize the infinite-dimensional defect space, the reduced compact resolvent, and the buckling correspondence on that domain. The checked buckling statements target the fixed-boundary point restriction.
+- OPEN IN LEAN. For the free outer boundary, formalize the reduced compact resolvent and the buckling correspondence on that domain. For the point-trace reference setting, the infinite-dimensional defect range, adjoint coordinates and buckling eigenspace are proved by `pointTrace_defect_eq_range`, `pointTrace_adjoint_coordinates` and `pointTrace_buckling_eigenspace_eq_map`. The checked buckling statements target the fixed-boundary point restriction.
