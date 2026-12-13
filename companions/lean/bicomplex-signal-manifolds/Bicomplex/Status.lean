@@ -166,3 +166,12 @@ import Bicomplex
 #check Bicomplex.crosscap_gram_bound
 #check Bicomplex.crosscap_sublevel_area_bound
 #check Bicomplex.crosscap_smooth_shell_energy_bound
+#check Bicomplex.smooth_log_cutoff_deriv_off_band
+#check Bicomplex.crosscap_radial_energy_off_band
+#check Bicomplex.crosscap_radial_energy_eq_band
+#check Bicomplex.crosscap_cutoff_contDiff
+#check Bicomplex.crosscap_cutoff_compact
+#check Bicomplex.crosscap_cutoff_near_origin
+#check Bicomplex.crosscap_cutoff_mass_bound
+#check Bicomplex.crosscap_dyadic_energy_bound
+#check Bicomplex.crosscap_dyadic_energy_tendsto_zero

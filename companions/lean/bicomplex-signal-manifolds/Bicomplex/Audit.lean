@@ -39,6 +39,15 @@ import Bicomplex
 #print axioms Bicomplex.crosscap_gram_bound
 #print axioms Bicomplex.crosscap_sublevel_area_bound
 #print axioms Bicomplex.crosscap_smooth_shell_energy_bound
+#print axioms Bicomplex.smooth_log_cutoff_deriv_off_band
+#print axioms Bicomplex.crosscap_radial_energy_off_band
+#print axioms Bicomplex.crosscap_radial_energy_eq_band
+#print axioms Bicomplex.crosscap_cutoff_contDiff
+#print axioms Bicomplex.crosscap_cutoff_compact
+#print axioms Bicomplex.crosscap_cutoff_near_origin
+#print axioms Bicomplex.crosscap_cutoff_mass_bound
+#print axioms Bicomplex.crosscap_dyadic_energy_bound
+#print axioms Bicomplex.crosscap_dyadic_energy_tendsto_zero
 
 -- 2026-10-16: RealizationLimits.
 #print axioms Bicomplex.norm_sq_derivative_at_zero
