@@ -104,13 +104,33 @@ private theorem adjointPair_unique {x y y' : H} (h : pointTraceAdjointPair A x y
   intro u
   rw [inner_sub_right, ← h u, ← h' u, sub_self]
 
-theorem pointTrace_defect_eq_range [FiniteDimensional ℂ K] {z : ℂ}
+private theorem adjoint_closed_range_of_surjective (T : H →L[ℂ] K)
+    (hs : Function.Surjective T) : IsClosed (T.adjoint.range : Set H) := by
+  obtain ⟨S, _⟩ := T.exists_nonlinearRightInverse_of_surjective (T.range_eq_top_of_surjective hs)
+  suffices AntilipschitzWith S.nnnorm T.adjoint from
+    this.isClosed_range T.adjoint.uniformContinuous
+  apply T.adjoint.antilipschitz_of_bound
+  intro y
+  by_cases hy : y = 0
+  · simp [hy]
+  apply le_of_mul_le_mul_left _ (norm_pos_iff.mpr hy)
+  calc
+    ‖y‖ * ‖y‖ = ‖⟪y, y⟫_ℂ‖ := by
+      rw [inner_self_eq_norm_sq_to_K, norm_pow]
+      simp [pow_two]
+    _ = ‖⟪S y, T.adjoint y⟫_ℂ‖ := by rw [adjoint_inner_right, S.right_inv]
+    _ ≤ ‖S y‖ * ‖T.adjoint y‖ := norm_inner_le_norm _ _
+    _ ≤ S.nnnorm * ‖y‖ * ‖T.adjoint y‖ :=
+      mul_le_mul_of_nonneg_right (S.bound y) (norm_nonneg _)
+    _ = ‖y‖ * (S.nnnorm * ‖T.adjoint y‖) := by rw [mul_assoc, mul_left_comm]
+
+theorem pointTrace_defect_eq_range {z : ℂ}
     (Rbar : PointTraceResolvent A (conj z)) (x : H) :
     pointTraceAdjointPair A x (z • x) ↔ x ∈ (pointTraceGreen A Rbar).range := by
   constructor
   · intro hx
     have hc : IsClosed ((pointTraceGreen A Rbar).range : Set H) :=
-      (pointTraceGreen A Rbar).range.closed_of_finiteDimensional
+      adjoint_closed_range_of_surjective _ (trace_comp_surjective A Rbar)
     have he : (pointTraceComposed A Rbar).kerᗮ = (pointTraceGreen A Rbar).range := by
       rw [ContinuousLinearMap.orthogonal_ker, ← pointTraceGreen, hc.submodule_topologicalClosure_eq]
     rw [← he, Submodule.mem_orthogonal]
@@ -166,7 +186,7 @@ theorem pointTrace_embed_injective (Rη : PointTraceResolvent A (η : ℂ)) :
     simpa [pointTraceEmbed, hu] using hp
   exact Prod.ext hu hk
 
-theorem pointTrace_adjoint_coordinates [FiniteDimensional ℂ K]
+theorem pointTrace_adjoint_coordinates
     (Rη : PointTraceResolvent A (η : ℂ)) (x y : H) :
     pointTraceAdjointPair A x y ↔
       ∃! p : D × K, pointTraceEmbed A Rη p = x ∧ pointTraceAction A Rη p = y := by
@@ -475,7 +495,7 @@ def pointTraceBucklingSpace (μ : ℂ) : Submodule ℂ D where
     refine ⟨by simp [hu], fun v => ?_⟩
     simp [inner_smul_right, hu' v, mul_left_comm]
 
-theorem pointTrace_buckling_eigenspace_eq_map [FiniteDimensional ℂ K]
+theorem pointTrace_buckling_eigenspace_eq_map
     (R₀ : PointTraceResolvent A 0) {μ : ℂ} (hμ : μ ≠ 0) :
     pointTraceEigenspace A (η := 0) R₀ 0 μ =
       (pointTraceBucklingSpace A μ).map (μ⁻¹ • A.action.toLinearMap) := by
