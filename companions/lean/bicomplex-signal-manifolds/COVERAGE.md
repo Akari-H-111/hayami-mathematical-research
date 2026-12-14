@@ -7,9 +7,52 @@ realization theorem, five results on smooth bumps and 21 operator theorems.
 The operator results assume the indicated trace and reference resolvents.
 The geometric estimates and the Weyl law have written proofs.
 
+## Working extension of 13 and 14 December 2026
+
+Batches 3 to 7 add 40 public named theorems about the standard Whitney
+cross-cap, the map (x,y) -> (x, xy, y^2). Together with the 27 theorems of
+12 December, the project now has **172 public named theorems**
+(105 + 27 + 5 + 35). Local commit e790e1b; not pushed.
+
+**Scope of every result in this section: formal proof (standard coordinates).**
+Each statement is about the standard cross-cap in its source coordinates on
+R x R. The test functions are C-infinity functions of those coordinates. No
+result says that a general Whitney germ behaves in the same way.
+
+Batch 7 (five results): zero capacity of the standard cross-cap at its pinch point.
+
+| Theorem | What Lean proves | Limits |
+|---|---|---|
+| `crosscap_dyadic_cost_tendsto_zero` | For the dyadic cutoffs with epsilon = (1/2)^N, the capacity cost `crosscapCost` tends to 0 as N grows. The cost is the actual pullback energy plus the mass term. | Formal proof (standard coordinates). |
+| `crosscap_capacity_eq_zero_of_support` | If the supports of these cutoffs eventually lie in U, then `crosscapCapacity U = 0`. | Formal proof (standard coordinates). |
+| `crosscap_capacity_univ_eq_zero` | `crosscapCapacity Set.univ = 0`. | Formal proof (standard coordinates). |
+| `crosscap_dyadic_tsupport_subset` | For every neighborhood U of 0 in R x R, the supports of the dyadic cutoffs eventually lie in U. | Formal proof (standard coordinates). |
+| `crosscap_capacity_eq_zero` | For every neighborhood U of 0 in R x R, `crosscapCapacity U = 0`. | Formal proof (standard coordinates). Capacity is the infimum of `crosscapCost` over `crosscapTest U`: C-infinity, compactly supported, support in U, equal to 1 near 0. |
+
+Batches 3 to 6 (35 results) are the supporting steps. They are also formal
+proofs in standard coordinates.
+
+| Group | Theorems | What they give |
+|---|---|---|
+| Smooth model cutoff (batch 3) | `smooth_model_energy_bound`, `smooth_model_energy_tends_to_zero` | The smoothed scalar planar model has energy at most C * 2*pi/log(1/epsilon), which tends to 0. This is the scalar model, not the Whitney surface. |
+| Metric defects (batch 3) | `crosscap_gram_defect`, `crosscap_radial_defect`, `crosscap_radial_bound` | Exact polynomial identities. They give the pointwise bound: the ratio of `crosscapEnergy` to (x^2+y^4)(x^2+4y^2+4y^4) is at most 1. At the origin the bound holds only because Lean divides by 0. |
+| Smooth cutoff (batches 4 to 6) | `smooth_log_cutoff_agrees`, `smooth_log_cutoff_inner`, `smooth_log_cutoff_outer`, `smooth_log_cutoff_contDiff`, `smooth_log_cutoff_deriv_off_band` | `smoothLogCutoff` is C-infinity, equals 1 for rho <= epsilon^2, equals 0 for rho >= epsilon, and has zero derivative off the band. |
+| Area and shell bounds (batches 4 to 6) | `crosscap_gram_bound`, `crosscap_sublevel_area_bound`, `crosscap_smooth_shell_energy_bound`, `crosscap_radial_energy_off_band`, `crosscap_radial_energy_eq_band`, `crosscap_cutoff_mass_bound` | Area of a sublevel set is at most 12 r^2. Radial energy lives on the band. The mass term is at most 12 epsilon^2. |
+| Cutoff as a test function (batches 4 to 6) | `crosscap_cutoff_contDiff`, `crosscap_cutoff_compact`, `crosscap_cutoff_near_origin` | The composed cutoff is C-infinity, compactly supported and equal to 1 near 0. |
+| Dyadic energy (batches 4 to 6) | `crosscap_dyadic_energy_bound`, `crosscap_dyadic_energy_tendsto_zero` | Radial energy of the dyadic cutoffs is at most C/N, hence tends to 0. |
+| Actual metric transfer (batches 4 to 6) | `crosscap_tangent_deriv`, `crosscap_gram_det`, `crosscap_det_pos`, `crosscap_adjugate_pairing`, `crosscap_adjugate_sq`, `crosscap_gradient_pairing`, `crosscap_metric_density`, `crosscap_radius_hasFDerivAt`, `crosscap_radius_fderiv_apply`, `crosscap_cutoff_fderiv_apply`, `crosscap_differential_pairing`, `crosscap_cutoff_pullback_density`, `crosscap_cutoff_pullback_integral`, `crosscap_dyadic_pullback_tendsto_zero` | The pullback energy computed from the actual map equals the radial energy density away from the origin. Hence it tends to 0 along the dyadic cutoffs. The Lean statements use `fderiv`; a separate gradient object is not defined in Lean. |
+
+Status of the related claims after this extension:
+
+| Claim | Status |
+|---|---|
+| Zero capacity of the standard cross-cap at its pinch point, in source coordinates, for test functions that are C-infinity in those coordinates | **Formal proof (standard coordinates)** |
+| The same for a general Whitney germ | **Open** |
+| Density of the punctured-domain form core | **Open** |
+
 ## Earlier coverage
 
-> **Status (2026-10-16).** Partial coverage of 105 selected statements; build/status/full axiom audit/proof-hole scan PASS. The published 33-statement checkpoint is preserved below.
+> **Status (2026-10-16; current count 172 as of 2026-12-14, see above).** At that date: partial coverage of 105 selected statements; build/status/full axiom audit/proof-hole scan PASS. The published 33-statement checkpoint is preserved below.
 
 2026-10-01. Lean `leanprover/lean4:v4.33.1`; Mathlib commit
 `0df444a360eaa60ab8c11dca51a86af692955474`, inherited through unchanged
@@ -63,7 +106,7 @@ v13 working correction, not recovered final-v12 TeX.
 
 ## Extension of written results, 2026-10-16
 
-This working tree has **partial coverage of 105 selected statements**: the
+At 2026-10-16 this working tree had **partial coverage of 105 selected statements**: the
 33 preserved statements plus the 72 rows below. The complete build, status,
 axiom audit and proof-hole scan passed. The published software 1.0 and paper 1,
 Appendix D, still describe their immutable 33-statement checkpoint. No paper,
@@ -164,7 +207,7 @@ uses Mathlib's identity theorem. The allowed logical axioms remain `propext`,
 | `friedrichs_plane_dimension` | On C^k direct-sum C^k with the standard Hermitian pairing, the plane ell=0 has complex dimension k, including k=0. | Paper 2 `cor:scale`; combined with isotropy and maximality, this is the Lagrangian statement. |
 | `logarithmic_cutoff_derivative` | For epsilon and rho positive, the actual logarithmic annular cutoff has derivative -1/(rho*log(1/epsilon)). | Paper 2 `prop:capacity`, scalar model only. |
 | `logarithmic_cutoff_energy` | For 0<epsilon<1, the actual derivative-squared radial energy integral from epsilon^2 to epsilon equals 2*pi/log(1/epsilon). | Paper 2 `prop:capacity`, model energy identity, not zero capacity. |
-| `logarithmic_cutoff_energy_tends_to_zero` | The explicit model energy tends to zero as epsilon approaches zero from above. | Paper 2 `prop:capacity`; smoothing, actual-metric transfer and form-core density stay written. |
+| `logarithmic_cutoff_energy_tends_to_zero` | The explicit model energy tends to zero as epsilon approaches zero from above. | Paper 2 `prop:capacity`. Smoothing and actual-metric transfer for the standard cross-cap in source coordinates are now formal proofs (see 13 and 14 December above). For general Whitney germs they stay open; form-core density on the punctured domain stays open. |
 
 ### Verification of this extension
 
@@ -173,6 +216,14 @@ From `companions/lean/bicomplex-signal-manifolds/`:
 ```text
 python3 -B verify_lean.py
 PASS 105 public named theorems; build/status/full axiom audit/proof-hole scan
+```
+
+This block is the 2026-10-16 receipt. The current check was run on 2026-12-14
+at local commit e790e1b with a clean working tree:
+
+```text
+python3 -B verify_lean.py
+PASS 172 public named theorems; build/status/full axiom audit/proof-hole scan
 ```
 
 The baseline passed with 33 public named theorems before the extension. All
@@ -229,8 +280,10 @@ promoting the following written/external or open claims to Lean coverage.
 2. The scalar PDE/operator, sheaf, topology and Whitney recognition arguments
    remain written/external. In particular, existence and analytic invariance of
    the actual Green matrix B_eta, the self-adjoint-domain/boundary-plane
-   correspondence, smoothing and actual-metric transfer of the cutoff, and
-   zero capacity itself have no certificate here.
+   correspondence and the zero capacity of a general Whitney germ have no
+   certificate here. Smoothing, actual-metric transfer and zero capacity for
+   the standard cross-cap in source coordinates are formal proofs (13 and 14
+   December 2026). Density of the punctured-domain form core is open.
 3. Paper 1 `thm:rigidity` (2), its interior compactness/continuity argument,
    smooth readout construction, intrinsic circle/arc atlas formulation,
    Hermitian-to-Bloch reduction and the sine-modulus simplification of the
@@ -248,7 +301,7 @@ From this project: `python3 -B verify_lean.py`. It checks all public named
 theorems, rejects proof holes/custom axioms/unsafe/native_decide, builds,
 checks status, and parses every axiom audit entry. Only `propext`,
 `Classical.choice`, `Quot.sound` are allowed. Dependencies are audited
-separately using each unchanged project's `verify_lean.py`; current own 105,
+separately using each unchanged project's `verify_lean.py`; current own 172,
 Ruled 224 and Stokes 258 inventories must not be added into a whole-paper count.
 
 The 2026-10-01 working-tree complete replay passed, including isolated rebuild

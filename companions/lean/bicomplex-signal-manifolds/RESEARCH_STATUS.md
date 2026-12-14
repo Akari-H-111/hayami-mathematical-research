@@ -1,5 +1,17 @@
 # Bicomplex research status
 
+## Update of 14 December 2026
+
+Local commit e790e1b (not pushed). `python3 -B verify_lean.py` prints
+`PASS 172 public named theorems; build/status/full axiom audit/proof-hole scan`.
+Batches 3 to 7 add 40 theorems about the standard Whitney cross-cap.
+The new results are **formal proofs (standard coordinates)**: zero capacity of
+the standard cross-cap at its pinch point, in source coordinates, for test
+functions that are C-infinity there. They do not say that a general Whitney germ
+has zero capacity. General Whitney germs and density of the punctured-domain
+form core are **open**. `COVERAGE.md` lists every theorem.
+The older sections below keep their historical counts.
+
 ## Selected written-result extension, 2026-10-16
 
 Working-tree scope: **partial coverage of 105 selected statements**, adding 72
@@ -31,8 +43,10 @@ matrix spectral blocks, the actual Hermitian boundary-plane shear argument,
 and the logarithmic cutoff model energy integral/limit. Spectral block
 dimensions 1,2,3 remain valid when eigenvalues coincide; exact eigenspace
 multiplicities then merge. B_eta's analytic construction/invariance, operator
-extensions, Whitney recognition, smoothing and zero capacity stay written or
-external. Neither paper is Lean-formalized.
+extensions and Whitney recognition stay written or external. At this
+2026-10-16 checkpoint smoothing and zero capacity were also written; for the
+standard cross-cap in source coordinates they are now formal proofs (see the
+update of 14 December 2026). Neither paper is Lean-formalized.
 
 The published software 1.0 and paper 1 Appendix D retain their 33-statement
 checkpoint. Papers, PDFs, releases, receipts, manifests, sibling companions and
