@@ -17,6 +17,9 @@ import Bicomplex.CapacityModel
 import Bicomplex.CrosscapShell
 import Bicomplex.CrosscapCutoff
 import Bicomplex.CrosscapDyadic
+import Bicomplex.CrosscapMetric
+import Bicomplex.CrosscapDerivative
+import Bicomplex.CrosscapMetricBridge
 import Bicomplex.OperatorExtension
 import Bicomplex.RealizationExtension
 import Bicomplex.SmoothCapacity

@@ -48,6 +48,20 @@ import Bicomplex
 #print axioms Bicomplex.crosscap_cutoff_mass_bound
 #print axioms Bicomplex.crosscap_dyadic_energy_bound
 #print axioms Bicomplex.crosscap_dyadic_energy_tendsto_zero
+#print axioms Bicomplex.crosscap_tangent_deriv
+#print axioms Bicomplex.crosscap_gram_det
+#print axioms Bicomplex.crosscap_det_pos
+#print axioms Bicomplex.crosscap_adjugate_pairing
+#print axioms Bicomplex.crosscap_adjugate_sq
+#print axioms Bicomplex.crosscap_gradient_pairing
+#print axioms Bicomplex.crosscap_metric_density
+#print axioms Bicomplex.crosscap_radius_hasFDerivAt
+#print axioms Bicomplex.crosscap_radius_fderiv_apply
+#print axioms Bicomplex.crosscap_cutoff_fderiv_apply
+#print axioms Bicomplex.crosscap_differential_pairing
+#print axioms Bicomplex.crosscap_cutoff_pullback_density
+#print axioms Bicomplex.crosscap_cutoff_pullback_integral
+#print axioms Bicomplex.crosscap_dyadic_pullback_tendsto_zero
 
 -- 2026-10-16: RealizationLimits.
 #print axioms Bicomplex.norm_sq_derivative_at_zero

@@ -175,3 +175,17 @@ import Bicomplex
 #check Bicomplex.crosscap_cutoff_mass_bound
 #check Bicomplex.crosscap_dyadic_energy_bound
 #check Bicomplex.crosscap_dyadic_energy_tendsto_zero
+#check Bicomplex.crosscap_tangent_deriv
+#check Bicomplex.crosscap_gram_det
+#check Bicomplex.crosscap_det_pos
+#check Bicomplex.crosscap_adjugate_pairing
+#check Bicomplex.crosscap_adjugate_sq
+#check Bicomplex.crosscap_gradient_pairing
+#check Bicomplex.crosscap_metric_density
+#check Bicomplex.crosscap_radius_hasFDerivAt
+#check Bicomplex.crosscap_radius_fderiv_apply
+#check Bicomplex.crosscap_cutoff_fderiv_apply
+#check Bicomplex.crosscap_differential_pairing
+#check Bicomplex.crosscap_cutoff_pullback_density
+#check Bicomplex.crosscap_cutoff_pullback_integral
+#check Bicomplex.crosscap_dyadic_pullback_tendsto_zero
