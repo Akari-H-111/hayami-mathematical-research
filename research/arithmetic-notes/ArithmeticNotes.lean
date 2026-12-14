@@ -1,5 +1,6 @@
 import ArithmeticNotes.Bilinear
 import ArithmeticNotes.BilinearReconstruction
+import ArithmeticNotes.BilinearObservation
 import ArithmeticNotes.Descent
 import ArithmeticNotes.Periods
 import ArithmeticNotes.Reachability
@@ -8,6 +9,7 @@ import ArithmeticNotes.Cyclotomic.Endpoint
 import ArithmeticNotes.Cyclotomic.Values
 import ArithmeticNotes.Cyclotomic.Saturation
 import ArithmeticNotes.Cyclotomic.Weights
+import ArithmeticNotes.Cyclotomic.GridWitness
 import Lean.Util.CollectAxioms
 
 open Lean in
