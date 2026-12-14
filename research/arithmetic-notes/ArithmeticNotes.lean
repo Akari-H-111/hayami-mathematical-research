@@ -1,4 +1,5 @@
 import ArithmeticNotes.Bilinear
+import ArithmeticNotes.BilinearReconstruction
 import ArithmeticNotes.Descent
 import ArithmeticNotes.Periods
 import ArithmeticNotes.Reachability
