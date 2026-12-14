@@ -189,3 +189,8 @@ import Bicomplex
 #check Bicomplex.crosscap_cutoff_pullback_density
 #check Bicomplex.crosscap_cutoff_pullback_integral
 #check Bicomplex.crosscap_dyadic_pullback_tendsto_zero
+#check Bicomplex.crosscap_dyadic_cost_tendsto_zero
+#check Bicomplex.crosscap_capacity_eq_zero_of_support
+#check Bicomplex.crosscap_capacity_univ_eq_zero
+#check Bicomplex.crosscap_dyadic_tsupport_subset
+#check Bicomplex.crosscap_capacity_eq_zero

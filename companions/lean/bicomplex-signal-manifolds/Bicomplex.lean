@@ -20,6 +20,7 @@ import Bicomplex.CrosscapDyadic
 import Bicomplex.CrosscapMetric
 import Bicomplex.CrosscapDerivative
 import Bicomplex.CrosscapMetricBridge
+import Bicomplex.CrosscapLocalCapacity
 import Bicomplex.OperatorExtension
 import Bicomplex.RealizationExtension
 import Bicomplex.SmoothCapacity

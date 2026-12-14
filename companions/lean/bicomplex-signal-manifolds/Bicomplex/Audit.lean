@@ -189,3 +189,8 @@ import Bicomplex
 #print axioms Bicomplex.shrinkingBump_one_near_zero
 #print axioms Bicomplex.shrinkingBump_tendsto_zero
 #print axioms Bicomplex.shrinkingBump_sq_integral_tendsto_zero
+#print axioms Bicomplex.crosscap_dyadic_cost_tendsto_zero
+#print axioms Bicomplex.crosscap_capacity_eq_zero_of_support
+#print axioms Bicomplex.crosscap_capacity_univ_eq_zero
+#print axioms Bicomplex.crosscap_dyadic_tsupport_subset
+#print axioms Bicomplex.crosscap_capacity_eq_zero
