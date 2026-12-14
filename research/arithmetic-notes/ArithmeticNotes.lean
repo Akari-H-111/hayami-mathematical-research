@@ -1,6 +1,7 @@
 import ArithmeticNotes.Bilinear
 import ArithmeticNotes.BilinearReconstruction
 import ArithmeticNotes.BilinearObservation
+import ArithmeticNotes.ExceptionalFiber
 import ArithmeticNotes.Descent
 import ArithmeticNotes.Periods
 import ArithmeticNotes.Reachability
@@ -10,6 +11,7 @@ import ArithmeticNotes.Cyclotomic.Values
 import ArithmeticNotes.Cyclotomic.Saturation
 import ArithmeticNotes.Cyclotomic.Weights
 import ArithmeticNotes.Cyclotomic.GridWitness
+import ArithmeticNotes.Cyclotomic.GridMinimum
 import Lean.Util.CollectAxioms
 
 open Lean in
