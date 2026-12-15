@@ -194,3 +194,9 @@ import Bicomplex
 #check Bicomplex.crosscap_capacity_univ_eq_zero
 #check Bicomplex.crosscap_dyadic_tsupport_subset
 #check Bicomplex.crosscap_capacity_eq_zero
+#check Bicomplex.crosscap_normalized_right_pos
+#check Bicomplex.crosscap_normalized_trace_pos
+#check Bicomplex.crosscap_det_mul_sq_le_trace_mul_adjugate
+#check Bicomplex.crosscap_adjugate_le_trace_mul_sq
+#check Bicomplex.crosscap_two_mul_sqrt_det_le_trace
+#check Bicomplex.crosscap_normalized_density_bounds

@@ -194,3 +194,9 @@ import Bicomplex
 #print axioms Bicomplex.crosscap_capacity_univ_eq_zero
 #print axioms Bicomplex.crosscap_dyadic_tsupport_subset
 #print axioms Bicomplex.crosscap_capacity_eq_zero
+#print axioms Bicomplex.crosscap_normalized_right_pos
+#print axioms Bicomplex.crosscap_normalized_trace_pos
+#print axioms Bicomplex.crosscap_det_mul_sq_le_trace_mul_adjugate
+#print axioms Bicomplex.crosscap_adjugate_le_trace_mul_sq
+#print axioms Bicomplex.crosscap_two_mul_sqrt_det_le_trace
+#print axioms Bicomplex.crosscap_normalized_density_bounds

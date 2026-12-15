@@ -24,3 +24,4 @@ import Bicomplex.CrosscapLocalCapacity
 import Bicomplex.OperatorExtension
 import Bicomplex.RealizationExtension
 import Bicomplex.SmoothCapacity
+import Bicomplex.CrosscapMetricComparison
