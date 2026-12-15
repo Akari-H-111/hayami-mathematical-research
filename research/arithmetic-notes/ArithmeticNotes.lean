@@ -14,6 +14,7 @@ import ArithmeticNotes.Cyclotomic.Saturation
 import ArithmeticNotes.Cyclotomic.Weights
 import ArithmeticNotes.Cyclotomic.GridWitness
 import ArithmeticNotes.Cyclotomic.GridMinimum
+import ArithmeticNotes.Cyclotomic.PlusOneWitness
 import Lean.Util.CollectAxioms
 
 open Lean in
