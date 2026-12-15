@@ -2,7 +2,9 @@ import ArithmeticNotes.Bilinear
 import ArithmeticNotes.BilinearReconstruction
 import ArithmeticNotes.BilinearObservation
 import ArithmeticNotes.ExceptionalFiber
+import ArithmeticNotes.ExceptionalDifferential
 import ArithmeticNotes.Descent
+import ArithmeticNotes.DescentSplit
 import ArithmeticNotes.Periods
 import ArithmeticNotes.Reachability
 import ArithmeticNotes.Towers
