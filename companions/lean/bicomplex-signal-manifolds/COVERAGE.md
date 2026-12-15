@@ -15,9 +15,9 @@ cross-cap, the map (x,y) -> (x, xy, y^2). Together with the 27 theorems of
 (105 + 27 + 5 + 35). Local commit e790e1b; not pushed.
 
 **Scope of every result in this section: formal proof (standard coordinates).**
-Each statement is about the standard cross-cap in its source coordinates on
-R x R. The test functions are C-infinity functions of those coordinates. No
-result says that a general Whitney germ behaves in the same way.
+The geometric conclusions concern the standard cross-cap on its source
+plane ℝ × ℝ. Test functions are smooth in those coordinates. The scalar
+model estimates below support the proof. General Whitney germs remain open.
 
 Batch 7 (five results): zero capacity of the standard cross-cap at its pinch point.
 
@@ -29,20 +29,57 @@ Batch 7 (five results): zero capacity of the standard cross-cap at its pinch poi
 | `crosscap_dyadic_tsupport_subset` | For every neighborhood U of 0 in R x R, the supports of the dyadic cutoffs eventually lie in U. | Formal proof (standard coordinates). |
 | `crosscap_capacity_eq_zero` | For every neighborhood U of 0 in R x R, `crosscapCapacity U = 0`. | Formal proof (standard coordinates). Capacity is the infimum of `crosscapCost` over `crosscapTest U`: C-infinity, compactly supported, support in U, equal to 1 near 0. |
 
-Batches 3 to 6 (35 results) are the supporting steps. They are also formal
-proofs in standard coordinates.
+Batches 3 to 6 supply the other 35 results. Batches 4 to 6 formalize the
+existing HMR argument. No new mathematics is claimed for those steps.
 
-| Group | Theorems | What they give |
+### Scalar model and weighted source estimates
+
+For `p = (x,y)`, write `ρ = √(x²+y⁴)` (`crosscapRadius`),
+`D = x²+4y²+4y⁴` and `w = √D` (`crosscapAreaDensity`). Write
+`E(s,t) = crosscapEnergy x y s t` and `R = E(2y³,−x)/(ρ²D)`.
+The scalar function is `f = smoothLogCutoff ε` and the source cutoff is
+`u = f ∘ crosscapRadius`. The planar annulus model uses the weight `2πρ`.
+The shell and mass estimates integrate against `w dx dy` on the standard
+source plane. The weighted sublevel area counts the two sheets separately
+where their images overlap.
+
+| Batch | Theorems | What Lean proves |
 |---|---|---|
-| Smooth model cutoff (batch 3) | `smooth_model_energy_bound`, `smooth_model_energy_tends_to_zero` | The smoothed scalar planar model has energy at most C * 2*pi/log(1/epsilon), which tends to 0. This is the scalar model, not the Whitney surface. |
-| Metric defects (batch 3) | `crosscap_gram_defect`, `crosscap_radial_defect`, `crosscap_radial_bound` | Exact polynomial identities. They give the pointwise bound: the ratio of `crosscapEnergy` to (x^2+y^4)(x^2+4y^2+4y^4) is at most 1. At the origin the bound holds only because Lean divides by 0. |
-| Smooth cutoff (batches 4 to 6) | `smooth_log_cutoff_agrees`, `smooth_log_cutoff_inner`, `smooth_log_cutoff_outer`, `smooth_log_cutoff_contDiff`, `smooth_log_cutoff_deriv_off_band` | `smoothLogCutoff` is C-infinity, equals 1 for rho <= epsilon^2, equals 0 for rho >= epsilon, and has zero derivative off the band. |
-| Area and shell bounds (batches 4 to 6) | `crosscap_gram_bound`, `crosscap_sublevel_area_bound`, `crosscap_smooth_shell_energy_bound`, `crosscap_radial_energy_off_band`, `crosscap_radial_energy_eq_band`, `crosscap_cutoff_mass_bound` | Area of a sublevel set is at most 12 r^2. Radial energy lives on the band. The mass term is at most 12 epsilon^2. |
-| Cutoff as a test function (batches 4 to 6) | `crosscap_cutoff_contDiff`, `crosscap_cutoff_compact`, `crosscap_cutoff_near_origin` | The composed cutoff is C-infinity, compactly supported and equal to 1 near 0. |
-| Dyadic energy (batches 4 to 6) | `crosscap_dyadic_energy_bound`, `crosscap_dyadic_energy_tendsto_zero` | Radial energy of the dyadic cutoffs is at most C/N, hence tends to 0. |
-| Actual metric transfer (batches 4 to 6) | `crosscap_tangent_deriv`, `crosscap_gram_det`, `crosscap_det_pos`, `crosscap_adjugate_pairing`, `crosscap_adjugate_sq`, `crosscap_gradient_pairing`, `crosscap_metric_density`, `crosscap_radius_hasFDerivAt`, `crosscap_radius_fderiv_apply`, `crosscap_cutoff_fderiv_apply`, `crosscap_differential_pairing`, `crosscap_cutoff_pullback_density`, `crosscap_cutoff_pullback_integral`, `crosscap_dyadic_pullback_tendsto_zero` | The pullback energy computed from the actual map equals the radial energy density away from the origin. Hence it tends to 0 along the dyadic cutoffs. The Lean statements use `fderiv`; a separate gradient object is not defined in Lean. |
+| 3 · `cb562f4` | `smooth_model_energy_bound`, `smooth_model_energy_tends_to_zero` | For `0 < ε < 1`, the smoothed planar annulus energy on `[ε², ε]` is at most `C₀ · 2π/log(1/ε)` and tends to zero as ε decreases to zero. |
+| 3 | `crosscap_gram_defect`, `crosscap_radial_defect`, `crosscap_radial_bound` | Two polynomial identities give the Gram and radial defects. In particular, `ρ²D − E(2y³,−x) = 9x²y⁴` gives `R ≤ 1`. |
+| 4 · `5290151` | `smooth_log_cutoff_agrees`, `smooth_log_cutoff_inner`, `smooth_log_cutoff_outer`, `smooth_log_cutoff_contDiff` | At any positive radius, f locally agrees with `smoothTransition ∘ logarithmicCutoff ε`. For `0 < ε < 1`, f is smooth, equals 1 on `ρ ≤ ε²` and equals 0 on `ρ ≥ ε`. |
+| 4 | `crosscap_gram_bound`, `crosscap_sublevel_area_bound` | The Gram defect gives a quotient bounded by 1. For **`0 ≤ r ≤ 1`**, the weighted sublevel area satisfies `∫_{ρ ≤ r} w dx dy ≤ 12r²`. |
+| 4 | `crosscap_smooth_shell_energy_bound` | For `0 < ε < 1` and `ε² ≤ δ ≤ r ≤ ε`, the integral of the scalar density `crosscapRadialEnergy f p = f′(ρ)² R w` on `δ ≤ ρ ≤ r` is at most `12r² · (M/(δ log(1/ε)))²`. |
+| 5 · `2a4f2f3` | `smooth_log_cutoff_deriv_off_band`, `crosscap_radial_energy_off_band`, `crosscap_radial_energy_eq_band` | For `0 < ε < 1`, f′ and the radial density vanish outside `[ε², ε]` in radius. The full radial integral equals the band integral. |
+| 5 | `crosscap_cutoff_contDiff`, `crosscap_cutoff_compact`, `crosscap_cutoff_near_origin`, `crosscap_cutoff_mass_bound` | For `0 < ε < 1`, u is smooth, compactly supported and 1 near the origin, with `∫ u² w dx dy ≤ 12ε²`. |
+| 5 | `crosscap_dyadic_energy_bound`, `crosscap_dyadic_energy_tendsto_zero` | For natural `N > 0` and `ε = 2^(−N)`, summing N shells bounds the radial integral by `C/N`, which tends to zero. The proof takes `C = 48 M²/(log 2)²`, where M bounds the absolute derivative of the fixed `Real.smoothTransition` on `[0,1]`, independently of ε, δ, r and N. |
 
-Status of the related claims after this extension:
+In [Realization.lean](Bicomplex/Realization.lean), the interpretation of R
+as the squared metric gradient norm of ρ away from zero was by hand.
+[Batch 4](Bicomplex/CrosscapShell.lean) and [batch 5](Bicomplex/CrosscapDyadic.lean)
+estimate the explicit scalar density on the plane.
+At the origin Lean evaluates division by zero as zero. The quotient bounds
+there give no geometric information.
+
+### Batch 6 · `c6036dd` · Formal proof (standard coordinates)
+
+The following 14 results identify that scalar density with the pullback
+energy of the cutoff for the actual standard Whitney map.
+
+| Source | Theorems | What Lean proves |
+|---|---|---|
+| [CrosscapMetric](Bicomplex/CrosscapMetric.lean) | `crosscap_tangent_deriv`, `crosscap_gram_det`, `crosscap_det_pos` | The derivative of `r ↦ standardCrosscap (p + r(s,t))` at `r = 0` is `T(s,t) = (s,ys+xt,2yt)`. The Gram matrix G of the two coordinate tangents has determinant D, positive for `p ≠ 0`. |
+| CrosscapMetric | `crosscap_adjugate_pairing`, `crosscap_adjugate_sq`, `crosscap_gradient_pairing`, `crosscap_metric_density` | For `A = crosscapAdjugate p a b = T(adj(G)(a,b))`, Lean proves `A · T(s,t) = D(sa+tb)` and `A · A = D E(b,−a)`. Off zero, the explicit vector `crosscapGradient = A/D` pairs with T to give `sa+tb` and has weighted squared norm `E(b,−a) w/D`. |
+| [CrosscapDerivative](Bicomplex/CrosscapDerivative.lean) | `crosscap_radius_hasFDerivAt`, `crosscap_radius_fderiv_apply`, `crosscap_cutoff_fderiv_apply` | Off zero, the source Fréchet derivative is `dρ(s,t) = (xs+2y³t)/ρ`. For `0 < ε < 1`, `fderiv ℝ u p (s,t) = f′(ρ) · ((xs+2y³t)/ρ)` at every p. |
+| [CrosscapMetricBridge](Bicomplex/CrosscapMetricBridge.lean) | `crosscap_differential_pairing`, `crosscap_cutoff_pullback_density`, `crosscap_cutoff_pullback_integral`, `crosscap_dyadic_pullback_tendsto_zero` | For `p ≠ 0`, take a and b to be the values of `fderiv ℝ u p` on the coordinate vectors. Then `crosscapGradient p a b · T(s,t) = fderiv ℝ u p (s,t)`. For `0 < ε < 1`, `crosscapPullbackEnergy u p = crosscapRadialEnergy f p` at every p. Their nonnegative integrals agree, so the dyadic pullback energy tends to zero. |
+
+At zero, local constancy of u gives its zero derivative. The density proof
+handles this point separately since both densities contain the vanishing
+area weight. Neither differentiability of ρ nor an inverse metric at zero
+is needed. The argument uses an explicit tangent vector and dot product.
+It establishes no abstract gradient or metric inverse theorem.
+
+### Scope after batch 7
 
 | Claim | Status |
 |---|---|
@@ -352,3 +389,88 @@ own: `lakefile.toml` requires the sibling `../ruled-surface-v5`, which requires
 `../stokes-caustic-v5`, which requires Mathlib `v4.33.1`. Build inside a checkout of the repository. No PDE, operator, sheaf or
 topology argument of either paper is formalized, and neither paper is Lean-formalized. The
 tables above are unchanged; the published zip contains this file as it was before this section was added.
+
+## Archival note on ArithmeticNotes A/B/C
+
+These results belong to the separate [ArithmeticNotes project](../../../research/arithmetic-notes/README.md).
+They leave the Bicomplex companion at **172 public named theorems**.
+The comparisons below concern earlier HMR results only. No literature
+priority is claimed.
+
+### A · Exceptional fibers · `9133d52`
+
+**Formal proof.** In [ExceptionalFiber.lean](../../../research/arithmetic-notes/ArithmeticNotes/ExceptionalFiber.lean),
+`Torus = Fin 4 → ℂˣ` is the open complex torus. For the potential
+`Σᵢ zᵢᴺ + κ/∏ᵢ zᵢᴺ`, `CriticalOnLevel` requires value c and four vanishing
+complex coordinate-slice derivatives (`hasDerivAt_coordinate`). For
+`N > 0`, `criticalOnLevel_iff` gives exactly `c^5 = 5^5 * κ` and
+`zᵢ^N = c/5` for every i.
+
+For `N > 0` and `κ ≠ 0` on the discriminant `c^5 = 5^5 * κ`, choose a unit r with
+`(r : ℂ)^N = c/5`. Dividing each coordinate by r gives
+`criticalEquivRoots`. The equivalence and `card_criticalOnLevel` have the
+following types in namespace `ExceptionalFiber`.
+
+```lean
+{z : Torus // CriticalOnLevel N κ c z} ≃ (Fin 4 → rootsOfUnity N ℂ)
+Nat.card {z : Torus // CriticalOnLevel N κ c z} = N ^ 4
+```
+
+`finite_criticalOnLevel` also proves finiteness. The total Fréchet
+derivative, Hessian and Morse classification remain **open in this batch**.
+
+### B · Cyclotomic grid minimum · `3095636` → `9133d52`
+
+**Formal proof.** For real `0 < c < 4` and natural `N ≥ 2`, put
+`F_c(x,y) = 2 cos(2πx) + 2 cos(2πy) − c`.
+[GridWitness.lean](../../../research/arithmetic-notes/ArithmeticNotes/Cyclotomic/GridWitness.lean)
+constructs a positive value by choosing the grid point strictly below
+each of two successive inverse angles
+(`explicit_witness`, `exists_grid_witness`).
+[GridMinimum.lean](../../../research/arithmetic-notes/ArithmeticNotes/Cyclotomic/GridMinimum.lean)
+uses the absolute values of `F_c` on the full grid `(a/N,b/N)`,
+`0 ≤ a,b < N`, allowing both signs and removing exact zeros. The infimum
+`g_c(N)` is attained and satisfies `0 < g_c(N) ≤ 8π^(3/2) N^(−3/2)`
+(`g_isLeast`, `g_attained`, `g_pos`, `g_le`). This improves the exponent
+4/3 in [Paper III, §3](../../../papers/information-topology/paper3/sections/p3_sec3_congruence.tex)
+(`thm:p3-convex`, part 2), with a uniform constant for every such N.
+
+**Formal proof, conditional on the Paper III spectral identity.**
+`fill_lower_of_eq` assumes `c ∈ ({1, 2, 3} : Set ℝ)`, natural `m ≥ 1` and `N ≥ 2`,
+and a real `fill` satisfying `fill = g c N ^ (-(m : ℤ))`. It proves
+`fill ≥ (8π^(3/2))^(−m) N^(3m/2)`. Applying this to `Fill₃(X^{(c)}_{m,N})`
+requires Paper III's `eq:p3-fill-g` for that complex. The construction of
+the complexes and the spectral identity remain **open in Lean here**.
+
+### C · Bilinear reconstruction · `e5a420e` → `3095636`
+
+**Formal proof.** Over a field, [Bilinear.lean](../../../research/arithmetic-notes/ArithmeticNotes/Bilinear.lean)
+classifies compatible pairs of unital algebra maps as the two orders of the
+coordinate projections (`compatible_iff`). The generalization to `[CommRing K]`
+uses `δ(a) = a₁ − a₂`, `e = (1,0)` and `B(a,b) = δ(a)δ(b)` on `K × K`.
+
+- [BilinearReconstruction.lean](../../../research/arithmetic-notes/ArithmeticNotes/BilinearReconstruction.lean)
+  proves that for arbitrary functions L,R the rule
+  `δ(ab) = L(a)δ(b) + R(b)δ(a)` is equivalent to
+  `L(a) = a₂ + αδ(a)` and `R(a) = a₁ − αδ(a)` with `α = L(e)`
+  (`productRule_iff`). Under that rule each function is multiplicative exactly
+  when `α² = α` (`ProductRule.multiplicative_iff`). In `ZMod 6`,
+  `α = 3` gives two multiplicative maps with values 3 and 4 at e, so neither
+  is a projection (`zmod_six`).
+- [BilinearObservation.lean](../../../research/arithmetic-notes/ArithmeticNotes/BilinearObservation.lean)
+  shows that either Leibniz identity for B implies the rule and the rule
+  gives both (`leibniz_iff_productRule`, `leibniz_iff_reconstruction`).
+  Evaluation at e identifies ordered pairs of unital K-algebra maps
+  satisfying both identities with the idempotents of K
+  (`strictSolutionsEquiv`). `compatible_iff_productRule` connects the field case.
+
+### Declaration audits
+
+[ArithmeticNotes.lean](../../../research/arithmetic-notes/ArithmeticNotes.lean)
+checks axiom dependencies by module, including definitions and generated
+declarations. The counts do not measure new theorems. At `e5a420e`,
+`BilinearReconstruction` accounts for 17 entries. The 57 entries for the
+two modules added at `3095636` split into 33 for `BilinearObservation`
+and 24 for `Cyclotomic.GridWitness`. The earlier 17 remain separate.
+At `9133d52` the two additional modules contribute 17 for `ExceptionalFiber`
+and 13 for `Cyclotomic.GridMinimum`.
