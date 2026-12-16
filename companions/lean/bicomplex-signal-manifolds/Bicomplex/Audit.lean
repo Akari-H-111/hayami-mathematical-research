@@ -208,3 +208,6 @@ import Bicomplex
 #print axioms Bicomplex.crosscap_hessian_nonneg
 #print axioms Bicomplex.crosscap_prod_norm_sq_le
 #print axioms Bicomplex.crosscap_hessian_eventually_lower
+#print axioms Bicomplex.crosscap_quadratic_upper
+#print axioms Bicomplex.crosscap_normalized_trace_upper
+#print axioms Bicomplex.crosscap_eventually_normalized_density_bounds

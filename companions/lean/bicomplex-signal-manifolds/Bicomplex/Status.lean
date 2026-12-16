@@ -208,3 +208,6 @@ import Bicomplex
 #check Bicomplex.crosscap_hessian_nonneg
 #check Bicomplex.crosscap_prod_norm_sq_le
 #check Bicomplex.crosscap_hessian_eventually_lower
+#check Bicomplex.crosscap_quadratic_upper
+#check Bicomplex.crosscap_normalized_trace_upper
+#check Bicomplex.crosscap_eventually_normalized_density_bounds
