@@ -200,3 +200,11 @@ import Bicomplex
 #check Bicomplex.crosscap_adjugate_le_trace_mul_sq
 #check Bicomplex.crosscap_two_mul_sqrt_det_le_trace
 #check Bicomplex.crosscap_normalized_density_bounds
+#check Bicomplex.crosscap_hessian_identity
+#check Bicomplex.crosscap_hessian_det_trace_pos
+#check Bicomplex.crosscap_taylor_lower
+#check Bicomplex.crosscap_residual_bound
+#check Bicomplex.crosscap_half_hessian_remainder
+#check Bicomplex.crosscap_hessian_nonneg
+#check Bicomplex.crosscap_prod_norm_sq_le
+#check Bicomplex.crosscap_hessian_eventually_lower

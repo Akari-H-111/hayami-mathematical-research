@@ -200,3 +200,11 @@ import Bicomplex
 #print axioms Bicomplex.crosscap_adjugate_le_trace_mul_sq
 #print axioms Bicomplex.crosscap_two_mul_sqrt_det_le_trace
 #print axioms Bicomplex.crosscap_normalized_density_bounds
+#print axioms Bicomplex.crosscap_hessian_identity
+#print axioms Bicomplex.crosscap_hessian_det_trace_pos
+#print axioms Bicomplex.crosscap_taylor_lower
+#print axioms Bicomplex.crosscap_residual_bound
+#print axioms Bicomplex.crosscap_half_hessian_remainder
+#print axioms Bicomplex.crosscap_hessian_nonneg
+#print axioms Bicomplex.crosscap_prod_norm_sq_le
+#print axioms Bicomplex.crosscap_hessian_eventually_lower
