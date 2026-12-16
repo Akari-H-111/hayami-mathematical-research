@@ -211,3 +211,7 @@ import Bicomplex
 #check Bicomplex.crosscap_quadratic_upper
 #check Bicomplex.crosscap_normalized_trace_upper
 #check Bicomplex.crosscap_eventually_normalized_density_bounds
+#check Bicomplex.crosscap_setLIntegral_le_mul
+#check Bicomplex.crosscap_scaled_density_bounds
+#check Bicomplex.crosscap_standard_density_lower
+#check Bicomplex.crosscap_chart_integral_comparison

@@ -27,3 +27,4 @@ import Bicomplex.SmoothCapacity
 import Bicomplex.CrosscapMetricComparison
 import Bicomplex.CrosscapHessian
 import Bicomplex.CrosscapNormalizedTrace
+import Bicomplex.CrosscapIntegralComparison
