@@ -28,3 +28,4 @@ import Bicomplex.CrosscapMetricComparison
 import Bicomplex.CrosscapHessian
 import Bicomplex.CrosscapNormalizedTrace
 import Bicomplex.CrosscapIntegralComparison
+import Bicomplex.CrosscapLocalVanishing
