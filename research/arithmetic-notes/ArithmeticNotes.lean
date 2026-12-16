@@ -3,6 +3,7 @@ import ArithmeticNotes.BilinearReconstruction
 import ArithmeticNotes.BilinearObservation
 import ArithmeticNotes.ExceptionalFiber
 import ArithmeticNotes.ExceptionalDifferential
+import ArithmeticNotes.ExceptionalQuadratic
 import ArithmeticNotes.Descent
 import ArithmeticNotes.DescentSplit
 import ArithmeticNotes.DescentThirdObservation
