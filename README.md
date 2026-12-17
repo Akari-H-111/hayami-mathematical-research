@@ -1,5 +1,7 @@
 # Hayami Mathematical Research
 
+By Akari Hayami (Jian-Yu Huang).
+
 This repository holds ten current preprints across [Inverse-Leibniz](papers/inverse-leibniz/README.md), [Information Topology](papers/information-topology/README.md), and [Geometry](papers/legacy-geometry/README.md), plus [independent studies](research/README.md). Proofs, checks, and archives stay separate.
 
 ## Featured preprints
