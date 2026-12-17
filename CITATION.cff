@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "Please cite the specific paper or companion used, and cite this repository when relying on its verification infrastructure."
 title: "Hayami Mathematical Research"
-version: "0.04"
-date-released: 2026-09-30
+version: "0.05"
+date-released: 2026-10-17
 type: software
 authors:
   - family-names: "Hayami"
@@ -15,10 +15,10 @@ license:
 preferred-citation:
   type: software
   title: "Stokes caustic v5 Lean companion"
-  version: "0.04"
-  date-released: 2026-09-30
-  doi: "10.5281/zenodo.23057630"
-  url: "https://zenodo.org/records/23057630"
+  version: "0.05"
+  date-released: 2026-10-17
+  doi: "10.5281/zenodo.23422752"
+  url: "https://zenodo.org/records/23422752"
   authors:
     - family-names: "Hayami"
       given-names: "Akari"
