@@ -217,3 +217,5 @@ import Bicomplex
 #check Bicomplex.crosscap_chart_integral_comparison
 #check Bicomplex.crosscap_local_dyadic_vanishing
 #check Bicomplex.crosscap_chart_capacity_eq_zero
+#check Bicomplex.crosscap_chart_energy_mul_le
+#check Bicomplex.crosscap_chart_punctured_approximation

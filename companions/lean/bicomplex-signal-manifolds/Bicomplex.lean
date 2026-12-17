@@ -30,3 +30,4 @@ import Bicomplex.CrosscapNormalizedTrace
 import Bicomplex.CrosscapIntegralComparison
 import Bicomplex.CrosscapLocalVanishing
 import Bicomplex.CrosscapChartCapacity
+import Bicomplex.CrosscapChartApproximation
