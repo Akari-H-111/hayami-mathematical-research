@@ -1,6 +1,6 @@
 # Repository guide
 
-[Home and nine-paper catalogue](../README.md) · [Series index](../papers/README.md)
+[Home and ten-paper catalogue](../README.md) · [Series index](../papers/README.md)
 
 ## Where to go
 
@@ -11,10 +11,10 @@
 | Run checks | [Verification guide](../verification/README.md) and the relevant coverage map |
 | Find publication and citation boundaries | [Established works](../ESTABLISHED_WORKS.md) |
 | Consult earlier planning/platform inventories | [Research directions](../RESEARCH_DIRECTIONS.md), [external actions](../EXTERNAL_ACTIONS.md), [Lean roadmap](../LEAN_ROADMAP.md); check the current board before following older tasks |
-| Inspect formalization | `companions/lean/` for paper companions and `research/*/Lean/` for the two independent workstreams; each project has its own status and coverage/boundary map |
+| Inspect formalization | `companions/lean/` for paper companions, `research/arithmetic-notes/`, and `research/*/Lean/` for independent studies. Each project has its own status and coverage/boundary map |
 | Inspect sealed reproducibility packages | `releases/current/` and `releases/candidates/`: interpret each receipt at its recorded date |
 | Inspect historical source authority | [Legacy source registry](../papers/legacy-geometry/source-registry/SOURCE_REGISTRY.md) |
-| Explore independent studies and constructions | [Research index](../research/README.md): the Heegner level-five and zero-strip notes (outside the nine-paper count) and two exact-replay constructions. Read each folder's own scope and status before importing conclusions into a paper |
+| Explore independent studies and constructions | [Research index](../research/README.md): independent studies (outside the ten-paper count), geometry extensions, exact-replay constructions, and dated process records. Read each folder's scope and status before use |
 
 ## Directory conventions
 
@@ -71,14 +71,14 @@ supersedes the three September 2026 drafts (*Foundations*, *Arithmetic*, and
 remain untouched and verified by
 [SOURCE_SHA256SUMS.txt](../papers/information-topology/SOURCE_SHA256SUMS.txt).
 
-The visitor catalogue now lists 3 + 2 + 4 = 9 current published preprints:
-Inverse-Leibniz I–III, Information Topology renewal v1 Papers I–II
-(`10.5281/zenodo.24719014` and `10.5281/zenodo.24719021`), and the four Geometry
-papers. The shared Zenodo source archive contains the 29 non-PDF entries of
-`SHA256SUMS.txt` together with the 89-theorem Lean 4.34.0 companion
-(`companions/lean/information-topology/`), while the two compiled PDFs are
-uploaded as separate files on their respective Zenodo records. Publication
-details and open review boundaries are recorded in
-[information-topology-renewal-v1-publication.json](../releases/candidates/information-topology-renewal-v1-publication.json).
-Information Topology Paper III was published separately on 2026-12-07 as Zenodo
-`10.5281/zenodo.24921416`, with its own PDF and source ZIP; see `RESEARCH_BOARD.md`.
+On 2026-12-01, Papers I–II were published in `papers/information-topology/renewal-v1/`
+(`10.5281/zenodo.24719014`, `10.5281/zenodo.24719021`). That date's shared Zenodo source
+archive holds the 29 non-PDF entries of `SHA256SUMS.txt` and the archival 89-theorem Lean
+4.34.0 companion, while both PDFs are uploaded separately on Zenodo. Publication details
+and open review boundaries are in [information-topology-renewal-v1-publication.json](../releases/candidates/information-topology-renewal-v1-publication.json).
+
+## Changes made on 2026-12-07
+
+Information Topology Paper III was published separately in `papers/information-topology/paper3/`
+(`10.5281/zenodo.24921416`, own PDF and source ZIP), setting the catalogue at 3 + 3 + 4 = 10
+preprints (Inverse-Leibniz, Information Topology, Geometry). Today `companions/lean/information-topology/` reports 126 theorems across 13 modules. See `RESEARCH_BOARD.md`.
