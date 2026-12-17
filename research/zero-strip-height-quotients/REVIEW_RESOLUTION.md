@@ -37,3 +37,15 @@ The fixes were checked by the supervisor; a second post-fix cold-review
 session was not run. The original verdict and all failed attempts remain
 available. The 23 Lean declarations are unchanged by these post-review fixes,
 and their source hashes still match the successful compilation receipt.
+
+## Portable local links for COLD_REVIEW.md
+
+`COLD_REVIEW.md` is preserved verbatim. Its seven local links pointed to machine-local paths at review time, so the list below maps them in order to relative repository paths. The listed line numbers are the original citations and may no longer correspond to the current passages after edits.
+
+1. [verification/check_exact.py (original line 32)](verification/check_exact.py)
+2. [verification/supervisor_countermodel.py (original line 21)](verification/supervisor_countermodel.py)
+3. [SUPERVISOR_COUNTERMODEL.md (original line 58)](SUPERVISOR_COUNTERMODEL.md)
+4. [MATHEMATICS.md (original line 175)](MATHEMATICS.md)
+5. [MATHEMATICS.md (original line 183)](MATHEMATICS.md)
+6. [CLAIM_LEDGER.md (original line 28)](CLAIM_LEDGER.md)
+7. [SOURCES.md (original line 13)](SOURCES.md)
