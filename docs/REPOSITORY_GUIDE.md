@@ -10,7 +10,12 @@
 | Continue a research task | [Research board](../RESEARCH_BOARD.md), then the workstream README/status |
 | Run checks | [Verification guide](../verification/README.md) and the relevant coverage map |
 | Find publication and citation boundaries | [Established works](../ESTABLISHED_WORKS.md) |
-| Consult earlier planning/platform inventories | [Research directions](../RESEARCH_DIRECTIONS.md), [external actions](../EXTERNAL_ACTIONS.md), [Lean roadmap](../LEAN_ROADMAP.md); check the current board before following older tasks |
+| Review process lessons | [docs/process/LESSONS.md](process/LESSONS.md) (formerly `LESSONS.md`) |
+| Consult earlier research directions | [docs/process/RESEARCH_DIRECTIONS.md](process/RESEARCH_DIRECTIONS.md) (formerly `RESEARCH_DIRECTIONS.md`). Check the current board before following older tasks. |
+| Check earlier external action items | [docs/process/EXTERNAL_ACTIONS.md](process/EXTERNAL_ACTIONS.md) (formerly `EXTERNAL_ACTIONS.md`) |
+| Read earlier Lean roadmap | [docs/process/LEAN_ROADMAP.md](process/LEAN_ROADMAP.md) (formerly `LEAN_ROADMAP.md`) |
+| View archived publication-readiness snapshot | [docs/process/archive/PUBLICATION_READINESS-2026-09-12.md](process/archive/PUBLICATION_READINESS-2026-09-12.md) (formerly `PUBLICATION_READINESS.md`) |
+| Browse archived repository structure notes | [docs/process/archive/STRUCTURE.md](process/archive/STRUCTURE.md) (formerly `STRUCTURE.md`) |
 | Inspect formalization | `companions/lean/` for paper companions, `research/arithmetic-notes/`, and `research/*/Lean/` for independent studies. Each project has its own status and coverage/boundary map |
 | Inspect sealed reproducibility packages | `releases/current/` and `releases/candidates/`: interpret each receipt at its recorded date |
 | Inspect historical source authority | [Legacy source registry](../papers/legacy-geometry/source-registry/SOURCE_REGISTRY.md) |
