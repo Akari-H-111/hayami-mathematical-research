@@ -219,3 +219,6 @@ import Bicomplex
 #check Bicomplex.crosscap_chart_capacity_eq_zero
 #check Bicomplex.crosscap_chart_energy_mul_le
 #check Bicomplex.crosscap_chart_punctured_approximation
+#check Bicomplex.crosscap_chart_energy_norm_le_inv_norm
+#check Bicomplex.crosscap_chart_energy_finite_on_ball
+#check Bicomplex.crosscap_local_chart_energy_finite

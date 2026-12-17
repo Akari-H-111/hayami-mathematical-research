@@ -31,3 +31,4 @@ import Bicomplex.CrosscapIntegralComparison
 import Bicomplex.CrosscapLocalVanishing
 import Bicomplex.CrosscapChartCapacity
 import Bicomplex.CrosscapChartApproximation
+import Bicomplex.CrosscapChartIntegrability

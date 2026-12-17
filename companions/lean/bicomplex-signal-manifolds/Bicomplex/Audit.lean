@@ -219,3 +219,6 @@ import Bicomplex
 #print axioms Bicomplex.crosscap_chart_capacity_eq_zero
 #print axioms Bicomplex.crosscap_chart_energy_mul_le
 #print axioms Bicomplex.crosscap_chart_punctured_approximation
+#print axioms Bicomplex.crosscap_chart_energy_norm_le_inv_norm
+#print axioms Bicomplex.crosscap_chart_energy_finite_on_ball
+#print axioms Bicomplex.crosscap_local_chart_energy_finite
