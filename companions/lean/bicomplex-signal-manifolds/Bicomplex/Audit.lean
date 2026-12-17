@@ -216,3 +216,4 @@ import Bicomplex
 #print axioms Bicomplex.crosscap_standard_density_lower
 #print axioms Bicomplex.crosscap_chart_integral_comparison
 #print axioms Bicomplex.crosscap_local_dyadic_vanishing
+#print axioms Bicomplex.crosscap_chart_capacity_eq_zero

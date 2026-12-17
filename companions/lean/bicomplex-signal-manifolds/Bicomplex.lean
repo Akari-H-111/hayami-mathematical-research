@@ -29,3 +29,4 @@ import Bicomplex.CrosscapHessian
 import Bicomplex.CrosscapNormalizedTrace
 import Bicomplex.CrosscapIntegralComparison
 import Bicomplex.CrosscapLocalVanishing
+import Bicomplex.CrosscapChartCapacity

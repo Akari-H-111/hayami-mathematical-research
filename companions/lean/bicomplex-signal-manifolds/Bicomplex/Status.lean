@@ -216,3 +216,4 @@ import Bicomplex
 #check Bicomplex.crosscap_standard_density_lower
 #check Bicomplex.crosscap_chart_integral_comparison
 #check Bicomplex.crosscap_local_dyadic_vanishing
+#check Bicomplex.crosscap_chart_capacity_eq_zero
