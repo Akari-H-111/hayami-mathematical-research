@@ -32,3 +32,4 @@ import Bicomplex.CrosscapLocalVanishing
 import Bicomplex.CrosscapChartCapacity
 import Bicomplex.CrosscapChartApproximation
 import Bicomplex.CrosscapChartIntegrability
+import Bicomplex.CrosscapSmoothApproximation

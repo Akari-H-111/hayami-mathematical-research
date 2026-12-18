@@ -222,3 +222,4 @@ import Bicomplex
 #print axioms Bicomplex.crosscap_chart_energy_norm_le_inv_norm
 #print axioms Bicomplex.crosscap_chart_energy_finite_on_ball
 #print axioms Bicomplex.crosscap_local_chart_energy_finite
+#print axioms Bicomplex.crosscap_local_smooth_punctured_approximation
